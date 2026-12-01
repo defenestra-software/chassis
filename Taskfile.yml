@@ -4,6 +4,10 @@ vars:
   APP_ID: io.defenestra.Chassis
   DIST_DIR: dist
   DEPLOY_DIR: deploy
+  TEXT_DOMAIN: chassis
+  PO_DIR: po
+  LANGUAGES: de fr ja pt_BR
+  TOOLS: ../go-subspace
   VERSION:
     sh: git describe --tags --abbrev=0 2>/dev/null || echo "dev"
   VERSION_LDFLAGS: -X defenestra.io/chassis/internal/shared.Version={{.VERSION}}
@@ -94,6 +98,84 @@ tasks:
       - task: vet
       - task: lint
       - task: test
+
+  i18n:extract:
+    desc: "Rebuild po/chassis.pot from marked strings, merged with go-adw-kit's"
+    cmds:
+      - mkdir -p {{.PO_DIR}}
+      - >-
+        xgettext --language=C --from-code=UTF-8 --no-wrap --force-po
+        --keyword=T --keyword=TN:1,2 --keyword=TC:1c,2
+        --keyword=DatePattern --flag=DatePattern:1:no-c-format --keyword=Mark
+        --keyword=Userf:1
+        --package-name={{.TEXT_DOMAIN}}
+        --output={{.PO_DIR}}/app.pot
+        $(find cmd internal -name '*.go' -not -name '*_test.go' | sort)
+      # -mod=mod: with vendor/ present, go list reports no module directory.
+      - >-
+        msgcat --use-first --no-wrap
+        {{.PO_DIR}}/app.pot
+        $(go list -mod=mod -m -f '{{`{{.Dir}}`}}' gitlab.com/defenestra-software/go-adw-kit)/po/go-adw-kit.pot
+        -o {{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot
+      - rm -f {{.PO_DIR}}/app.pot
+
+  i18n:init:
+    desc: "Start a catalogue for a language: task i18n:init LOCALE=de"
+    cmds:
+      - test -n "{{.LOCALE}}" || { echo "LOCALE= is required, e.g. task i18n:init LOCALE=de"; exit 1; }
+      - msginit --no-translator --locale={{.LOCALE}} --input={{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot --output={{.PO_DIR}}/{{.LOCALE}}.po
+
+  i18n:update:
+    desc: "Merge new and changed strings into every existing catalogue"
+    deps: [i18n:extract]
+    cmds:
+      - for lang in {{.LANGUAGES}}; do msgmerge --update --backup=none --no-wrap {{.PO_DIR}}/$lang.po {{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot; done
+
+  i18n:build:
+    desc: "Compile catalogues into dist/locale for a from-source run"
+    cmds:
+      - |
+        for lang in {{.LANGUAGES}}; do
+          mkdir -p {{.DIST_DIR}}/locale/$lang/LC_MESSAGES
+          msgfmt --check-format --output-file={{.DIST_DIR}}/locale/$lang/LC_MESSAGES/{{.TEXT_DOMAIN}}.mo {{.PO_DIR}}/$lang.po
+        done
+
+  i18n:translate:
+    desc: "Fill untranslated messages with the model: task i18n:translate LOCALE=de"
+    cmds:
+      - test -n "{{.LOCALE}}" || { echo "LOCALE= is required"; exit 1; }
+      - python3 {{.TOOLS}}/tools/translate.py {{.LOCALE}} --batch 8
+
+  i18n:stats:
+    desc: "Translated / untranslated counts per language"
+    cmds:
+      - for lang in {{.LANGUAGES}}; do printf "%-6s " $lang; msgfmt --statistics --output-file=/dev/null {{.PO_DIR}}/$lang.po; done
+
+  i18n:pseudo:
+    desc: "Build a pseudo-locale (eo) that exposes unmarked strings and tight layouts"
+    deps: [i18n:extract]
+    cmds:
+      - python3 {{.TOOLS}}/tools/pseudo.py {{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot {{.DIST_DIR}}/pseudo.po
+      - mkdir -p {{.DIST_DIR}}/locale/eo/LC_MESSAGES
+      - msgfmt --output-file={{.DIST_DIR}}/locale/eo/LC_MESSAGES/{{.TEXT_DOMAIN}}.mo {{.DIST_DIR}}/pseudo.po
+      - echo "run with CHASSIS_LOCALEDIR={{.DIST_DIR}}/locale LANGUAGE=eo"
+
+  i18n:check:
+    desc: "Validate every catalogue: placeholders, plural counts, unresolved guesses"
+    cmds:
+      - |
+        fail=0
+        for lang in {{.LANGUAGES}}; do
+          if msgfmt --check --output-file=/dev/null {{.PO_DIR}}/$lang.po; then
+            state=ok
+          else
+            state=FAILED
+            fail=1
+          fi
+          n=$(grep -c '^#, fuzzy' {{.PO_DIR}}/$lang.po || true)
+          echo "$lang: $state, $n unresolved machine guess(es)"
+        done
+        exit $fail
 
   deps:
     desc: Download and tidy dependencies

@@ -1,0 +1,639 @@
+# Japanese translations for chassis package.
+# Copyright (C) 2026 THE chassis'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the chassis package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: chassis\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-20 01:25-0600\n"
+"PO-Revision-Date: 2026-11-20 01:25-0600\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: addressbook.go:122 addressbook.go:288
+msgid "Addresses"
+msgstr ""
+
+#: addressbook.go:206
+msgid "Couldn't load the addresses"
+msgstr ""
+
+#: addressbook.go:251
+msgid "None"
+msgstr ""
+
+#: addressbook.go:278 addressbook.go:408
+msgid "Add"
+msgstr ""
+
+#: addressbook.go:303
+msgid "Edit…"
+msgstr ""
+
+#: addressbook.go:304
+msgid "Delete…"
+msgstr ""
+
+#: addressbook.go:310
+msgid "Address actions"
+msgstr ""
+
+#: addressbook.go:364
+msgid "Label (e.g. Billing, Head office)"
+msgstr ""
+
+#: addressbook.go:365
+msgid "Recipient (a person or department, e.g. Accounts Payable)"
+msgstr ""
+
+#: addressbook.go:366
+msgid "Line 1"
+msgstr ""
+
+#: addressbook.go:367
+msgid "Line 2"
+msgstr ""
+
+#: addressbook.go:368
+msgid "District or neighbourhood"
+msgstr ""
+
+#: addressbook.go:369
+msgid "City"
+msgstr ""
+
+#: addressbook.go:370
+msgid "State, province or region"
+msgstr ""
+
+#: addressbook.go:371
+msgid "Postal code"
+msgstr ""
+
+#: addressbook.go:382 addressbook.go:551
+msgid "Country"
+msgstr ""
+
+#: addressbook.go:408
+msgid "Add Address"
+msgstr ""
+
+#: addressbook.go:410
+msgid "Edit Address"
+msgstr ""
+
+#: addressbook.go:410
+msgid "Save"
+msgstr ""
+
+#: addressbook.go:443
+msgid "Couldn't save the address"
+msgstr ""
+
+#: addressbook.go:483
+msgid "Search countries"
+msgstr ""
+
+#: addressbook.go:491
+msgid "No countries match"
+msgstr ""
+
+#: addressbook.go:568
+msgid "An address needs its first line"
+msgstr ""
+
+#: addressbook.go:570
+msgid "An address needs a city"
+msgstr ""
+
+#: addressbook.go:572
+msgid "An address needs a country"
+msgstr ""
+
+#: addressbook.go:581
+#, c-format
+msgid "Permanently deletes %s."
+msgstr ""
+
+#: addressbook.go:587
+msgid "Delete address?"
+msgstr ""
+
+#: addressbook.go:588 license.go:417
+msgid "Cancel"
+msgstr ""
+
+#: addressbook.go:589
+msgid "Delete"
+msgstr ""
+
+#: addressbook.go:600
+msgid "Couldn't delete the address"
+msgstr ""
+
+#: agreement.go:48
+msgid "License Agreement"
+msgstr ""
+
+#: agreement.go:96
+msgid "Decline"
+msgstr ""
+
+#: agreement.go:97
+msgid "Accept"
+msgstr ""
+
+#: daterow.go:48
+msgid "Choose a date"
+msgstr ""
+
+#: daterow.go:54
+msgid "Clear the date"
+msgstr ""
+
+#: daterow.go:151
+msgid "Not set"
+msgstr ""
+
+#: daterow.go:165
+#, no-c-format
+msgid "%b %-e, %Y"
+msgstr ""
+
+#: license.go:108
+#, c-format
+msgid "%s License"
+msgstr ""
+
+#: license.go:116
+msgid "Status"
+msgstr ""
+
+#: license.go:117
+msgid "Activation"
+msgstr ""
+
+#: license.go:118 syncindicator.go:85 syncindicator.go:87
+msgid "Offline"
+msgstr ""
+
+#: license.go:165
+msgid "Unknown"
+msgstr ""
+
+#: license.go:183
+msgid "Loading…"
+msgstr ""
+
+#: license.go:189
+msgid "Refresh"
+msgstr ""
+
+#: license.go:190
+msgid "Ask My Defenestra for the current terms, after a renewal"
+msgstr ""
+
+#: license.go:191 license.go:418
+msgid "Deactivate"
+msgstr ""
+
+#: license.go:197
+msgid "Enter a License Key"
+msgstr ""
+
+#: license.go:222 license.go:362 license.go:426
+msgid "Contacting My Defenestra…"
+msgstr ""
+
+#: license.go:232
+msgid "License Key"
+msgstr ""
+
+#: license.go:233 license.go:342
+msgid ""
+"The key My Defenestra shows for your purchase. Dashes and case do not matter."
+msgstr ""
+
+#: license.go:235 license.go:451
+msgid "License key"
+msgstr ""
+
+#: license.go:236
+msgid "Activate"
+msgstr ""
+
+#: license.go:244
+msgid "License File"
+msgstr ""
+
+#: license.go:245
+msgid "The file downloaded from My Defenestra for this computer."
+msgstr ""
+
+#: license.go:247
+msgid "Open a License File…"
+msgstr ""
+
+#: license.go:270
+msgid "Offline Activation"
+msgstr ""
+
+#: license.go:271
+msgid ""
+"For a computer without internet, My Defenestra writes a license file for "
+"this computer's ID."
+msgstr ""
+
+#: license.go:274
+msgid "1. Copy this computer's ID"
+msgstr ""
+
+#: license.go:276
+msgid "Copy"
+msgstr ""
+
+#: license.go:280
+msgid "Unavailable on this computer"
+msgstr ""
+
+#: license.go:287
+msgid "ID copied"
+msgstr ""
+
+#: license.go:294
+msgid "2. Download the file from My Defenestra"
+msgstr ""
+
+#: license.go:295
+msgid ""
+"On any computer with internet, go to Licenses, select this product, enter "
+"the ID, and download."
+msgstr ""
+
+#: license.go:300
+msgid "3. Open the license file here"
+msgstr ""
+
+#: license.go:301
+msgid "The file is named after this computer's ID."
+msgstr ""
+
+#: license.go:344
+msgid "Another key replaces the current activation."
+msgstr ""
+
+#: license.go:354
+msgid "Type the license key first."
+msgstr ""
+
+#: license.go:369
+msgid "License files"
+msgstr ""
+
+#: license.go:373
+msgid "Open a License File"
+msgstr ""
+
+#: license.go:381
+msgid "Reading the file…"
+msgstr ""
+
+#: license.go:416
+msgid "Deactivate this computer?"
+msgstr ""
+
+#: license.go:416
+msgid ""
+"The license is freed for another computer. This product stops until a key is "
+"entered again."
+msgstr ""
+
+#: license.go:449
+msgid "Edition"
+msgstr ""
+
+#: license.go:450
+msgid "Type"
+msgstr ""
+
+#: license.go:452
+msgid "Licensed to"
+msgstr ""
+
+#: license.go:453
+msgid "Computer"
+msgstr ""
+
+#: license.go:456
+msgid "Instance ID"
+msgstr ""
+
+#: license.go:458
+msgid "Machine ID"
+msgstr ""
+
+#: license.go:461
+msgid "Issued"
+msgstr ""
+
+#: license.go:465
+msgid "Expired"
+msgstr ""
+
+#: license.go:467
+msgid "Expires"
+msgstr ""
+
+#: license.go:471
+msgid "Support until"
+msgstr ""
+
+#: license.go:474
+msgid "Last verified"
+msgstr ""
+
+#: license.go:474 license.go:562
+#, no-c-format
+msgid "%x"
+msgstr ""
+
+#: license.go:477
+msgid "From"
+msgstr ""
+
+#: license.go:477
+msgid "The system license file"
+msgstr ""
+
+#: license.go:486 license.go:488
+msgid "Not Activated"
+msgstr ""
+
+#: license.go:490
+msgid "License Expired"
+msgstr ""
+
+#: license.go:503
+msgid "Enter a license key, or open a license file, to use this product."
+msgstr ""
+
+#: license.go:507
+msgid "The license has expired."
+msgstr ""
+
+#: license.go:509
+msgid "Activated on this computer."
+msgstr ""
+
+#: license.go:520
+msgid "That is not a license key; check it for typos."
+msgstr ""
+
+#: license.go:522
+msgid "My Defenestra does not know that key."
+msgstr ""
+
+#: license.go:524
+#, c-format
+msgid "My Defenestra refused: %s"
+msgstr ""
+
+#: license.go:526
+msgid "My Defenestra did not answer. Try again, or open a license file."
+msgstr ""
+
+#: license.go:528
+msgid "Not activated."
+msgstr ""
+
+#: license.go:530
+msgid "That license is for another computer."
+msgstr ""
+
+#: license.go:532
+msgid "That license is for another product."
+msgstr ""
+
+#: license.go:535
+msgid "That license does not verify; it was not issued by Defenestra."
+msgstr ""
+
+#: license.go:537
+msgid "The file could not be read."
+msgstr ""
+
+#: license.go:545
+msgid "Perpetual"
+msgstr ""
+
+#: license.go:547
+msgid "Subscription"
+msgstr ""
+
+#: license.go:549
+msgid "Trial"
+msgstr ""
+
+#: offlinebanner.go:18
+msgid "Can't reach the server"
+msgstr ""
+
+#: offlinebanner.go:19
+msgid "Reconnect"
+msgstr ""
+
+#: search.go:101 search.go:171 search.go:198
+msgid "Search"
+msgstr ""
+
+#: search.go:195
+msgid "Nothing found"
+msgstr ""
+
+#: search.go:202
+msgid "Couldn't search"
+msgstr ""
+
+#: search.go:202
+msgid "Try again."
+msgstr ""
+
+#: search.go:228 search.go:231
+msgid "Archived"
+msgstr ""
+
+#: search.go:241
+msgid "All"
+msgstr ""
+
+#: search.go:340
+#, c-format
+msgid "Nothing matches “%s”."
+msgstr ""
+
+#: search.go:365
+msgid "More matched than fit here. Add a word to narrow it."
+msgstr ""
+
+#: servicerow.go:65 servicerow.go:125
+msgid "Install"
+msgstr ""
+
+#: servicerow.go:118
+msgid "Running"
+msgstr ""
+
+#: servicerow.go:121 servicerow.go:180
+msgid "Start"
+msgstr ""
+
+#: servicerow.go:122
+msgid "Installed but not running"
+msgstr ""
+
+#: servicerow.go:141
+msgid "Starting - you may be prompted for your password…"
+msgstr ""
+
+#: servicerow.go:143
+msgid "Installing - you may be prompted for your password…"
+msgstr ""
+
+#: servicerow.go:150
+#, c-format
+msgid "Failed: %s"
+msgstr ""
+
+#: servicerow.go:165
+msgid "Waiting for service to start…"
+msgstr ""
+
+#: servicerow.go:181
+msgid "Service installed but failed to start"
+msgstr ""
+
+#: setupwindow.go:97
+msgid "Continue"
+msgstr ""
+
+#: setupwindow.go:113
+msgid "Skip"
+msgstr ""
+
+#: setupwindow.go:117
+msgid "Don't ask again"
+msgstr ""
+
+#: shortcuts.go:29
+msgid "General"
+msgstr ""
+
+#: shortcuts.go:30
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: shortcuts.go:31
+msgid "Main menu"
+msgstr ""
+
+#: shortcuts.go:32
+msgid "Quit"
+msgstr ""
+
+#: shortcuts.go:37
+msgid "Editing"
+msgstr ""
+
+#: shortcuts.go:38 undo.go:56 undo.go:73
+msgid "Undo"
+msgstr ""
+
+#: shortcuts.go:39 undo.go:65
+msgid "Redo"
+msgstr ""
+
+#: syncindicator.go:86
+msgid "Can't reach the server."
+msgstr ""
+
+#: syncindicator.go:90 syncindicator.go:92
+msgid "Connected"
+msgstr ""
+
+#: syncindicator.go:95
+msgid "Not checked yet"
+msgstr ""
+
+#: syncindicator.go:96
+msgid "The connection hasn't been checked yet."
+msgstr ""
+
+#: syncindicator.go:97
+msgid "Connection status"
+msgstr ""
+
+#: syncindicator.go:105
+#, c-format
+msgid "Last reached %s."
+msgstr ""
+
+#: syncindicator.go:111
+msgid "just now"
+msgstr ""
+
+#: syncindicator.go:113
+msgid "a minute ago"
+msgstr ""
+
+#: syncindicator.go:116
+#, c-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] ""
+
+#: syncindicator.go:118
+msgid "an hour ago"
+msgstr ""
+
+#: syncindicator.go:121
+#, c-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] ""
+
+#: undo.go:65
+msgid "Couldn't undo"
+msgstr ""
+
+#: undo.go:65
+#, c-format
+msgid "Undone: %s"
+msgstr ""
+
+#: undo.go:73
+msgid "Couldn't redo"
+msgstr ""
+
+#: undo.go:73
+#, c-format
+msgid "Redone: %s"
+msgstr ""
+
+#: windowfix.go:63
+msgid "Close"
+msgstr ""
+
+#: windowfix.go:67
+msgid "Maximize"
+msgstr ""
+
+#: windowfix.go:77
+msgid "Minimize"
+msgstr ""

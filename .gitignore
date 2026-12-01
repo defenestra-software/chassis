@@ -22,5 +22,6 @@ vendor
 Thumbs.db
 .task/*
 .flatpak-builder
+po/candidates/
 
 

@@ -7,6 +7,9 @@ sdk-extensions:
 
 command: startup.sh
 
+# A sideloaded bundle never carries the .Locale extension.
+separate-locales: false
+
 finish-args:
   # GUI access
   - --share=ipc
@@ -67,7 +70,7 @@ modules:
         VERSION=$(cat dist/.version 2>/dev/null || echo dev)
         VERSION_LDFLAGS="-X defenestra.io/chassis/internal/shared.Version=${VERSION}"
         echo "Building version: ${VERSION}"
-        go build -ldflags "-s -w ${VERSION_LDFLAGS}" -o chassis ./cmd/chassis
+        go build -ldflags "-s -w ${VERSION_LDFLAGS} -X main.localeDirDefault=/app/share/locale" -o chassis ./cmd/chassis
         go build -ldflags "-s -w ${VERSION_LDFLAGS}" -o chassis-daemon ./cmd/chassis-daemon
 
       # Install binaries
@@ -85,6 +88,13 @@ modules:
       - install -Dm644 deploy/share/icons/hicolor/128x128/apps/io.defenestra.Chassis.png /app/share/icons/hicolor/128x128/apps/io.defenestra.Chassis.png
       - install -Dm644 deploy/share/icons/hicolor/64x64/apps/io.defenestra.Chassis.png /app/share/icons/hicolor/64x64/apps/io.defenestra.Chassis.png
       - install -Dm644 deploy/share/icons/hicolor/48x48/apps/io.defenestra.Chassis.png /app/share/icons/hicolor/48x48/apps/io.defenestra.Chassis.png
+
+      - |
+        for po in po/*.po; do
+          lang=$(basename "$po" .po)
+          install -d /app/share/locale/$lang/LC_MESSAGES
+          msgfmt --check-format -o "/app/share/locale/$lang/LC_MESSAGES/chassis.mo" "$po"
+        done
 
       # Install AppStream metadata
       - install -Dm644 dist/io.defenestra.Chassis.metainfo.xml /app/share/metainfo/io.defenestra.Chassis.metainfo.xml

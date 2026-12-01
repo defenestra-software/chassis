@@ -5,6 +5,7 @@ import (
 
 	"github.com/godbus/dbus/v5"
 
+	"defenestra.io/chassis/internal/core/domain"
 	"defenestra.io/chassis/internal/core/port"
 )
 
@@ -29,6 +30,13 @@ func NewClient() (*Client, error) {
 	}, nil
 }
 
+func callErr(op string, err error) error {
+	if ue, ok := domain.DecodeUserError(err.Error()); ok {
+		return ue
+	}
+	return fmt.Errorf("%s: %w", op, err)
+}
+
 func IsAvailable() bool {
 	conn, err := dbus.SystemBus()
 	if err != nil {
@@ -44,7 +52,7 @@ func IsAvailable() bool {
 func (c *Client) Unbind(deviceID string, busType string) error {
 	call := c.obj.Call(dbusInterface+".Unbind", 0, deviceID, busType)
 	if call.Err != nil {
-		return fmt.Errorf("unbind: %w", call.Err)
+		return callErr("unbind", call.Err)
 	}
 	return nil
 }
@@ -52,7 +60,7 @@ func (c *Client) Unbind(deviceID string, busType string) error {
 func (c *Client) Bind(deviceID string, driverName string) error {
 	call := c.obj.Call(dbusInterface+".Bind", 0, deviceID, driverName)
 	if call.Err != nil {
-		return fmt.Errorf("bind: %w", call.Err)
+		return callErr("bind", call.Err)
 	}
 	return nil
 }
@@ -60,7 +68,7 @@ func (c *Client) Bind(deviceID string, driverName string) error {
 func (c *Client) DriverProbe(deviceID string) error {
 	call := c.obj.Call(dbusInterface+".DriverProbe", 0, deviceID)
 	if call.Err != nil {
-		return fmt.Errorf("driver probe: %w", call.Err)
+		return callErr("driver probe", call.Err)
 	}
 	return nil
 }
@@ -68,7 +76,7 @@ func (c *Client) DriverProbe(deviceID string) error {
 func (c *Client) LoadModule(moduleName string) error {
 	call := c.obj.Call(dbusInterface+".LoadModule", 0, moduleName)
 	if call.Err != nil {
-		return fmt.Errorf("load module: %w", call.Err)
+		return callErr("load module", call.Err)
 	}
 	return nil
 }
@@ -76,7 +84,7 @@ func (c *Client) LoadModule(moduleName string) error {
 func (c *Client) UnloadModule(moduleName string) error {
 	call := c.obj.Call(dbusInterface+".UnloadModule", 0, moduleName)
 	if call.Err != nil {
-		return fmt.Errorf("unload module: %w", call.Err)
+		return callErr("unload module", call.Err)
 	}
 	return nil
 }
@@ -94,7 +102,7 @@ func (c *Client) ReadSMART(blockDevice string) (string, error) {
 	var jsonData string
 	err := c.obj.Call(dbusInterface+".ReadSMARTWithIdentifiers", 0, blockDevice).Store(&jsonData)
 	if err != nil {
-		return "", fmt.Errorf("read SMART: %w", err)
+		return "", callErr("read SMART", err)
 	}
 	return jsonData, nil
 }
@@ -103,7 +111,7 @@ func (c *Client) ReadSystemInfo() (string, error) {
 	var jsonData string
 	err := c.obj.Call(dbusInterface+".ReadSystemInfoWithIdentifiers", 0).Store(&jsonData)
 	if err != nil {
-		return "", fmt.Errorf("read system info: %w", err)
+		return "", callErr("read system info", err)
 	}
 	return jsonData, nil
 }
@@ -112,7 +120,7 @@ func (c *Client) DumpVBIOS(pciAddress string) ([]byte, error) {
 	var data []byte
 	err := c.obj.Call(dbusInterface+".DumpVBIOS", 0, pciAddress).Store(&data)
 	if err != nil {
-		return nil, fmt.Errorf("dump VBIOS: %w", err)
+		return nil, callErr("dump VBIOS", err)
 	}
 	return data, nil
 }

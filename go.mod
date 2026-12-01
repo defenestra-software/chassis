@@ -10,7 +10,7 @@ require (
 	github.com/godbus/dbus/v5 v5.2.2
 	github.com/jaypipes/ghw v0.21.2
 	github.com/spf13/viper v1.21.0
-	gitlab.com/defenestra-software/go-adw-kit v0.0.4
+	gitlab.com/defenestra-software/go-adw-kit v0.0.20
 	gitlab.com/defenestra-software/go-flatbridge v0.0.4
 )
 
@@ -29,6 +29,7 @@ require (
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
+	gitlab.com/defenestra-software/go-license v0.0.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
 	go4.org/unsafe/assume-no-moving-gc v0.0.0-20231121144256-b99613f794b6 // indirect
 	golang.org/x/sync v0.16.0 // indirect

@@ -19,28 +19,28 @@ func (s *Server) Unbind(sender dbus.Sender, deviceID, busType string) *dbus.Erro
 	}
 
 	if err := s.validateDeviceID(deviceID); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 	if err := s.validateBusType(busType); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	driverLink := fmt.Sprintf("/sys/bus/%s/devices/%s/driver", busType, deviceID)
 	driverLink = flatpak.HostPath(driverLink)
 	if _, err := os.Stat(driverLink); os.IsNotExist(err) {
-		return dbus.MakeFailedError(domain.ErrDriverNotBound)
+		return failed(domain.ErrDriverNotBound)
 	}
 
 	path := fmt.Sprintf("/sys/bus/%s/devices/%s/driver/unbind", busType, deviceID)
 	path = flatpak.HostPath(path)
 
 	if err := s.validatePath(path); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	if err := os.WriteFile(path, []byte(deviceID), 0200); err != nil {
 		s.logger.Error("unbind failed", "error", err)
-		return dbus.MakeFailedError(domain.ErrDeviceBusy)
+		return failed(domain.ErrDeviceBusy)
 	}
 
 	s.logger.Info("unbind successful", "device", deviceID)
@@ -56,10 +56,10 @@ func (s *Server) Bind(sender dbus.Sender, deviceID, driverName string) *dbus.Err
 	}
 
 	if err := s.validateDeviceID(deviceID); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 	if err := s.validateDriverName(driverName); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	// Auto-load the kernel module if the driver directory doesn't exist yet.
@@ -76,12 +76,12 @@ func (s *Server) Bind(sender dbus.Sender, deviceID, driverName string) *dbus.Err
 	path = flatpak.HostPath(path)
 
 	if err := s.validatePath(path); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	if err := os.WriteFile(path, []byte(deviceID), 0200); err != nil {
 		s.logger.Error("bind failed", "error", err)
-		return dbus.MakeFailedError(domain.ErrDeviceBusy)
+		return failed(domain.ErrDeviceBusy)
 	}
 
 	s.logger.Info("bind successful", "device", deviceID, "driver", driverName)
@@ -97,7 +97,7 @@ func (s *Server) DriverProbe(sender dbus.Sender, deviceID string) *dbus.Error {
 	}
 
 	if err := s.validateDeviceID(deviceID); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	if pciAddressRegex.MatchString(deviceID) {
@@ -105,17 +105,17 @@ func (s *Server) DriverProbe(sender dbus.Sender, deviceID string) *dbus.Error {
 		path := flatpak.HostPath("/sys/bus/pci/drivers_probe")
 		if err := os.WriteFile(path, []byte(deviceID), 0200); err != nil {
 			s.logger.Error("PCI driver probe failed", "error", err)
-			return dbus.MakeFailedError(domain.ErrDeviceBusy)
+			return failed(domain.ErrDeviceBusy)
 		}
 	} else if usbAddressRegex.MatchString(deviceID) {
 		// USB: bind to the generic USB driver to trigger re-enumeration
 		path := flatpak.HostPath("/sys/bus/usb/drivers/usb/bind")
 		if err := os.WriteFile(path, []byte(deviceID), 0200); err != nil {
 			s.logger.Error("USB rebind failed", "error", err)
-			return dbus.MakeFailedError(domain.ErrDeviceBusy)
+			return failed(domain.ErrDeviceBusy)
 		}
 	} else {
-		return dbus.MakeFailedError(domain.ErrInvalidPath)
+		return failed(domain.ErrInvalidPath)
 	}
 
 	s.logger.Info("driver probe successful", "device", deviceID)
@@ -131,12 +131,12 @@ func (s *Server) LoadModule(sender dbus.Sender, moduleName string) *dbus.Error {
 	}
 
 	if err := s.validateModuleName(moduleName); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	if err := runHostCommand("modprobe", moduleName); err != nil {
 		s.logger.Error("modprobe failed", "error", err)
-		return dbus.MakeFailedError(domain.ErrModuleLoadFailed)
+		return failed(domain.ErrModuleLoadFailed)
 	}
 
 	s.logger.Info("module loaded", "module", moduleName)
@@ -151,12 +151,12 @@ func (s *Server) UnloadModule(sender dbus.Sender, moduleName string) *dbus.Error
 	}
 
 	if err := s.validateModuleName(moduleName); err != nil {
-		return dbus.MakeFailedError(err)
+		return failed(err)
 	}
 
 	if err := runHostCommand("rmmod", moduleName); err != nil {
 		s.logger.Error("rmmod failed", "error", err)
-		return dbus.MakeFailedError(domain.ErrModuleLoadFailed)
+		return failed(domain.ErrModuleLoadFailed)
 	}
 
 	s.logger.Info("module unloaded", "module", moduleName)

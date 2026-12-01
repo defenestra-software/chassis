@@ -1,6 +1,7 @@
 package daemon
 
 import (
+	"errors"
 	"fmt"
 	"log/slog"
 	"os/exec"
@@ -149,6 +150,10 @@ func (s *Server) EmitDeviceChanged(deviceID, action string) {
 		return
 	}
 	s.conn.Emit(dbus.ObjectPath(dbusPath), dbusInterface+".DeviceChanged", deviceID, action)
+}
+
+func failed(err error) *dbus.Error {
+	return dbus.MakeFailedError(errors.New(domain.EncodeUserError(err)))
 }
 
 func (s *Server) Ping() (string, *dbus.Error) {

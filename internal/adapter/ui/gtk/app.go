@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"sync"
 
+	"defenestra.io/chassis/internal/adapter/ui/gtk/uitext"
 	"defenestra.io/chassis/internal/core/domain"
 	"defenestra.io/chassis/internal/core/port"
 
@@ -200,7 +201,7 @@ func (g *GtkUI) indexDevices(node *domain.DeviceNode) {
 
 func (g *GtkUI) ShowError(err error) {
 	glib.IdleAdd(func() {
-		dialog := adw.NewMessageDialog(&g.window.Window, "Error", err.Error())
+		dialog := adw.NewMessageDialog(&g.window.Window, "Error", uitext.Err(err))
 		dialog.AddResponse("ok", "OK")
 		dialog.SetDefaultResponse("ok")
 		dialog.Show()

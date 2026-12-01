@@ -20,7 +20,7 @@ func (s *Server) ReadSystemInfo() (string, *dbus.Error) {
 
 	redacted, err := withoutIdentifiers(readSystemInfo(s.logger))
 	if err != nil {
-		return "", dbus.MakeFailedError(err)
+		return "", failed(err)
 	}
 	return redacted, nil
 }
@@ -174,28 +174,28 @@ func (s *Server) DumpVBIOS(sender dbus.Sender, pciAddress string) ([]byte, *dbus
 	}
 
 	if !pciAddressRegex.MatchString(pciAddress) {
-		return nil, dbus.MakeFailedError(domain.ErrInvalidPath)
+		return nil, failed(domain.ErrInvalidPath)
 	}
 
 	romPath := fmt.Sprintf("/sys/bus/pci/devices/%s/rom", pciAddress)
 	romPath = flatpak.HostPath(romPath)
 
 	if _, err := os.Stat(romPath); os.IsNotExist(err) {
-		return nil, dbus.MakeFailedError(fmt.Errorf("ROM file not found for %s", pciAddress))
+		return nil, failed(fmt.Errorf("ROM file not found for %s", pciAddress))
 	}
 
 	if err := os.WriteFile(romPath, []byte("1"), 0644); err != nil {
-		return nil, dbus.MakeFailedError(fmt.Errorf("failed to enable ROM: %w", err))
+		return nil, failed(fmt.Errorf("failed to enable ROM: %w", err))
 	}
 	defer os.WriteFile(romPath, []byte("0"), 0644)
 
 	data, err := os.ReadFile(romPath)
 	if err != nil {
-		return nil, dbus.MakeFailedError(fmt.Errorf("failed to read ROM: %w", err))
+		return nil, failed(fmt.Errorf("failed to read ROM: %w", err))
 	}
 
 	if len(data) == 0 {
-		return nil, dbus.MakeFailedError(fmt.Errorf("ROM data is empty for %s", pciAddress))
+		return nil, failed(fmt.Errorf("ROM data is empty for %s", pciAddress))
 	}
 
 	s.logger.Info("VBIOS dump complete", "device", pciAddress, "bytes", len(data))
@@ -211,7 +211,7 @@ func (s *Server) ReadSMART(blockDevice string) (string, *dbus.Error) {
 
 	redacted, err := withoutIdentifiers(output)
 	if err != nil {
-		return "", dbus.MakeFailedError(err)
+		return "", failed(err)
 	}
 	return redacted, nil
 }
@@ -227,7 +227,7 @@ func (s *Server) readSMART(blockDevice string) (string, *dbus.Error) {
 	s.logger.Info("SMART read requested", "device", blockDevice)
 
 	if !blockDeviceRegex.MatchString(blockDevice) {
-		return "", dbus.MakeFailedError(domain.ErrInvalidPath)
+		return "", failed(domain.ErrInvalidPath)
 	}
 
 	devPath := flatpak.HostPath("/dev/" + blockDevice)
@@ -237,7 +237,7 @@ func (s *Server) readSMART(blockDevice string) (string, *dbus.Error) {
 		// smartctl often exits non-zero for SMART failures while still printing JSON.
 		if len(output) == 0 {
 			s.logger.Error("smartctl failed", "device", blockDevice, "error", err)
-			return "", dbus.MakeFailedError(fmt.Errorf("smartctl: %w", err))
+			return "", failed(fmt.Errorf("smartctl: %w", err))
 		}
 		s.logger.Debug("smartctl returned non-zero but produced output", "device", blockDevice)
 	}

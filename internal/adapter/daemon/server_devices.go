@@ -22,12 +22,12 @@ func (s *Server) ListDevicesWithIdentifiers(sender dbus.Sender) (string, *dbus.E
 func (s *Server) listDevices(withIdentifiers bool) (string, *dbus.Error) {
 	tree, err := s.devices.GetDeviceTree()
 	if err != nil {
-		return "", dbus.MakeFailedError(err)
+		return "", failed(err)
 	}
 
 	data, err := encodeDeviceTree(tree, withIdentifiers)
 	if err != nil {
-		return "", dbus.MakeFailedError(err)
+		return "", failed(err)
 	}
 	return string(data), nil
 }

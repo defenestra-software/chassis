@@ -27,7 +27,7 @@ type polkitAuthResult struct {
 
 func (s *Server) authorize(sender dbus.Sender, action string) *dbus.Error {
 	if s.conn == nil {
-		return dbus.MakeFailedError(domain.ErrPermissionDenied)
+		return failed(domain.ErrPermissionDenied)
 	}
 
 	authority := s.conn.Object("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority")
@@ -45,12 +45,12 @@ func (s *Server) authorize(sender dbus.Sender, action string) *dbus.Error {
 	).Store(&result)
 	if err != nil {
 		s.logger.Error("polkit authorization check failed", "action", action, "error", err)
-		return dbus.MakeFailedError(domain.ErrPermissionDenied)
+		return failed(domain.ErrPermissionDenied)
 	}
 
 	if !result.IsAuthorized {
 		s.logger.Warn("authorization denied", "action", action, "sender", string(sender))
-		return dbus.MakeFailedError(domain.ErrPermissionDenied)
+		return failed(domain.ErrPermissionDenied)
 	}
 
 	return nil

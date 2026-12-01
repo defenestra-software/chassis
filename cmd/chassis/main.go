@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"os"
 
+	kit "gitlab.com/defenestra-software/go-adw-kit"
 	flatpak "gitlab.com/defenestra-software/go-flatbridge"
 
 	"defenestra.io/chassis/internal/adapter/config"
@@ -12,7 +13,24 @@ import (
 	"defenestra.io/chassis/internal/setup"
 )
 
+const textDomain = "chassis"
+
+// The Flatpak build overrides localeDirDefault via ldflags.
+var localeDirDefault = "/usr/share/locale"
+
+func localeDir() string {
+	if dir := os.Getenv("CHASSIS_LOCALEDIR"); dir != "" {
+		return dir
+	}
+	return localeDirDefault
+}
+
 func main() {
+	// Widgets resolve translations during construction.
+	if err := kit.InitLocale(textDomain, localeDir()); err != nil {
+		slog.Warn("translations unavailable, continuing in English", "error", err)
+	}
+
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
 		case "--setup":

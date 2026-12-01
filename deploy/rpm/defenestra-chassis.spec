@@ -12,6 +12,7 @@ BuildRequires:  golang >= 1.25
 BuildRequires:  gtk4-devel
 BuildRequires:  libadwaita-devel
 BuildRequires:  pkgconf-pkg-config
+BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 BuildRequires:  /usr/bin/appstream-util
@@ -73,6 +74,13 @@ for size in 48x48 64x64 128x128 256x256; do
     fi
 done
 
+for po in po/*.po; do
+    lang=$(basename "$po" .po)
+    install -d %{buildroot}%{_datadir}/locale/$lang/LC_MESSAGES
+    msgfmt --check-format -o %{buildroot}%{_datadir}/locale/$lang/LC_MESSAGES/chassis.mo "$po"
+done
+%find_lang chassis
+
 %check
 desktop-file-validate \
     %{buildroot}%{_datadir}/applications/io.defenestra.Chassis.desktop
@@ -90,7 +98,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %systemd_postun_with_restart chassis-daemon.service
 
-%files
+%files -f chassis.lang
 %license LICENSE
 %{_bindir}/chassis
 %{_libexecdir}/chassis-daemon
