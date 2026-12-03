@@ -6,6 +6,10 @@
 
 - Added German, French, Japanese, and Brazilian Portuguese translations.
 
+### Fixed
+
+- Fixed duplicate window buttons on KDE Plasma wayland.
+
 ## [0.2.1] - 2026-11-20
 
 ### Changed

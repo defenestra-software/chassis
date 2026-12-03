@@ -11,17 +11,18 @@ For more information, visit [defenestra.io/products/chassis](https://defenestra.
 - Go 1.25+
 - GTK4 and libadwaita development libraries
 - [Task](https://taskfile.dev/)
+- gettext
 
 Fedora:
 
 ```sh
-sudo dnf install gtk4-devel libadwaita-devel task
+sudo dnf install gtk4-devel libadwaita-devel task gettext polkit-devel
 ```
 
 Ubuntu/Debian:
 
 ```sh
-sudo apt install libgtk-4-dev libadwaita-1-dev
+sudo apt install libgtk-4-dev libadwaita-1-dev gettext libpolkit-gobject-1-dev
 ```
 
 ### Build and Run

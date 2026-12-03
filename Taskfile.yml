@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 
 vars:
   APP_ID: io.defenestra.Chassis
@@ -11,13 +11,13 @@ vars:
   DESKTOP_IN: >-
     {{.DEPLOY_DIR}}/share/applications/{{.APP_ID}}.desktop.in
     {{.DEPLOY_DIR}}/flatpak/{{.APP_ID}}.desktop.in
-  METAINFO: '{{.DEPLOY_DIR}}/share/metainfo/{{.APP_ID}}.metainfo.xml'
-  POLICY: 'api/{{.APP_ID}}.policy'
+  METAINFO: "{{.DEPLOY_DIR}}/share/metainfo/{{.APP_ID}}.metainfo.xml"
+  POLICY: "api/{{.APP_ID}}.policy"
   VERSION:
     sh: git describe --tags --abbrev=0 2>/dev/null || echo "dev"
   VERSION_LDFLAGS: -X defenestra.io/chassis/internal/shared.Version={{.VERSION}}
-  GUI_BINARY: '{{.DIST_DIR}}/chassis'
-  DAEMON_BINARY: '{{.DIST_DIR}}/chassis-daemon'
+  GUI_BINARY: "{{.DIST_DIR}}/chassis"
+  DAEMON_BINARY: "{{.DIST_DIR}}/chassis-daemon"
 
 tasks:
   default:
@@ -39,7 +39,7 @@ tasks:
       - cmd/chassis/**/*.go
       - internal/**/*.go
     generates:
-      - '{{.GUI_BINARY}}'
+      - "{{.GUI_BINARY}}"
 
   build:daemon:
     desc: Build the privileged daemon
@@ -50,7 +50,7 @@ tasks:
       - cmd/chassis-daemon/**/*.go
       - internal/**/*.go
     generates:
-      - '{{.DAEMON_BINARY}}'
+      - "{{.DAEMON_BINARY}}"
 
   clean:
     desc: Remove build artifacts
@@ -172,7 +172,7 @@ tasks:
       - for lang in {{.LANGUAGES}}; do printf "%-6s " $lang; msgfmt --statistics --output-file=/dev/null {{.PO_DIR}}/$lang.po; done
 
   i18n:check:
-    desc: "Validate every catalogue: placeholders, plural counts, unresolved guesses"
+    desc: "Validate every catalogue (placeholders, plural counts, unresolved guesses) and that i18n:merge has been run"
     cmds:
       - |
         fail=0
@@ -187,6 +187,20 @@ tasks:
           echo "$lang: $state, $n unresolved machine guess(es)"
         done
         exit $fail
+      - |
+        same() { [ "$(tr -d '[:space:]' < "$1")" = "$(tr -d '[:space:]' < "$2")" ]; }
+        tmp=$(mktemp)
+        stale=0
+        for desktop in {{.DESKTOP_IN}}; do
+          msgfmt --desktop --keyword --keyword=Comment --keyword=Keywords --template=$desktop -d {{.PO_DIR}} -o $tmp
+          same $tmp ${desktop%.in} || { echo "${desktop%.in}: stale, run task i18n:merge"; stale=1; }
+        done
+        for xml in {{.METAINFO}} {{.POLICY}}; do
+          msgfmt --xml --template=$xml.in -d {{.PO_DIR}} -o $tmp
+          same $tmp $xml || { echo "$xml: stale, run task i18n:merge"; stale=1; }
+        done
+        rm -f $tmp
+        exit $stale
 
   deps:
     desc: Download and tidy dependencies
@@ -281,7 +295,7 @@ tasks:
     desc: Run GUI directly (for development)
     deps: [build:gui]
     cmds:
-      - '{{.GUI_BINARY}}'
+      - "{{.GUI_BINARY}}"
 
   run:daemon:
     desc: Run daemon directly (requires root, for development)
