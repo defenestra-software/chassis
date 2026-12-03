@@ -2,6 +2,7 @@ package sysinfo
 
 import (
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -31,6 +32,11 @@ func (s *Scanner) ScanPower() []*domain.DeviceNode {
 
 	s.logger.Debug("scanned power supplies", "count", len(nodes))
 	return nodes
+}
+
+var _ = []string{
+	i18n.Mark("Charging"), i18n.Mark("Discharging"), i18n.Mark("Not charging"), i18n.Mark("Full"),
+	i18n.Mark("Critical"), i18n.Mark("Low"), i18n.Mark("Normal"), i18n.Mark("High"),
 }
 
 func (s *Scanner) scanPowerSupply(devPath, name string) *domain.DeviceNode {
@@ -67,7 +73,7 @@ func (s *Scanner) scanPowerSupply(devPath, name string) *domain.DeviceNode {
 			if subtitle != "" {
 				subtitle += " · "
 			}
-			subtitle += status
+			subtitle += domain.T(status)
 		}
 		energyNow := readFile(filepath.Join(devPath, "energy_now"))
 		energyFull := readFile(filepath.Join(devPath, "energy_full"))
@@ -82,18 +88,18 @@ func (s *Scanner) scanPowerSupply(devPath, name string) *domain.DeviceNode {
 		}
 
 	case "mains", "ups":
-		displayName = "AC Adapter"
+		displayName = domain.T("AC Adapter")
 		if model != "" {
 			displayName = model
 		}
 		if status == "Charging" || status == "Not charging" || status == "Full" {
-			subtitle = status
+			subtitle = domain.T(status)
 		} else {
 			online := readFile(filepath.Join(devPath, "online"))
 			if online == "1" {
-				subtitle = "Connected"
+				subtitle = domain.T("Connected")
 			} else {
-				subtitle = "Disconnected"
+				subtitle = domain.T("Disconnected")
 			}
 		}
 

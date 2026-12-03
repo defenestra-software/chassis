@@ -7,6 +7,7 @@ import (
 
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
+	kit "gitlab.com/defenestra-software/go-adw-kit"
 
 	"defenestra.io/chassis/internal/core/domain"
 )
@@ -21,12 +22,12 @@ func (g *GtkUI) buildSidebarPage() *adw.NavigationPage {
 
 	g.searchBtn = gtk.NewToggleButton()
 	g.searchBtn.SetIconName("system-search-symbolic")
-	g.searchBtn.SetTooltipText("Search devices")
+	g.searchBtn.SetTooltipText(kit.T("Search devices"))
 	headerBar.PackStart(g.searchBtn)
 
 	contentBox := gtk.NewBox(gtk.OrientationVertical, 0)
 
-	catLabel := gtk.NewLabel("Categories")
+	catLabel := gtk.NewLabel(kit.T("Categories"))
 	catLabel.AddCSSClass("heading")
 	catLabel.AddCSSClass("dim-label")
 	catLabel.SetHAlign(gtk.AlignStart)
@@ -116,7 +117,7 @@ func (g *GtkUI) rebuildSidebar() {
 		icon := gtk.NewImageFromIconName(cat.iconName)
 		box.Append(icon)
 
-		label := gtk.NewLabel(cat.displayName)
+		label := gtk.NewLabel(kit.T(cat.displayName))
 		label.SetHAlign(gtk.AlignStart)
 		label.SetHExpand(true)
 		box.Append(label)
@@ -159,7 +160,7 @@ func (g *GtkUI) rebuildSidebar() {
 		icon := gtk.NewImageFromIconName("network-workgroup-symbolic")
 		box.Append(icon)
 
-		label := gtk.NewLabel("IOMMU Groups")
+		label := gtk.NewLabel(kit.T("IOMMU Groups"))
 		label.SetHAlign(gtk.AlignStart)
 		label.SetHExpand(true)
 		box.Append(label)
@@ -220,17 +221,17 @@ func (g *GtkUI) selectView(view string) {
 
 func (g *GtkUI) titleForView(view string) string {
 	if view == "iommu:all" {
-		return "IOMMU Groups"
+		return kit.T("IOMMU Groups")
 	}
 	if strings.HasPrefix(view, "iommu:") {
 		num := strings.TrimPrefix(view, "iommu:")
-		return fmt.Sprintf("IOMMU Group %s", num)
+		return fmt.Sprintf(kit.T("IOMMU Group %s"), num)
 	}
 	class := domain.DeviceClass(strings.TrimPrefix(view, "class:"))
 	for _, cat := range categoryRegistry {
 		if cat.class == class {
-			return cat.displayName
+			return kit.T(cat.displayName)
 		}
 	}
-	return "Devices"
+	return kit.T("Devices")
 }

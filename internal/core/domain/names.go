@@ -77,7 +77,7 @@ func ShortenDeviceName(fullName, vendor, product string) string {
 		if product != "" {
 			return product
 		}
-		return "Unknown Device"
+		return T("Unknown Device")
 	}
 
 	name := fullName

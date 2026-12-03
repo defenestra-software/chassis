@@ -7,7 +7,6 @@ vars:
   TEXT_DOMAIN: chassis
   PO_DIR: po
   LANGUAGES: de fr ja pt_BR
-  TOOLS: ../go-subspace
   VERSION:
     sh: git describe --tags --abbrev=0 2>/dev/null || echo "dev"
   VERSION_LDFLAGS: -X defenestra.io/chassis/internal/shared.Version={{.VERSION}}
@@ -140,25 +139,10 @@ tasks:
           msgfmt --check-format --output-file={{.DIST_DIR}}/locale/$lang/LC_MESSAGES/{{.TEXT_DOMAIN}}.mo {{.PO_DIR}}/$lang.po
         done
 
-  i18n:translate:
-    desc: "Fill untranslated messages with the model: task i18n:translate LOCALE=de"
-    cmds:
-      - test -n "{{.LOCALE}}" || { echo "LOCALE= is required"; exit 1; }
-      - python3 {{.TOOLS}}/tools/translate.py {{.LOCALE}} --batch 8
-
   i18n:stats:
     desc: "Translated / untranslated counts per language"
     cmds:
       - for lang in {{.LANGUAGES}}; do printf "%-6s " $lang; msgfmt --statistics --output-file=/dev/null {{.PO_DIR}}/$lang.po; done
-
-  i18n:pseudo:
-    desc: "Build a pseudo-locale (eo) that exposes unmarked strings and tight layouts"
-    deps: [i18n:extract]
-    cmds:
-      - python3 {{.TOOLS}}/tools/pseudo.py {{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot {{.DIST_DIR}}/pseudo.po
-      - mkdir -p {{.DIST_DIR}}/locale/eo/LC_MESSAGES
-      - msgfmt --output-file={{.DIST_DIR}}/locale/eo/LC_MESSAGES/{{.TEXT_DOMAIN}}.mo {{.DIST_DIR}}/pseudo.po
-      - echo "run with CHASSIS_LOCALEDIR={{.DIST_DIR}}/locale LANGUAGE=eo"
 
   i18n:check:
     desc: "Validate every catalogue: placeholders, plural counts, unresolved guesses"

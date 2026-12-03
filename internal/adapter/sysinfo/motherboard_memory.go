@@ -21,7 +21,7 @@ func (s *Scanner) ScanMotherboard() *domain.DeviceNode {
 
 	name := bb.Product
 	if name == "" {
-		name = "Motherboard"
+		name = domain.T("Motherboard")
 	}
 
 	mbInfo := &domain.MotherboardInfo{
@@ -47,9 +47,9 @@ func (s *Scanner) ScanMotherboard() *domain.DeviceNode {
 		mbInfo.MemoryModules = len(mem.Modules)
 	}
 
-	subtitle := "Motherboard"
+	subtitle := domain.T("Motherboard")
 	if mbInfo.TotalMemoryBytes > 0 {
-		subtitle = fmt.Sprintf("Motherboard · %s RAM", mbInfo.TotalMemoryString())
+		subtitle = fmt.Sprintf(domain.T("Motherboard · %s RAM"), mbInfo.TotalMemoryString())
 	}
 
 	node := &domain.DeviceNode{

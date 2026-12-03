@@ -65,10 +65,11 @@ func (p *ProcessorInfo) CacheSummary() string {
 
 func (p *ProcessorInfo) CoreString() string {
 	if p.Threads > p.Cores && p.Cores > 0 {
-		return fmt.Sprintf("%d cores, %d threads", p.Cores, p.Threads)
+		return fmt.Sprintf(TN("%d core", "%d cores", p.Cores), p.Cores) + ", " +
+			fmt.Sprintf(TN("%d thread", "%d threads", p.Threads), p.Threads)
 	}
 	if p.Cores > 0 {
-		return fmt.Sprintf("%d cores", p.Cores)
+		return fmt.Sprintf(TN("%d core", "%d cores", p.Cores), p.Cores)
 	}
 	return ""
 }

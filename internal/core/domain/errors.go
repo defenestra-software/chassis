@@ -1,15 +1,16 @@
 package domain
 
-import "errors"
+import "gitlab.com/defenestra-software/go-adw-kit/i18n"
 
+// Userf so a refusal crosses D-Bus translatable.
 var (
-	ErrDeviceNotFound   = errors.New("device not found")
-	ErrPermissionDenied = errors.New("permission denied by policy")
-	ErrDeviceBusy       = errors.New("device is busy")
-	ErrDriverNotFound   = errors.New("driver not found")
-	ErrInvalidPath      = errors.New("invalid device path")
-	ErrModuleLoadFailed = errors.New("failed to load kernel module")
-	ErrDriverNotBound   = errors.New("no driver is currently bound to this device")
+	ErrDeviceNotFound   error = i18n.Userf("device not found")
+	ErrPermissionDenied error = i18n.Userf("permission denied by policy")
+	ErrDeviceBusy       error = i18n.Userf("device is busy")
+	ErrDriverNotFound   error = i18n.Userf("driver not found")
+	ErrInvalidPath      error = i18n.Userf("invalid device path")
+	ErrModuleLoadFailed error = i18n.Userf("failed to load kernel module")
+	ErrDriverNotBound   error = i18n.Userf("no driver is currently bound to this device")
 )
 
 type OperationError struct {

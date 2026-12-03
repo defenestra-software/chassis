@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chassis\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 01:25-0600\n"
+"POT-Creation-Date: 2026-12-01 01:22-0600\n"
 "PO-Revision-Date: 2026-11-20 01:25-0600\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,623 +17,1780 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: internal/adapter/daemon/server_sysinfo.go:185
+#, c-format
+msgid "ROM file not found for %s"
+msgstr "%s の ROM ファイルが見つかりません"
+
+#: internal/adapter/daemon/server_sysinfo.go:199
+#, c-format
+msgid "ROM data is empty for %s"
+msgstr "%s の ROM データが空です"
+
+#: internal/adapter/sysinfo/enrichment.go:205
+#: internal/adapter/sysinfo/power.go:101
+#: internal/adapter/ui/gtk/detail_page.go:526
+#: internal/adapter/ui/gtk/detail_page.go:1017
+#: internal/adapter/ui/gtk/detail_page.go:1022
+#: internal/core/service/interface_extractor.go:544
+msgid "Connected"
+msgstr "接続済み"
+
+#: internal/adapter/sysinfo/enrichment.go:696
+#: internal/adapter/ui/gtk/detail_page.go:814
+msgid "Open"
+msgstr "オープン"
+
+#: internal/adapter/sysinfo/motherboard_memory.go:24
+#: internal/adapter/sysinfo/motherboard_memory.go:50
+#: internal/adapter/ui/gtk/detail_page.go:443
+#: internal/core/service/interface_extractor.go:605
+#: internal/core/service/interface_extractor.go:613
+msgid "Motherboard"
+msgstr "マザーボード"
+
+#: internal/adapter/sysinfo/motherboard_memory.go:52
+#: internal/core/service/interface_extractor.go:607
+#, c-format
+msgid "Motherboard · %s RAM"
+msgstr "マザーボード · %s RAM"
+
+#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/ui/gtk/detail_page.go:1231
+msgid "Charging"
+msgstr "充電中"
+
+#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/ui/gtk/detail_page.go:1232
+msgid "Discharging"
+msgstr "放電中"
+
+#: internal/adapter/sysinfo/power.go:39
+msgid "Not charging"
+msgstr "充電していません"
+
+#: internal/adapter/sysinfo/power.go:39
+msgid "Full"
+msgstr "満充電"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "Critical"
+msgstr "危険"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "Low"
+msgstr "低"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "Normal"
+msgstr "通常"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "High"
+msgstr "高"
+
+#: internal/adapter/sysinfo/power.go:92
+msgid "AC Adapter"
+msgstr "ACアダプター"
+
+#: internal/adapter/sysinfo/power.go:103
+#: internal/adapter/ui/gtk/detail_page.go:528
+#: internal/adapter/ui/gtk/detail_page.go:1028
+#: internal/core/service/interface_extractor.go:546
+msgid "Disconnected"
+msgstr "切断済み"
+
+#: internal/adapter/sysinfo/sensors.go:41
+#: internal/adapter/sysinfo/sensors.go:42
+#: internal/adapter/sysinfo/sensors.go:43
+msgid "CPU Temperature"
+msgstr "CPU 温度"
+
+#: internal/adapter/sysinfo/sensors.go:44
+msgid "ACPI Thermal Zone"
+msgstr "ACPI サーマルゾーン"
+
+#: internal/adapter/sysinfo/sensors.go:45
+#: internal/adapter/sysinfo/sensors.go:46
+msgid "GPU Temperature"
+msgstr "GPU 温度"
+
+#: internal/adapter/sysinfo/sensors.go:47
+#: internal/adapter/sysinfo/sensors.go:65
+#: internal/adapter/sysinfo/sensors.go:66
+#: internal/adapter/sysinfo/sensors.go:67
+msgid "WiFi Temperature"
+msgstr "Wi-Fi 温度"
+
+#: internal/adapter/sysinfo/sensors.go:48
+msgid "NVMe Temperature"
+msgstr "NVMe 温度"
+
+#: internal/adapter/sysinfo/sensors.go:49
+#: internal/adapter/sysinfo/sensors.go:50
+#: internal/adapter/sysinfo/sensors.go:51
+#: internal/adapter/sysinfo/sensors.go:52
+#: internal/adapter/sysinfo/sensors.go:53
+#: internal/adapter/sysinfo/sensors.go:54
+#: internal/adapter/sysinfo/sensors.go:55
+#: internal/adapter/sysinfo/sensors.go:56
+#: internal/adapter/sysinfo/sensors.go:57
+msgid "Motherboard Sensors"
+msgstr "マザーボードセンサー"
+
+#: internal/adapter/sysinfo/sensors.go:58
+msgid "ASUS Sensors"
+msgstr "ASUS センサー"
+
+#: internal/adapter/sysinfo/sensors.go:59
+#: internal/adapter/sysinfo/sensors.go:60
+msgid "Gigabyte Sensors"
+msgstr "Gigabyte センサー"
+
+#: internal/adapter/sysinfo/sensors.go:61
+msgid "ASUS EC Sensors"
+msgstr "ASUS EC センサー"
+
+#: internal/adapter/sysinfo/sensors.go:63
+#: internal/adapter/sysinfo/sensors.go:64
+msgid "Ethernet Temperature"
+msgstr "イーサネット温度"
+
+#: internal/adapter/sysinfo/sensors.go:68
+msgid "CPU Energy Monitor"
+msgstr "CPU 電力モニター"
+
+#: internal/adapter/sysinfo/sensors.go:182
+#, c-format
+msgid "Sensor %d"
+msgstr "センサー %d"
+
+#: internal/adapter/sysinfo/sensors.go:223
+#, c-format
+msgid "Fan %d"
+msgstr "ファン %d"
+
+#: internal/adapter/sysinfo/sensors.go:256
+#, c-format
+msgid "Voltage %d"
+msgstr "電圧 %d"
+
+#: internal/adapter/sysinfo/sensors.go:286
+#, c-format
+msgid "Power %d"
+msgstr "電力 %d"
+
+#: internal/adapter/ui/common/startup.go:130
+msgid "daemon not connected"
+msgstr "デーモンに接続されていません"
+
+#: internal/adapter/ui/gtk/about.go:22
+msgid "Device Manager for Linux"
+msgstr "Linux 用デバイスマネージャー"
+
+#: internal/adapter/ui/gtk/about.go:24 internal/adapter/ui/gtk/handlers.go:261
+msgid "Wiki"
+msgstr "Wiki"
+
+#: internal/adapter/ui/gtk/about.go:31
+msgid "translator-credits"
+msgstr ""
+
+#: internal/adapter/ui/gtk/app.go:204
+msgid "Error"
+msgstr "エラー"
+
+#: internal/adapter/ui/gtk/app.go:205
+msgid "OK"
+msgstr "OK"
+
+#: internal/adapter/ui/gtk/constants.go:12
+msgid "Graphics Card"
+msgstr "グラフィックスカード"
+
+#: internal/adapter/ui/gtk/constants.go:13
+msgid "Network Controller"
+msgstr "ネットワークコントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:14
+msgid "Storage Controller"
+msgstr "ストレージコントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:15
+msgid "Audio Device"
+msgstr "オーディオデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:16
+msgid "USB Controller"
+msgstr "USBコントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:17
+msgid "System Device"
+msgstr "システムデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:18
+msgid "Input Device"
+msgstr "入力デバイス"
+
+#: internal/adapter/ui/gtk/constants.go:19
+#: internal/core/service/interface_extractor.go:750
+msgid "Game Controller"
+msgstr "ゲームコントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:20
+msgid "Serial Controller"
+msgstr "シリアルコントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:21
+msgid "Wireless Device"
+msgstr "ワイヤレスデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:22
+#: internal/core/service/interface_extractor.go:671
+msgid "Camera"
+msgstr "カメラ"
+
+#: internal/adapter/ui/gtk/constants.go:23
+msgid "Printer"
+msgstr "プリンター"
+
+#: internal/adapter/ui/gtk/constants.go:24
+msgid "USB Hub"
+msgstr "USBハブ"
+
+#: internal/adapter/ui/gtk/constants.go:25
+msgid "Security Device"
+msgstr "セキュリティデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:26
+#: internal/adapter/ui/gtk/detail_page.go:359
+#: internal/core/service/interface_extractor.go:596
+msgid "Display"
+msgstr "ディスプレイ"
+
+#: internal/adapter/ui/gtk/constants.go:27
+#: internal/adapter/ui/gtk/detail_page.go:282
+#: internal/core/service/interface_extractor.go:576
+msgid "Processor"
+msgstr "プロセッサ"
+
+#: internal/adapter/ui/gtk/constants.go:28
+msgid "Sensor"
+msgstr "センサー"
+
+#: internal/adapter/ui/gtk/constants.go:29
+msgid "Power Supply"
+msgstr "電源ユニット"
+
+#: internal/adapter/ui/gtk/constants.go:30
+msgid "Lighting Controller"
+msgstr "照明コントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:31
+#: internal/adapter/ui/gtk/detail_page.go:480
+#: internal/core/service/interface_extractor.go:630
+msgid "Memory Module"
+msgstr "メモリモジュール"
+
+#: internal/adapter/ui/gtk/constants.go:32
+msgid "Portable Device"
+msgstr "ポータブルデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:33
+msgid "VR Headset"
+msgstr "VRヘッドセット"
+
+#: internal/adapter/ui/gtk/constants.go:34
+msgid "Other"
+msgstr "その他"
+
+#: internal/adapter/ui/gtk/constants.go:40
+#: internal/adapter/ui/gtk/constants.go:61
+#: internal/adapter/ui/gtk/detail_page.go:1055
+#: internal/core/service/interface_extractor.go:516
+msgid "Storage"
+msgstr "ストレージ"
+
+#: internal/adapter/ui/gtk/constants.go:41 internal/core/domain/storage.go:48
+msgid "Unknown"
+msgstr "不明"
+
+#: internal/adapter/ui/gtk/constants.go:45
+msgid "Can be disabled"
+msgstr "無効にできます"
+
+#: internal/adapter/ui/gtk/constants.go:46
+msgid "Supports hardware reset"
+msgstr "ハードウェアリセットをサポート"
+
+#: internal/adapter/ui/gtk/constants.go:57
+msgid "Processors"
+msgstr "プロセッサ"
+
+#: internal/adapter/ui/gtk/constants.go:58
+#: internal/adapter/ui/gtk/detail_page.go:904
+#: internal/core/service/interface_extractor.go:452
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: internal/adapter/ui/gtk/constants.go:59
+msgid "Displays"
+msgstr "ディスプレイ"
+
+#: internal/adapter/ui/gtk/constants.go:60
+msgid "Networking"
+msgstr "ネットワーク"
+
+#: internal/adapter/ui/gtk/constants.go:62
+msgid "Audio"
+msgstr "オーディオ"
+
+#: internal/adapter/ui/gtk/constants.go:64
+msgid "Input Devices"
+msgstr "入力デバイス"
+
+#: internal/adapter/ui/gtk/constants.go:65
+msgid "Game Controllers"
+msgstr "ゲームコントローラー"
+
+#: internal/adapter/ui/gtk/constants.go:66
+msgid "VR Headsets"
+msgstr "VRヘッドセット"
+
+#: internal/adapter/ui/gtk/constants.go:67
+msgid "Cameras"
+msgstr "カメラ"
+
+#: internal/adapter/ui/gtk/constants.go:68
+msgid "Memory"
+msgstr "メモリ"
+
+#: internal/adapter/ui/gtk/constants.go:69
+#: internal/adapter/ui/gtk/detail_page.go:589
+#: internal/core/service/interface_extractor.go:78
+#: internal/core/service/interface_extractor.go:140
+#: internal/core/service/interface_extractor.go:207
+#: internal/core/service/interface_extractor.go:471
+#: internal/core/service/interface_extractor.go:659
+msgid "Sensors"
+msgstr "センサー"
+
+#: internal/adapter/ui/gtk/constants.go:70
+msgid "Lighting"
+msgstr "照明"
+
+#: internal/adapter/ui/gtk/constants.go:71
+msgid "Power"
+msgstr "電源"
+
+#: internal/adapter/ui/gtk/constants.go:72
+msgid "Printers"
+msgstr "プリンター"
+
+#: internal/adapter/ui/gtk/constants.go:73
+msgid "Portable Devices"
+msgstr "ポータブルデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:74
+msgid "Security Devices"
+msgstr "セキュリティデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:75
+msgid "Serial Devices"
+msgstr "シリアルデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:76
+msgid "Debug Devices"
+msgstr "デバッグデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:77
+msgid "System Devices"
+msgstr "システムデバイス"
+
+#: internal/adapter/ui/gtk/constants.go:78
+msgid "Other Devices"
+msgstr "その他のデバイス"
+
+#: internal/adapter/ui/gtk/detail_page.go:138
+#: internal/adapter/ui/gtk/detail_page.go:643
+msgid "Device"
+msgstr "デバイス"
+
+#: internal/adapter/ui/gtk/detail_page.go:141
+msgid "Paths"
+msgstr "パス"
+
+#: internal/adapter/ui/gtk/detail_page.go:142
+#, c-format
+msgid "%d device path"
+msgid_plural "%d device paths"
+msgstr[0] "%d 個のデバイスパス"
+
+#: internal/adapter/ui/gtk/detail_page.go:238
+#: internal/adapter/ui/gtk/detail_page.go:262
+#: internal/adapter/ui/gtk/detail_page.go:487
+msgid "Type"
+msgstr "タイプ"
+
+#: internal/adapter/ui/gtk/detail_page.go:238
+#: internal/core/service/interface_extractor.go:732
+msgid "Vendor-specific debug interface"
+msgstr "ベンダー固有のデバッグインターフェース"
+
+#: internal/adapter/ui/gtk/detail_page.go:240
+#: internal/adapter/ui/gtk/detail_page.go:263
+#: internal/adapter/ui/gtk/detail_page.go:582
+#: internal/adapter/ui/gtk/detail_page.go:839
+#: internal/adapter/ui/gtk/detail_page.go:864
+msgid "Driver"
+msgstr "ドライバー"
+
+#: internal/adapter/ui/gtk/detail_page.go:248
+msgid "Port"
+msgstr "ポート"
+
+#: internal/adapter/ui/gtk/detail_page.go:250
+msgid "By ID"
+msgstr "ID で"
+
+#: internal/adapter/ui/gtk/detail_page.go:252
+msgid "By Path"
+msgstr "パスで"
+
+#: internal/adapter/ui/gtk/detail_page.go:261
+msgid "USB Host Controller"
+msgstr "USBホストコントローラー"
+
+#: internal/adapter/ui/gtk/detail_page.go:284
+#: internal/adapter/ui/gtk/detail_page.go:362
+#: internal/adapter/ui/gtk/detail_page.go:446
+#: internal/adapter/ui/gtk/detail_page.go:1058
+msgid "Model"
+msgstr "モデル"
+
+#: internal/adapter/ui/gtk/detail_page.go:293
+#: internal/adapter/ui/gtk/detail_page.go:445
+#: internal/adapter/ui/gtk/detail_page.go:471
+#: internal/adapter/ui/gtk/detail_page.go:492
+#: internal/adapter/ui/gtk/detail_page.go:516
+#: internal/adapter/ui/gtk/detail_page.go:832
+#: internal/adapter/ui/gtk/detail_page.go:849
+#: internal/adapter/ui/gtk/detail_page.go:907
+msgid "Vendor"
+msgstr "ベンダー"
+
+#: internal/adapter/ui/gtk/detail_page.go:295
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: internal/adapter/ui/gtk/detail_page.go:298
+msgid "Cores / Threads"
+msgstr "コア数 / スレッド数"
+
+#: internal/adapter/ui/gtk/detail_page.go:306
+#: internal/adapter/ui/gtk/detail_page.go:538
+msgid "Frequency"
+msgstr "周波数"
+
+#: internal/adapter/ui/gtk/detail_page.go:314
+msgid "Family / Model / Stepping"
+msgstr "ファミリー / モデル / ステッピング"
+
+#: internal/adapter/ui/gtk/detail_page.go:319
+msgid "Microcode"
+msgstr "マイクロコード"
+
+#: internal/adapter/ui/gtk/detail_page.go:332
+msgid "Cache"
+msgstr "キャッシュ"
+
+#: internal/adapter/ui/gtk/detail_page.go:335
+msgid "L1 Data"
+msgstr "L1データ"
+
+#: internal/adapter/ui/gtk/detail_page.go:338
+msgid "L1 Instruction"
+msgstr "L1命令"
+
+#: internal/adapter/ui/gtk/detail_page.go:361
+#: internal/adapter/ui/gtk/detail_page.go:913
+msgid "Manufacturer"
+msgstr "製造元"
+
+#: internal/adapter/ui/gtk/detail_page.go:365
+msgid "Screen Size"
+msgstr "画面サイズ"
+
+#: internal/adapter/ui/gtk/detail_page.go:368
+msgid "Resolution"
+msgstr "解像度"
+
+#: internal/adapter/ui/gtk/detail_page.go:371
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+#: internal/adapter/ui/gtk/detail_page.go:378
+#: internal/adapter/ui/gtk/detail_page.go:833
+msgid "Connection"
+msgstr "接続"
+
+#: internal/adapter/ui/gtk/detail_page.go:403
+#: internal/adapter/ui/gtk/detail_page.go:1061
+msgid "Serial"
+msgstr "シリアル"
+
+#: internal/adapter/ui/gtk/detail_page.go:407
+msgid "Manufactured"
+msgstr "製造日"
+
+#: internal/adapter/ui/gtk/detail_page.go:410
+msgid "EDID Version"
+msgstr "EDIDバージョン"
+
+#: internal/adapter/ui/gtk/detail_page.go:423
+msgid "Supported Resolutions"
+msgstr "サポートされている解像度"
+
+#: internal/adapter/ui/gtk/detail_page.go:424
+#, c-format
+msgid "%d resolution"
+msgid_plural "%d resolutions"
+msgstr[0] "%d 個の解像度"
+
+#: internal/adapter/ui/gtk/detail_page.go:448
+#: internal/adapter/ui/gtk/detail_page.go:472
+msgid "Version"
+msgstr "バージョン"
+
+#: internal/adapter/ui/gtk/detail_page.go:450
+#: internal/adapter/ui/gtk/detail_page.go:496
+msgid "Serial Number"
+msgstr "シリアル番号"
+
+#: internal/adapter/ui/gtk/detail_page.go:455
+#, c-format
+msgid "%s (%d module)"
+msgid_plural "%s (%d modules)"
+msgstr[0] "%s (%d 個のモジュール)"
+
+#: internal/adapter/ui/gtk/detail_page.go:457
+msgid "Total Installed Memory"
+msgstr "インストールされている合計メモリ"
+
+#: internal/adapter/ui/gtk/detail_page.go:469
+msgid "Firmware / BIOS"
+msgstr "ファームウェア / BIOS"
+
+#: internal/adapter/ui/gtk/detail_page.go:473
+msgid "Date"
+msgstr "日付"
+
+#: internal/adapter/ui/gtk/detail_page.go:483
+#: internal/adapter/ui/gtk/detail_page.go:1067
+msgid "Capacity"
+msgstr "容量"
+
+#: internal/adapter/ui/gtk/detail_page.go:485
+msgid "Slot"
+msgstr "スロット"
+
+#: internal/adapter/ui/gtk/detail_page.go:490
+msgid "Speed"
+msgstr "速度"
+
+#: internal/adapter/ui/gtk/detail_page.go:494
+msgid "Part Number"
+msgstr "部品番号"
+
+#: internal/adapter/ui/gtk/detail_page.go:498
+msgid "Rank"
+msgstr "ランク"
+
+#: internal/adapter/ui/gtk/detail_page.go:511
+#: internal/core/service/interface_extractor.go:536
+msgid "Wireless"
+msgstr "ワイヤレス"
+
+#: internal/adapter/ui/gtk/detail_page.go:513
+#: internal/core/service/interface_extractor.go:531
+msgid "Network"
+msgstr "ネットワーク"
+
+#: internal/adapter/ui/gtk/detail_page.go:517
+#: internal/adapter/ui/gtk/detail_page.go:853
+msgid "Product"
+msgstr "製品"
+
+#: internal/adapter/ui/gtk/detail_page.go:519
+#: internal/adapter/ui/gtk/detail_page.go:1070
+msgid "Interface"
+msgstr "インターフェース"
+
+#: internal/adapter/ui/gtk/detail_page.go:520
+msgid "MAC Address"
+msgstr "MACアドレス"
+
+#: internal/adapter/ui/gtk/detail_page.go:530
+msgid "Dormant"
+msgstr "休止中"
+
+#: internal/adapter/ui/gtk/detail_page.go:532
+#: internal/adapter/ui/gtk/detail_page.go:1168
+msgid "Status"
+msgstr "状態"
+
+#: internal/adapter/ui/gtk/detail_page.go:536
+msgid "Network (SSID)"
+msgstr "ネットワーク（SSID）"
+
+#: internal/adapter/ui/gtk/detail_page.go:537
+msgid "Signal Strength"
+msgstr "信号強度"
+
+#: internal/adapter/ui/gtk/detail_page.go:539
+msgid "Bit Rate"
+msgstr "ビットレート"
+
+#: internal/adapter/ui/gtk/detail_page.go:540
+msgid "Security"
+msgstr "セキュリティ"
+
+#: internal/adapter/ui/gtk/detail_page.go:566
+msgid "Link Speed"
+msgstr "リンク速度"
+
+#: internal/adapter/ui/gtk/detail_page.go:570
+msgid "Duplex"
+msgstr "デュプレックス"
+
+#: internal/adapter/ui/gtk/detail_page.go:830
+msgid "Bluetooth Device"
+msgstr "Bluetoothデバイス"
+
+#: internal/adapter/ui/gtk/detail_page.go:846
+#: internal/adapter/ui/gtk/shortcuts.go:56
+#: internal/core/service/interface_extractor.go:690
+msgid "General"
+msgstr "全般"
+
+#: internal/adapter/ui/gtk/detail_page.go:860
+msgid "None"
+msgstr "なし"
+
+#: internal/adapter/ui/gtk/detail_page.go:871
+#, c-format
+msgid "IOMMU Group %d"
+msgstr "IOMMUグループ %d"
+
+#: internal/adapter/ui/gtk/detail_page.go:893
+msgid "No other devices in this group"
+msgstr "このグループには他のデバイスはありません"
+
+#: internal/adapter/ui/gtk/detail_page.go:922
+msgid "Graphics Driver"
+msgstr "グラフィックスドライバー"
+
+#: internal/adapter/ui/gtk/detail_page.go:926
+msgid "Description"
+msgstr "説明"
+
+#: internal/adapter/ui/gtk/detail_page.go:934
+#, c-format
+msgid "%s (%.1f GB used)"
+msgstr "%s (%.1f GB 使用)"
+
+#: internal/adapter/ui/gtk/detail_page.go:936
+#, c-format
+msgid "%s (%d MB used)"
+msgstr "%s (%d MB 使用)"
+
+#: internal/adapter/ui/gtk/detail_page.go:939
+msgid "Video Memory"
+msgstr "ビデオメモリ"
+
+#: internal/adapter/ui/gtk/detail_page.go:947
+msgid "GPU Clock"
+msgstr "GPUクロック"
+
+#: internal/adapter/ui/gtk/detail_page.go:955
+msgid "Memory Clock"
+msgstr "メモリクロック"
+
+#: internal/adapter/ui/gtk/detail_page.go:959
+msgid "VRAM Vendor"
+msgstr "VRAMベンダー"
+
+#: internal/adapter/ui/gtk/detail_page.go:963
+msgid "GPU Serial"
+msgstr "GPUシリアル"
+
+#: internal/adapter/ui/gtk/detail_page.go:974
+#, c-format
+msgid "%s (max: %s)"
+msgstr "%s（最大：%s）"
+
+#: internal/adapter/ui/gtk/detail_page.go:977
+msgid "PCIe Link"
+msgstr "PCIeリンク"
+
+#: internal/adapter/ui/gtk/detail_page.go:991
+msgid "Save"
+msgstr "保存"
+
+#: internal/adapter/ui/gtk/detail_page.go:994
+msgid "Save VBIOS ROM to a file"
+msgstr "VBIOS ROMをファイルに保存"
+
+#: internal/adapter/ui/gtk/detail_page.go:1008
+msgid "Display Outputs"
+msgstr "ディスプレイ出力"
+
+#: internal/adapter/ui/gtk/detail_page.go:1064
+msgid "Firmware"
+msgstr "ファームウェア"
+
+#: internal/adapter/ui/gtk/detail_page.go:1073
+msgid "State"
+msgstr "状態"
+
+#: internal/adapter/ui/gtk/detail_page.go:1076
+msgid "Block Device"
+msgstr "ブロックデバイス"
+
+#: internal/adapter/ui/gtk/detail_page.go:1084
+msgid "Drive Health (SMART)"
+msgstr "ドライブの状態（SMART）"
+
+#: internal/adapter/ui/gtk/detail_page.go:1088
+msgid "Health Status"
+msgstr "ヘルスステータス"
+
+#: internal/adapter/ui/gtk/detail_page.go:1103
+msgid "Life Used"
+msgstr "使用済み寿命"
+
+#: internal/adapter/ui/gtk/detail_page.go:1106
+msgid "Available Spare"
+msgstr "利用可能なスペア"
+
+#: internal/adapter/ui/gtk/detail_page.go:1109
+msgid "Power-On Hours"
+msgstr "起動時間"
+
+#: internal/adapter/ui/gtk/detail_page.go:1112
+msgid "Power Cycles"
+msgstr "電源サイクル数"
+
+#: internal/adapter/ui/gtk/detail_page.go:1115
+msgid "Unsafe Shutdowns"
+msgstr "異常なシャットダウン"
+
+#: internal/adapter/ui/gtk/detail_page.go:1118
+msgid "Media Errors"
+msgstr "メディアエラー"
+
+#: internal/adapter/ui/gtk/detail_page.go:1121
+msgid "Total Read"
+msgstr "読み込み総量"
+
+#: internal/adapter/ui/gtk/detail_page.go:1124
+msgid "Total Written"
+msgstr "合計書き込み量"
+
+#: internal/adapter/ui/gtk/detail_page.go:1148
+msgid "Battery"
+msgstr "バッテリー"
+
+#: internal/adapter/ui/gtk/detail_page.go:1156
+msgid "Charge"
+msgstr "充電"
+
+#: internal/adapter/ui/gtk/detail_page.go:1163
+msgid "Charge Level"
+msgstr "充電レベル"
+
+#: internal/adapter/ui/gtk/detail_page.go:1233
+msgid "Empty"
+msgstr "空"
+
+#: internal/adapter/ui/gtk/detail_page.go:1234
+msgid "Fully charged"
+msgstr "完全に充電済み"
+
+#: internal/adapter/ui/gtk/detail_page.go:1235
+msgid "Pending charge"
+msgstr "充電待ち"
+
+#: internal/adapter/ui/gtk/detail_page.go:1236
+msgid "Pending discharge"
+msgstr "放電待ち"
+
+#: internal/adapter/ui/gtk/detail_page.go:1268
+msgid "Technical Details"
+msgstr "技術詳細"
+
+#: internal/adapter/ui/gtk/detail_page.go:1269
+msgid "Internal identifiers and capabilities"
+msgstr "内部識別子と機能"
+
+#: internal/adapter/ui/gtk/detail_page.go:1271
+msgid "Internal ID"
+msgstr "内部ID"
+
+#: internal/adapter/ui/gtk/detail_page.go:1272
+msgid "Sysfs Path"
+msgstr "Sysfsパス"
+
+#: internal/adapter/ui/gtk/detail_page.go:1278
+msgid "Bus Type"
+msgstr "バスタイプ"
+
+#: internal/adapter/ui/gtk/detail_page.go:1284
+msgid "Device Class"
+msgstr "デバイスクラス"
+
+#: internal/adapter/ui/gtk/detail_page.go:1287
+msgid "Class Code"
+msgstr "クラスコード"
+
+#: internal/adapter/ui/gtk/detail_page.go:1299
+msgid "Capabilities"
+msgstr "機能"
+
+#: internal/adapter/ui/gtk/detail_page.go:1303
+msgid "DRM Device"
+msgstr "DRM デバイス"
+
+#: internal/adapter/ui/gtk/detail_page.go:1307
+msgid "Subsystem"
+msgstr "サブシステム"
+
+#: internal/adapter/ui/gtk/detail_page.go:1324
+msgid "Hardware Resources"
+msgstr "ハードウェアリソース"
+
+#: internal/adapter/ui/gtk/detail_page.go:1325
+msgid "IRQ, memory, and I/O assignments"
+msgstr "IRQ、メモリ、および I/O 割り当て"
+
+#: internal/adapter/ui/gtk/detail_page.go:1330
+#, c-format
+msgid "%d (MSI: %d IRQs)"
+msgstr "%d (MSI: %d IRQ)"
+
+#: internal/adapter/ui/gtk/detail_page.go:1336
+msgid "NUMA Node"
+msgstr "NUMA ノード"
+
+#: internal/adapter/ui/gtk/detail_page.go:1340
+msgid "CPU Affinity"
+msgstr "CPU アフィニティ"
+
+#: internal/adapter/ui/gtk/detail_page.go:1344
+#, c-format
+msgid "Memory BAR%d"
+msgstr "メモリ BAR%d"
+
+#: internal/adapter/ui/gtk/detail_page.go:1347
+msgid "(prefetchable)"
+msgstr "（プリフェッチ可能）"
+
+#: internal/adapter/ui/gtk/detail_page.go:1357
+#, c-format
+msgid "I/O BAR%d"
+msgstr "I/O BAR%d"
+
+#: internal/adapter/ui/gtk/detail_page.go:1379
+#, c-format
+msgid "%d more region"
+msgid_plural "%d more regions"
+msgstr[0] "%d 個の追加領域"
+
+#: internal/adapter/ui/gtk/device_list.go:21
+msgid "Search devices…"
+msgstr "デバイスを検索…"
+
+#: internal/adapter/ui/gtk/device_list.go:84
+msgid "Select a Category"
+msgstr "カテゴリを選択"
+
+#: internal/adapter/ui/gtk/device_list.go:85
+msgid "Choose a device category from the sidebar to browse hardware"
+msgstr "サイドバーからデバイスのカテゴリを選択して、ハードウェアを参照してください"
+
+#: internal/adapter/ui/gtk/device_list.go:116
+#: internal/adapter/ui/gtk/device_list.go:362
+#: internal/adapter/ui/gtk/sidebar.go:236
+msgid "Devices"
+msgstr "デバイス"
+
+#: internal/adapter/ui/gtk/device_list.go:203
+#, c-format
+msgid "Search: %s"
+msgstr "検索: %s"
+
+#: internal/adapter/ui/gtk/device_list.go:229
+#, c-format
+msgid "Group %d"
+msgstr "グループ %d"
+
+#: internal/adapter/ui/gtk/device_list.go:241
+msgid "No driver"
+msgstr "ドライバーなし"
+
+#: internal/adapter/ui/gtk/handlers.go:27
+msgid "Disable"
+msgstr "無効にする"
+
+#: internal/adapter/ui/gtk/handlers.go:29
+msgid "Detach the driver and disable this device"
+msgstr "ドライバーを解除して、このデバイスを無効にします"
+
+#: internal/adapter/ui/gtk/handlers.go:34
+msgid "Disable Device"
+msgstr "デバイスを無効にする"
+
+#: internal/adapter/ui/gtk/handlers.go:35
+msgid ""
+"This will disable %q by detaching its driver (%s).\n"
+"\n"
+"The device will stop functioning until re-enabled."
+msgstr ""
+"これにより、%qのドライバー（%s）が解除され、無効になります。\n"
+"\n"
+"デバイスは、再度有効になるまで機能しなくなります。"
+
+#: internal/adapter/ui/gtk/handlers.go:40
+msgid "Enable"
+msgstr "有効にする"
+
+#: internal/adapter/ui/gtk/handlers.go:42
+msgid "Restore the default driver"
+msgstr "デフォルトのドライバーを復元する"
+
+#: internal/adapter/ui/gtk/handlers.go:46
+msgid "Enable Device"
+msgstr "デバイスを有効にする"
+
+#: internal/adapter/ui/gtk/handlers.go:47
+msgid "This will enable %q by loading the appropriate driver."
+msgstr "これにより、適切なドライバーがロードされ、%qが有効になります。"
+
+#: internal/adapter/ui/gtk/handlers.go:53
+#: internal/adapter/ui/gtk/handlers.go:151
+msgid "Change Driver"
+msgstr "ドライバーを変更"
+
+#: internal/adapter/ui/gtk/handlers.go:54
+msgid "Bind a specific driver to this device"
+msgstr "このデバイスに特定のドライバーをバインドします"
+
+#: internal/adapter/ui/gtk/handlers.go:64
+#: internal/adapter/ui/gtk/handlers.go:154
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: internal/adapter/ui/gtk/handlers.go:65
+msgid "Confirm"
+msgstr "確認"
+
+#: internal/adapter/ui/gtk/handlers.go:111
+msgid "Disabling device…"
+msgstr "デバイスを無効化しています…"
+
+#: internal/adapter/ui/gtk/handlers.go:113
+msgid "Enabling device…"
+msgstr "デバイスを有効化しています…"
+
+#: internal/adapter/ui/gtk/handlers.go:115
+msgid "Working…"
+msgstr "処理中です…"
+
+#: internal/adapter/ui/gtk/handlers.go:122
+msgid "Device disabled"
+msgstr "デバイスが無効化されました"
+
+#: internal/adapter/ui/gtk/handlers.go:124
+msgid "Device enabled"
+msgstr "デバイスが有効化されました"
+
+#: internal/adapter/ui/gtk/handlers.go:126
+msgid "Driver bound"
+msgstr "ドライバーをバインドしました"
+
+#: internal/adapter/ui/gtk/handlers.go:128
+msgid "Done"
+msgstr "完了"
+
+#: internal/adapter/ui/gtk/handlers.go:152
+msgid ""
+"Enter the driver name to bind to %q.\n"
+"\n"
+"The current driver will be unbound first."
+msgstr ""
+"%q にバインドするドライバー名を入力してください。\n"
+"\n"
+"現在のドライバーは先にアンバインドされます。"
+
+#: internal/adapter/ui/gtk/handlers.go:155
+msgid "Apply"
+msgstr "適用"
+
+#: internal/adapter/ui/gtk/handlers.go:161
+msgid "e.g. r8169, nvidia, nouveau"
+msgstr "例：r8169、nvidia、nouveau"
+
+#: internal/adapter/ui/gtk/handlers.go:181
+#, c-format
+msgid "Changing driver to %s…"
+msgstr "ドライバーを %s に変更中です…"
+
+#: internal/adapter/ui/gtk/handlers.go:200
+#, c-format
+msgid "Driver changed to %s"
+msgstr "ドライバーを %s に変更しました"
+
+#: internal/adapter/ui/gtk/handlers.go:212
+msgid "Save VBIOS ROM"
+msgstr "VBIOS ROM を保存"
+
+#: internal/adapter/ui/gtk/handlers.go:227
+msgid "Reading VBIOS ROM…"
+msgstr "VBIOS ROM の読み込み中…"
+
+#: internal/adapter/ui/gtk/handlers.go:237
+#, c-format
+msgid "VBIOS saved to %s"
+msgstr "VBIOS を %s に保存しました"
+
+#: internal/adapter/ui/gtk/handlers.go:250
+msgid "Rescan Devices"
+msgstr "デバイスを再スキャン"
+
+#: internal/adapter/ui/gtk/handlers.go:255
+msgid "Setup Service…"
+msgstr "サービスの設定…"
+
+#: internal/adapter/ui/gtk/handlers.go:260
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+#: internal/adapter/ui/gtk/handlers.go:262
+msgid "About"
+msgstr "アプリケーションについて"
+
+#: internal/adapter/ui/gtk/handlers.go:286
+msgid "Service installed. Restart Chassis for full functionality."
+msgstr "サービスがインストールされました。Chassis を再起動して、すべての機能を有効にしてください。"
+
+#: internal/adapter/ui/gtk/setup.go:19
+msgid "Chassis Setup"
+msgstr "Chassis 設定"
+
+#: internal/adapter/ui/gtk/setup.go:21
+msgid "Welcome to Chassis"
+msgstr "Chassis へようこそ"
+
+#: internal/adapter/ui/gtk/setup.go:22
+msgid "An optional system service enables driver management for your devices."
+msgstr "オプションのシステムサービスにより、デバイスのドライバー管理が可能になります。"
+
+#: internal/adapter/ui/gtk/setup.go:23
+msgid "Optional Service"
+msgstr "オプションのサービス"
+
+#: internal/adapter/ui/gtk/setup.go:29
+msgid "System Service"
+msgstr "システムサービス"
+
+#: internal/adapter/ui/gtk/setup.go:30
+msgid "Enables driver binding, unbinding, and module management"
+msgstr "ドライバーのバインド、アンバインド、およびモジュールの管理を有効にします"
+
+#: internal/adapter/ui/gtk/shortcuts.go:57
+#: internal/adapter/ui/gtk/sidebar.go:25
+msgid "Search devices"
+msgstr "デバイスを検索"
+
+#: internal/adapter/ui/gtk/shortcuts.go:58
+msgid "Rescan devices"
+msgstr "デバイスを再スキャン"
+
+#: internal/adapter/ui/gtk/shortcuts.go:59
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#: internal/adapter/ui/gtk/shortcuts.go:60
+msgid "Quit"
+msgstr "終了"
+
+#: internal/adapter/ui/gtk/sidebar.go:30
+msgid "Categories"
+msgstr "カテゴリ"
+
+#: internal/adapter/ui/gtk/sidebar.go:163
+#: internal/adapter/ui/gtk/sidebar.go:224
+msgid "IOMMU Groups"
+msgstr "IOMMUグループ"
+
+#: internal/adapter/ui/gtk/sidebar.go:228
+#, c-format
+msgid "IOMMU Group %s"
+msgstr "IOMMUグループ %s"
+
+#: internal/core/domain/device.go:119
+#, c-format
+msgid "%d byte"
+msgid_plural "%d bytes"
+msgstr[0] "%d バイト"
+
+#: internal/core/domain/display.go:59
+#, c-format
+msgid "Week %d, %d"
+msgstr "%d週目、%d"
+
+#: internal/core/domain/errors.go:7
+msgid "device not found"
+msgstr "デバイスが見つかりませんでした"
+
+#: internal/core/domain/errors.go:8
+msgid "permission denied by policy"
+msgstr "ポリシーによりアクセスが拒否されました"
+
+#: internal/core/domain/errors.go:9
+msgid "device is busy"
+msgstr "デバイスが使用中です"
+
+#: internal/core/domain/errors.go:10
+msgid "driver not found"
+msgstr "ドライバーが見つかりませんでした"
+
+#: internal/core/domain/errors.go:11
+msgid "invalid device path"
+msgstr "無効なデバイスパスです"
+
+#: internal/core/domain/errors.go:12
+msgid "failed to load kernel module"
+msgstr "カーネルモジュールの読み込みに失敗しました"
+
+#: internal/core/domain/errors.go:13
+msgid "no driver is currently bound to this device"
+msgstr "現在、このデバイスにバインドされているドライバーはありません"
+
+#: internal/core/domain/monitor.go:112 internal/core/domain/storage.go:41
+#: internal/core/domain/storage.go:71
+msgid "N/A"
+msgstr "該当なし"
+
+#: internal/core/domain/names.go:80
+msgid "Unknown Device"
+msgstr "不明なデバイス"
+
+#: internal/core/domain/processor.go:68 internal/core/domain/processor.go:72
+#, c-format
+msgid "%d core"
+msgid_plural "%d cores"
+msgstr[0] "%d コア"
+
+#: internal/core/domain/processor.go:69
+#, c-format
+msgid "%d thread"
+msgid_plural "%d threads"
+msgstr[0] "%d スレッド"
+
+#: internal/core/domain/sensor.go:34
+#, c-format
+msgid "critical: %.0f"
+msgstr "危険: %.0f"
+
+#: internal/core/domain/sensor.go:37
+#, c-format
+msgid "max: %.0f"
+msgstr "最大: %.0f"
+
+#: internal/core/service/interface_extractor.go:490
+#, c-format
+msgid "Display Output: %s"
+msgstr "ディスプレイ出力: %s"
+
+#: internal/core/service/interface_extractor.go:724
+msgid "Serial Device"
+msgstr "シリアルデバイス"
+
+#: internal/core/service/interface_extractor.go:740
+msgid "Debug Port"
+msgstr "デバッグポート"
+
 #: addressbook.go:122 addressbook.go:288
 msgid "Addresses"
-msgstr ""
+msgstr "住所"
 
 #: addressbook.go:206
 msgid "Couldn't load the addresses"
-msgstr ""
-
-#: addressbook.go:251
-msgid "None"
-msgstr ""
+msgstr "住所の読み込みに失敗しました"
 
 #: addressbook.go:278 addressbook.go:408
 msgid "Add"
-msgstr ""
+msgstr "追加"
 
 #: addressbook.go:303
 msgid "Edit…"
-msgstr ""
+msgstr "編集…"
 
 #: addressbook.go:304
 msgid "Delete…"
-msgstr ""
+msgstr "削除…"
 
 #: addressbook.go:310
 msgid "Address actions"
-msgstr ""
+msgstr "住所の操作"
 
 #: addressbook.go:364
 msgid "Label (e.g. Billing, Head office)"
-msgstr ""
+msgstr "ラベル（例：請求先、本社）"
 
 #: addressbook.go:365
 msgid "Recipient (a person or department, e.g. Accounts Payable)"
-msgstr ""
+msgstr "受取人（担当者または部署、例：支払部門）"
 
 #: addressbook.go:366
 msgid "Line 1"
-msgstr ""
+msgstr "1行目"
 
 #: addressbook.go:367
 msgid "Line 2"
-msgstr ""
+msgstr "2行目"
 
 #: addressbook.go:368
 msgid "District or neighbourhood"
-msgstr ""
+msgstr "地区"
 
 #: addressbook.go:369
 msgid "City"
-msgstr ""
+msgstr "市区町村"
 
 #: addressbook.go:370
 msgid "State, province or region"
-msgstr ""
+msgstr "都道府県・州・地域"
 
 #: addressbook.go:371
 msgid "Postal code"
-msgstr ""
+msgstr "郵便番号"
 
 #: addressbook.go:382 addressbook.go:551
 msgid "Country"
-msgstr ""
+msgstr "国"
 
 #: addressbook.go:408
 msgid "Add Address"
-msgstr ""
+msgstr "住所を追加"
 
 #: addressbook.go:410
 msgid "Edit Address"
-msgstr ""
-
-#: addressbook.go:410
-msgid "Save"
-msgstr ""
+msgstr "住所を編集"
 
 #: addressbook.go:443
 msgid "Couldn't save the address"
-msgstr ""
+msgstr "住所を保存できませんでした"
 
 #: addressbook.go:483
 msgid "Search countries"
-msgstr ""
+msgstr "国を検索"
 
 #: addressbook.go:491
 msgid "No countries match"
-msgstr ""
+msgstr "一致する国はありません"
 
 #: addressbook.go:568
 msgid "An address needs its first line"
-msgstr ""
+msgstr "住所には1行目が必要です"
 
 #: addressbook.go:570
 msgid "An address needs a city"
-msgstr ""
+msgstr "住所には市区町村が必要です"
 
 #: addressbook.go:572
 msgid "An address needs a country"
-msgstr ""
+msgstr "住所には国が必要です"
 
 #: addressbook.go:581
 #, c-format
 msgid "Permanently deletes %s."
-msgstr ""
+msgstr "%s を完全に削除します。"
 
 #: addressbook.go:587
 msgid "Delete address?"
-msgstr ""
-
-#: addressbook.go:588 license.go:417
-msgid "Cancel"
-msgstr ""
+msgstr "住所を削除しますか？"
 
 #: addressbook.go:589
 msgid "Delete"
-msgstr ""
+msgstr "削除"
 
 #: addressbook.go:600
 msgid "Couldn't delete the address"
-msgstr ""
+msgstr "住所を削除できませんでした"
 
 #: agreement.go:48
 msgid "License Agreement"
-msgstr ""
+msgstr "ライセンス契約"
 
 #: agreement.go:96
 msgid "Decline"
-msgstr ""
+msgstr "拒否する"
 
 #: agreement.go:97
 msgid "Accept"
-msgstr ""
+msgstr "同意する"
 
 #: daterow.go:48
 msgid "Choose a date"
-msgstr ""
+msgstr "日付を選択"
 
 #: daterow.go:54
 msgid "Clear the date"
-msgstr ""
+msgstr "日付をクリア"
 
 #: daterow.go:151
 msgid "Not set"
-msgstr ""
+msgstr "未設定"
 
 #: daterow.go:165
 #, no-c-format
 msgid "%b %-e, %Y"
-msgstr ""
+msgstr "%Y年%-m月%-d日"
 
 #: license.go:108
 #, c-format
 msgid "%s License"
-msgstr ""
-
-#: license.go:116
-msgid "Status"
-msgstr ""
+msgstr "%s ライセンス"
 
 #: license.go:117
 msgid "Activation"
-msgstr ""
+msgstr "アクティベーション"
 
 #: license.go:118 syncindicator.go:85 syncindicator.go:87
 msgid "Offline"
-msgstr ""
-
-#: license.go:165
-msgid "Unknown"
-msgstr ""
+msgstr "オフライン"
 
 #: license.go:183
 msgid "Loading…"
-msgstr ""
+msgstr "読み込み中…"
 
 #: license.go:189
 msgid "Refresh"
-msgstr ""
+msgstr "更新"
 
 #: license.go:190
 msgid "Ask My Defenestra for the current terms, after a renewal"
-msgstr ""
+msgstr "更新後など、My Defenestra に現在の条件を問い合わせます"
 
 #: license.go:191 license.go:418
 msgid "Deactivate"
-msgstr ""
+msgstr "ライセンスの無効化"
 
 #: license.go:197
 msgid "Enter a License Key"
-msgstr ""
+msgstr "ライセンスキーを入力"
 
 #: license.go:222 license.go:362 license.go:426
 msgid "Contacting My Defenestra…"
-msgstr ""
+msgstr "My Defenestra に接続中…"
 
 #: license.go:232
 msgid "License Key"
-msgstr ""
+msgstr "ライセンスキー"
 
 #: license.go:233 license.go:342
-msgid ""
-"The key My Defenestra shows for your purchase. Dashes and case do not matter."
-msgstr ""
+msgid "The key My Defenestra shows for your purchase. Dashes and case do not matter."
+msgstr "購入時に My Defenestra に表示されるキーです。ハイフンと大文字・小文字は区別されません。"
 
 #: license.go:235 license.go:451
 msgid "License key"
-msgstr ""
+msgstr "ライセンスキー"
 
 #: license.go:236
 msgid "Activate"
-msgstr ""
+msgstr "アクティベート"
 
 #: license.go:244
 msgid "License File"
-msgstr ""
+msgstr "ライセンスファイル"
 
 #: license.go:245
 msgid "The file downloaded from My Defenestra for this computer."
-msgstr ""
+msgstr "このコンピューター用に My Defenestra からダウンロードしたファイルです。"
 
 #: license.go:247
 msgid "Open a License File…"
-msgstr ""
+msgstr "ライセンスファイルを開く…"
 
 #: license.go:270
 msgid "Offline Activation"
-msgstr ""
+msgstr "オフラインアクティベーション"
 
 #: license.go:271
-msgid ""
-"For a computer without internet, My Defenestra writes a license file for "
-"this computer's ID."
-msgstr ""
+msgid "For a computer without internet, My Defenestra writes a license file for this computer's ID."
+msgstr "インターネットのないコンピューターのために、My Defenestra はこのコンピューターの ID 用のライセンスファイルを作成します。"
 
 #: license.go:274
 msgid "1. Copy this computer's ID"
-msgstr ""
+msgstr "1. このコンピューターの ID をコピー"
 
 #: license.go:276
 msgid "Copy"
-msgstr ""
+msgstr "コピー"
 
 #: license.go:280
 msgid "Unavailable on this computer"
-msgstr ""
+msgstr "このコンピューターでは利用できません"
 
 #: license.go:287
 msgid "ID copied"
-msgstr ""
+msgstr "ID をコピーしました"
 
 #: license.go:294
 msgid "2. Download the file from My Defenestra"
-msgstr ""
+msgstr "2. My Defenestra からファイルをダウンロード"
 
 #: license.go:295
-msgid ""
-"On any computer with internet, go to Licenses, select this product, enter "
-"the ID, and download."
-msgstr ""
+msgid "On any computer with internet, go to Licenses, select this product, enter the ID, and download."
+msgstr "インターネットに接続された任意のコンピューターで「ライセンス」を開き、この製品を選択して ID を入力し、ダウンロードします。"
 
 #: license.go:300
 msgid "3. Open the license file here"
-msgstr ""
+msgstr "3. ここでライセンスファイルを開く"
 
 #: license.go:301
 msgid "The file is named after this computer's ID."
-msgstr ""
+msgstr "ファイル名はこのコンピューターの ID です。"
 
 #: license.go:344
 msgid "Another key replaces the current activation."
-msgstr ""
+msgstr "別のキーを入力すると現在のアクティベーションが置き換えられます。"
 
 #: license.go:354
 msgid "Type the license key first."
-msgstr ""
+msgstr "まずライセンスキーを入力してください。"
 
 #: license.go:369
 msgid "License files"
-msgstr ""
+msgstr "ライセンスファイル"
 
 #: license.go:373
 msgid "Open a License File"
-msgstr ""
+msgstr "ライセンスファイルを開く"
 
 #: license.go:381
 msgid "Reading the file…"
-msgstr ""
+msgstr "ファイルを読み込み中…"
 
 #: license.go:416
 msgid "Deactivate this computer?"
-msgstr ""
+msgstr "このコンピューターのライセンスを無効化しますか？"
 
 #: license.go:416
-msgid ""
-"The license is freed for another computer. This product stops until a key is "
-"entered again."
-msgstr ""
+msgid "The license is freed for another computer. This product stops until a key is entered again."
+msgstr "ライセンスは別のコンピューターで使えるようになります。この製品は再度キーを入力するまで使用できません。"
 
 #: license.go:449
 msgid "Edition"
-msgstr ""
-
-#: license.go:450
-msgid "Type"
-msgstr ""
+msgstr "エディション"
 
 #: license.go:452
 msgid "Licensed to"
-msgstr ""
+msgstr "ライセンス所有者"
 
 #: license.go:453
 msgid "Computer"
-msgstr ""
+msgstr "コンピューター"
 
 #: license.go:456
 msgid "Instance ID"
-msgstr ""
+msgstr "インスタンスID"
 
 #: license.go:458
 msgid "Machine ID"
-msgstr ""
+msgstr "マシンID"
 
 #: license.go:461
 msgid "Issued"
-msgstr ""
+msgstr "発行日"
 
 #: license.go:465
 msgid "Expired"
-msgstr ""
+msgstr "有効期限切れ"
 
 #: license.go:467
 msgid "Expires"
-msgstr ""
+msgstr "有効期限"
 
 #: license.go:471
 msgid "Support until"
-msgstr ""
+msgstr "サポート期限"
 
 #: license.go:474
 msgid "Last verified"
-msgstr ""
+msgstr "最終確認"
 
 #: license.go:474 license.go:562
 #, no-c-format
 msgid "%x"
-msgstr ""
+msgstr "%x"
 
 #: license.go:477
 msgid "From"
-msgstr ""
+msgstr "取得元"
 
 #: license.go:477
 msgid "The system license file"
-msgstr ""
+msgstr "システムのライセンスファイル"
 
 #: license.go:486 license.go:488
 msgid "Not Activated"
-msgstr ""
+msgstr "未アクティベート"
 
 #: license.go:490
 msgid "License Expired"
-msgstr ""
+msgstr "ライセンスの有効期限切れ"
 
 #: license.go:503
 msgid "Enter a license key, or open a license file, to use this product."
-msgstr ""
+msgstr "この製品を使用するには、ライセンスキーを入力するかライセンスファイルを開いてください。"
 
 #: license.go:507
 msgid "The license has expired."
-msgstr ""
+msgstr "ライセンスの有効期限が切れています。"
 
 #: license.go:509
 msgid "Activated on this computer."
-msgstr ""
+msgstr "このコンピューターでアクティベート済みです。"
 
 #: license.go:520
 msgid "That is not a license key; check it for typos."
-msgstr ""
+msgstr "これはライセンスキーではありません。入力ミスがないか確認してください。"
 
 #: license.go:522
 msgid "My Defenestra does not know that key."
-msgstr ""
+msgstr "My Defenestra はそのキーを認識していません。"
 
 #: license.go:524
 #, c-format
 msgid "My Defenestra refused: %s"
-msgstr ""
+msgstr "My Defenestra が拒否しました: %s"
 
 #: license.go:526
 msgid "My Defenestra did not answer. Try again, or open a license file."
-msgstr ""
+msgstr "My Defenestra から応答がありませんでした。もう一度試すか、ライセンスファイルを開いてください。"
 
 #: license.go:528
 msgid "Not activated."
-msgstr ""
+msgstr "アクティベートされていません。"
 
 #: license.go:530
 msgid "That license is for another computer."
-msgstr ""
+msgstr "このライセンスは別のコンピューター用です。"
 
 #: license.go:532
 msgid "That license is for another product."
-msgstr ""
+msgstr "このライセンスは別の製品用です。"
 
 #: license.go:535
 msgid "That license does not verify; it was not issued by Defenestra."
-msgstr ""
+msgstr "このライセンスは検証できません。Defenestra が発行したものではありません。"
 
 #: license.go:537
 msgid "The file could not be read."
-msgstr ""
+msgstr "ファイルを読み込めませんでした。"
 
 #: license.go:545
 msgid "Perpetual"
-msgstr ""
+msgstr "永久"
 
 #: license.go:547
 msgid "Subscription"
-msgstr ""
+msgstr "サブスクリプション"
 
 #: license.go:549
 msgid "Trial"
-msgstr ""
+msgstr "試用"
 
 #: offlinebanner.go:18
 msgid "Can't reach the server"
-msgstr ""
+msgstr "サーバーに接続できません"
 
 #: offlinebanner.go:19
 msgid "Reconnect"
-msgstr ""
+msgstr "再接続"
 
 #: search.go:101 search.go:171 search.go:198
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: search.go:195
 msgid "Nothing found"
-msgstr ""
+msgstr "見つかりませんでした"
 
 #: search.go:202
 msgid "Couldn't search"
-msgstr ""
+msgstr "検索できませんでした"
 
 #: search.go:202
 msgid "Try again."
-msgstr ""
+msgstr "もう一度お試しください。"
 
 #: search.go:228 search.go:231
 msgid "Archived"
-msgstr ""
+msgstr "アーカイブ済み"
 
 #: search.go:241
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #: search.go:340
 #, c-format
 msgid "Nothing matches “%s”."
-msgstr ""
+msgstr "「%s」に一致するものはありません。"
 
 #: search.go:365
 msgid "More matched than fit here. Add a word to narrow it."
-msgstr ""
+msgstr "表示しきれないほど多くの結果があります。語を追加して絞り込んでください。"
 
 #: servicerow.go:65 servicerow.go:125
 msgid "Install"
-msgstr ""
+msgstr "インストール"
 
 #: servicerow.go:118
 msgid "Running"
-msgstr ""
+msgstr "実行中"
 
 #: servicerow.go:121 servicerow.go:180
 msgid "Start"
-msgstr ""
+msgstr "開始"
 
 #: servicerow.go:122
 msgid "Installed but not running"
-msgstr ""
+msgstr "インストール済みだが、実行中ではない"
 
 #: servicerow.go:141
 msgid "Starting - you may be prompted for your password…"
-msgstr ""
+msgstr "起動中です - パスワードの入力を求められる場合があります…"
 
 #: servicerow.go:143
 msgid "Installing - you may be prompted for your password…"
-msgstr ""
+msgstr "インストール中です - パスワードの入力を求められる場合があります…"
 
 #: servicerow.go:150
 #, c-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "エラー: %s"
 
 #: servicerow.go:165
 msgid "Waiting for service to start…"
-msgstr ""
+msgstr "サービスの開始を待機しています…"
 
 #: servicerow.go:181
 msgid "Service installed but failed to start"
-msgstr ""
+msgstr "サービスはインストールされましたが、開始に失敗しました"
 
 #: setupwindow.go:97
 msgid "Continue"
-msgstr ""
+msgstr "続行"
 
 #: setupwindow.go:113
 msgid "Skip"
-msgstr ""
+msgstr "[ ] スキップ"
 
 #: setupwindow.go:117
 msgid "Don't ask again"
-msgstr ""
-
-#: shortcuts.go:29
-msgid "General"
-msgstr ""
-
-#: shortcuts.go:30
-msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "[ ] もう一度表示しない"
 
 #: shortcuts.go:31
 msgid "Main menu"
-msgstr ""
-
-#: shortcuts.go:32
-msgid "Quit"
-msgstr ""
+msgstr "メインメニュー"
 
 #: shortcuts.go:37
 msgid "Editing"
-msgstr ""
+msgstr "編集"
 
 #: shortcuts.go:38 undo.go:56 undo.go:73
 msgid "Undo"
-msgstr ""
+msgstr "元に戻す"
 
 #: shortcuts.go:39 undo.go:65
 msgid "Redo"
-msgstr ""
+msgstr "やり直す"
 
 #: syncindicator.go:86
 msgid "Can't reach the server."
-msgstr ""
-
-#: syncindicator.go:90 syncindicator.go:92
-msgid "Connected"
-msgstr ""
+msgstr "サーバーに接続できません。"
 
 #: syncindicator.go:95
 msgid "Not checked yet"
-msgstr ""
+msgstr "まだ確認されていません"
 
 #: syncindicator.go:96
 msgid "The connection hasn't been checked yet."
-msgstr ""
+msgstr "接続はまだ確認されていません。"
 
 #: syncindicator.go:97
 msgid "Connection status"
-msgstr ""
+msgstr "接続状況"
 
 #: syncindicator.go:105
 #, c-format
 msgid "Last reached %s."
-msgstr ""
+msgstr "最後に接続したのは %s です。"
 
 #: syncindicator.go:111
 msgid "just now"
-msgstr ""
+msgstr "さっき"
 
 #: syncindicator.go:113
 msgid "a minute ago"
-msgstr ""
+msgstr "1分前"
 
 #: syncindicator.go:116
 #, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
+msgstr[0] "%d分前"
 
 #: syncindicator.go:118
 msgid "an hour ago"
-msgstr ""
+msgstr "1時間前"
 
 #: syncindicator.go:121
 #, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
+msgstr[0] "%d時間前"
 
 #: undo.go:65
 msgid "Couldn't undo"
-msgstr ""
+msgstr "元に戻せませんでした"
 
 #: undo.go:65
 #, c-format
 msgid "Undone: %s"
-msgstr ""
+msgstr "元に戻しました: %s"
 
 #: undo.go:73
 msgid "Couldn't redo"
-msgstr ""
+msgstr "やり直せませんでした"
 
 #: undo.go:73
 #, c-format
 msgid "Redone: %s"
-msgstr ""
+msgstr "やり直しました: %s"
 
 #: windowfix.go:63
 msgid "Close"
-msgstr ""
+msgstr "閉じる"
 
 #: windowfix.go:67
 msgid "Maximize"
-msgstr ""
+msgstr "最大化"
 
 #: windowfix.go:77
 msgid "Minimize"
-msgstr ""
+msgstr "最小化"

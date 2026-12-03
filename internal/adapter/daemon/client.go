@@ -2,10 +2,10 @@ package daemon
 
 import (
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 
 	"github.com/godbus/dbus/v5"
 
-	"defenestra.io/chassis/internal/core/domain"
 	"defenestra.io/chassis/internal/core/port"
 )
 
@@ -31,7 +31,7 @@ func NewClient() (*Client, error) {
 }
 
 func callErr(op string, err error) error {
-	if ue, ok := domain.DecodeUserError(err.Error()); ok {
+	if ue, ok := i18n.DecodeUserError(err.Error()); ok {
 		return ue
 	}
 	return fmt.Errorf("%s: %w", op, err)

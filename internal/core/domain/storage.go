@@ -38,14 +38,14 @@ type SMARTData struct {
 
 func (s *StorageInfo) TemperatureString() string {
 	if s.Temperature == 0 {
-		return "N/A"
+		return T("N/A")
 	}
 	return fmt.Sprintf("%.0f °C", s.Temperature)
 }
 
 func (s *StorageInfo) SizeString() string {
 	if s.SizeBytes == 0 {
-		return "Unknown"
+		return T("Unknown")
 	}
 	mb := float64(s.SizeBytes) / (1024 * 1024)
 	if mb < 1024 {
@@ -68,7 +68,7 @@ func (d *SMARTData) DataWrittenString() string {
 
 func formatBytes(b uint64) string {
 	if b == 0 {
-		return "N/A"
+		return T("N/A")
 	}
 	tb := float64(b) / (1024 * 1024 * 1024 * 1024)
 	if tb >= 1 {

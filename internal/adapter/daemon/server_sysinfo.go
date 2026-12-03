@@ -2,6 +2,7 @@ package daemon
 
 import (
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"log/slog"
 	"os"
 	"strings"
@@ -181,7 +182,7 @@ func (s *Server) DumpVBIOS(sender dbus.Sender, pciAddress string) ([]byte, *dbus
 	romPath = flatpak.HostPath(romPath)
 
 	if _, err := os.Stat(romPath); os.IsNotExist(err) {
-		return nil, failed(fmt.Errorf("ROM file not found for %s", pciAddress))
+		return nil, failed(i18n.Userf("ROM file not found for %s", pciAddress))
 	}
 
 	if err := os.WriteFile(romPath, []byte("1"), 0644); err != nil {
@@ -195,7 +196,7 @@ func (s *Server) DumpVBIOS(sender dbus.Sender, pciAddress string) ([]byte, *dbus
 	}
 
 	if len(data) == 0 {
-		return nil, failed(fmt.Errorf("ROM data is empty for %s", pciAddress))
+		return nil, failed(i18n.Userf("ROM data is empty for %s", pciAddress))
 	}
 
 	s.logger.Info("VBIOS dump complete", "device", pciAddress, "bytes", len(data))

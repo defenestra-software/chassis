@@ -56,7 +56,7 @@ func (d *DisplayInfo) RefreshString() string {
 func (d *DisplayInfo) ManufactureString() string {
 	if d.ManufactureYear > 0 {
 		if d.ManufactureWeek > 0 {
-			return fmt.Sprintf("Week %d, %d", d.ManufactureWeek, d.ManufactureYear)
+			return fmt.Sprintf(T("Week %d, %d"), d.ManufactureWeek, d.ManufactureYear)
 		}
 		return fmt.Sprintf("%d", d.ManufactureYear)
 	}

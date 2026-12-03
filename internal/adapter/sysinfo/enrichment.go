@@ -2,6 +2,7 @@ package sysinfo
 
 import (
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -201,7 +202,7 @@ func (s *Scanner) ScanBluetoothHID() []*domain.DeviceNode {
 
 		listSubtitle := "Bluetooth"
 		if btConnected {
-			listSubtitle = "Bluetooth · Connected"
+			listSubtitle = "Bluetooth · " + domain.T("Connected")
 		}
 		if batteryInfo != nil && batteryInfo.Capacity >= 0 {
 			listSubtitle = fmt.Sprintf("%s · %d%%", listSubtitle, batteryInfo.Capacity)
@@ -692,7 +693,7 @@ func (s *Scanner) nmSecurityType(ap dbus.BusObject) string {
 		return "OWE"
 	default:
 		if rsnFlags == 0 && wpaFlags == 0 {
-			return "Open"
+			return i18n.Mark("Open")
 		}
 		return ""
 	}

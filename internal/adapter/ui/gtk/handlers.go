@@ -14,6 +14,7 @@ import (
 	"github.com/diamondburned/gotk4/pkg/gio/v2"
 	glib2 "github.com/diamondburned/gotk4/pkg/glib/v2"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
+	kit "gitlab.com/defenestra-software/go-adw-kit"
 	flatpak "gitlab.com/defenestra-software/go-flatbridge"
 )
 
@@ -23,34 +24,34 @@ func (g *GtkUI) buildActionButtons(node *domain.DeviceNode) gtk.Widgetter {
 	buttonBox.SetMarginTop(12)
 
 	if node.Driver != "" {
-		disableBtn := gtk.NewButtonWithLabel("Disable")
+		disableBtn := gtk.NewButtonWithLabel(kit.T("Disable"))
 		disableBtn.AddCSSClass("destructive-action")
-		disableBtn.SetTooltipText("Detach the driver and disable this device")
+		disableBtn.SetTooltipText(kit.T("Detach the driver and disable this device"))
 		deviceID := node.ID
-		displayName := node.DisplayName()
+		name := displayName(node)
 		driver := node.Driver
 		disableBtn.ConnectClicked(func() {
-			g.confirmAction("Disable Device",
-				fmt.Sprintf("This will disable %q by detaching its driver (%s).\n\nThe device will stop functioning until re-enabled.", displayName, driver),
+			g.confirmAction(kit.T("Disable Device"),
+				fmt.Sprintf(kit.T("This will disable %q by detaching its driver (%s).\n\nThe device will stop functioning until re-enabled."), name, driver),
 				func() { g.doAction(deviceID, "disable") })
 		})
 		buttonBox.Append(disableBtn)
 	} else {
-		enableBtn := gtk.NewButtonWithLabel("Enable")
+		enableBtn := gtk.NewButtonWithLabel(kit.T("Enable"))
 		enableBtn.AddCSSClass("suggested-action")
-		enableBtn.SetTooltipText("Restore the default driver")
+		enableBtn.SetTooltipText(kit.T("Restore the default driver"))
 		deviceID := node.ID
-		displayName := node.DisplayName()
+		name := displayName(node)
 		enableBtn.ConnectClicked(func() {
-			g.confirmAction("Enable Device",
-				fmt.Sprintf("This will enable %q by loading the appropriate driver.", displayName),
+			g.confirmAction(kit.T("Enable Device"),
+				fmt.Sprintf(kit.T("This will enable %q by loading the appropriate driver."), name),
 				func() { g.doAction(deviceID, "enable") })
 		})
 		buttonBox.Append(enableBtn)
 	}
 
-	changeBtn := gtk.NewButtonWithLabel("Change Driver")
-	changeBtn.SetTooltipText("Bind a specific driver to this device")
+	changeBtn := gtk.NewButtonWithLabel(kit.T("Change Driver"))
+	changeBtn.SetTooltipText(kit.T("Bind a specific driver to this device"))
 	nodeCopy := node
 	changeBtn.ConnectClicked(func() { g.showChangeDriverDialog(nodeCopy) })
 	buttonBox.Append(changeBtn)
@@ -60,8 +61,8 @@ func (g *GtkUI) buildActionButtons(node *domain.DeviceNode) gtk.Widgetter {
 
 func (g *GtkUI) confirmAction(title, message string, action func()) {
 	dialog := adw.NewMessageDialog(&g.window.Window, title, message)
-	dialog.AddResponse("cancel", "Cancel")
-	dialog.AddResponse("confirm", "Confirm")
+	dialog.AddResponse("cancel", kit.T("Cancel"))
+	dialog.AddResponse("confirm", kit.T("Confirm"))
 	dialog.SetResponseAppearance("confirm", adw.ResponseDestructive)
 	dialog.SetDefaultResponse("cancel")
 	dialog.SetCloseResponse("cancel")
@@ -79,7 +80,7 @@ func (g *GtkUI) doAction(deviceID, action string) {
 		return
 	}
 
-	g.ShowProgress(fmt.Sprintf("Performing %s…", action))
+	g.ShowProgress(progressMessage(action))
 	go func() {
 		err := g.onAction(deviceID, action)
 		if err != nil {
@@ -104,16 +105,27 @@ func (g *GtkUI) showToast(message string) {
 	})
 }
 
+func progressMessage(action string) string {
+	switch action {
+	case "disable":
+		return kit.T("Disabling device…")
+	case "enable":
+		return kit.T("Enabling device…")
+	default:
+		return kit.T("Working…")
+	}
+}
+
 func completionMessage(action string) string {
 	switch {
 	case action == "disable":
-		return "Device disabled"
+		return kit.T("Device disabled")
 	case action == "enable":
-		return "Device enabled"
+		return kit.T("Device enabled")
 	case strings.HasPrefix(action, "bind:"):
-		return "Driver bound"
+		return kit.T("Driver bound")
 	default:
-		return "Done"
+		return kit.T("Done")
 	}
 }
 
@@ -136,17 +148,17 @@ func (g *GtkUI) refreshDetailPage(deviceID string) {
 }
 
 func (g *GtkUI) showChangeDriverDialog(node *domain.DeviceNode) {
-	dialog := adw.NewMessageDialog(&g.window.Window, "Change Driver",
-		fmt.Sprintf("Enter the driver name to bind to %q.\n\nThe current driver will be unbound first.", node.DisplayName()))
+	dialog := adw.NewMessageDialog(&g.window.Window, kit.T("Change Driver"),
+		fmt.Sprintf(kit.T("Enter the driver name to bind to %q.\n\nThe current driver will be unbound first."), displayName(node)))
 
-	dialog.AddResponse("cancel", "Cancel")
-	dialog.AddResponse("apply", "Apply")
+	dialog.AddResponse("cancel", kit.T("Cancel"))
+	dialog.AddResponse("apply", kit.T("Apply"))
 	dialog.SetResponseAppearance("apply", adw.ResponseSuggested)
 	dialog.SetDefaultResponse("cancel")
 	dialog.SetCloseResponse("cancel")
 
 	entry := gtk.NewEntry()
-	entry.SetPlaceholderText("e.g. r8169, nvidia, nouveau")
+	entry.SetPlaceholderText(kit.T("e.g. r8169, nvidia, nouveau"))
 	if node.Driver != "" {
 		entry.SetText(node.Driver)
 	}
@@ -166,7 +178,7 @@ func (g *GtkUI) showChangeDriverDialog(node *domain.DeviceNode) {
 			return
 		}
 
-		g.ShowProgress(fmt.Sprintf("Changing driver to %s…", driverName))
+		g.ShowProgress(fmt.Sprintf(kit.T("Changing driver to %s…"), driverName))
 		go func() {
 			if currentDriver != "" {
 				if err := g.onAction(deviceID, "disable"); err != nil {
@@ -185,7 +197,7 @@ func (g *GtkUI) showChangeDriverDialog(node *domain.DeviceNode) {
 				g.ShowError(err)
 				return
 			}
-			g.showToast(fmt.Sprintf("Driver changed to %s", driverName))
+			g.showToast(fmt.Sprintf(kit.T("Driver changed to %s"), driverName))
 		}()
 	})
 	dialog.Show()
@@ -197,7 +209,7 @@ func (g *GtkUI) saveVBIOS(pciAddress string) {
 	}
 
 	dialog := gtk.NewFileDialog()
-	dialog.SetTitle("Save VBIOS ROM")
+	dialog.SetTitle(kit.T("Save VBIOS ROM"))
 	filename := fmt.Sprintf("vbios_%s.rom", strings.ReplaceAll(pciAddress, ":", "-"))
 	dialog.SetInitialName(filename)
 
@@ -212,7 +224,7 @@ func (g *GtkUI) saveVBIOS(pciAddress string) {
 			return
 		}
 
-		toast := adw.NewToast("Reading VBIOS ROM...")
+		toast := adw.NewToast(kit.T("Reading VBIOS ROM…"))
 		toast.SetTimeout(2)
 		g.toast.AddToast(toast)
 
@@ -222,7 +234,7 @@ func (g *GtkUI) saveVBIOS(pciAddress string) {
 				g.ShowError(err)
 			} else {
 				glib.IdleAdd(func() {
-					done := adw.NewToast(fmt.Sprintf("VBIOS saved to %s", destPath))
+					done := adw.NewToast(fmt.Sprintf(kit.T("VBIOS saved to %s"), destPath))
 					done.SetTimeout(3)
 					g.toast.AddToast(done)
 				})
@@ -235,19 +247,19 @@ func (g *GtkUI) buildAppMenu() gio.MenuModeller {
 	menu := gio.NewMenu()
 
 	deviceSection := gio.NewMenu()
-	deviceSection.Append("Rescan Devices", "win.rescan")
+	deviceSection.Append(kit.T("Rescan Devices"), "win.rescan")
 	menu.AppendSection("", deviceSection)
 
 	if flatpak.InFlatpakEnvironment() {
 		setupSection := gio.NewMenu()
-		setupSection.Append("Setup Service…", "win.setup")
+		setupSection.Append(kit.T("Setup Service…"), "win.setup")
 		menu.AppendSection("", setupSection)
 	}
 
 	helpSection := gio.NewMenu()
-	helpSection.Append("Keyboard Shortcuts", "win.shortcuts")
-	helpSection.Append("Wiki", "win.wiki")
-	helpSection.Append("About", "win.about")
+	helpSection.Append(kit.T("Keyboard Shortcuts"), "win.shortcuts")
+	helpSection.Append(kit.T("Wiki"), "win.wiki")
+	helpSection.Append(kit.T("About"), "win.about")
 	menu.AppendSection("", helpSection)
 
 	g.registerAction("rescan", func() {
@@ -271,7 +283,7 @@ func (g *GtkUI) buildAppMenu() gio.MenuModeller {
 			cmd.Stderr = os.Stderr
 			if err := cmd.Run(); err == nil {
 				glib.IdleAdd(func() {
-					toast := adw.NewToast("Service installed. Restart Chassis for full functionality.")
+					toast := adw.NewToast(kit.T("Service installed. Restart Chassis for full functionality."))
 					toast.SetTimeout(0)
 					g.toast.AddToast(toast)
 				})

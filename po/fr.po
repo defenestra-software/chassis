@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chassis\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 01:25-0600\n"
+"POT-Creation-Date: 2026-12-01 01:22-0600\n"
 "PO-Revision-Date: 2026-11-20 01:25-0600\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,625 +17,1789 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: internal/adapter/daemon/server_sysinfo.go:185
+#, c-format
+msgid "ROM file not found for %s"
+msgstr "Fichier ROM introuvable pour %s"
+
+#: internal/adapter/daemon/server_sysinfo.go:199
+#, c-format
+msgid "ROM data is empty for %s"
+msgstr "Les données ROM sont vides pour %s"
+
+#: internal/adapter/sysinfo/enrichment.go:205
+#: internal/adapter/sysinfo/power.go:101
+#: internal/adapter/ui/gtk/detail_page.go:526
+#: internal/adapter/ui/gtk/detail_page.go:1017
+#: internal/adapter/ui/gtk/detail_page.go:1022
+#: internal/core/service/interface_extractor.go:544
+msgid "Connected"
+msgstr "Connecté"
+
+#: internal/adapter/sysinfo/enrichment.go:696
+#: internal/adapter/ui/gtk/detail_page.go:814
+msgid "Open"
+msgstr "Ouvert"
+
+#: internal/adapter/sysinfo/motherboard_memory.go:24
+#: internal/adapter/sysinfo/motherboard_memory.go:50
+#: internal/adapter/ui/gtk/detail_page.go:443
+#: internal/core/service/interface_extractor.go:605
+#: internal/core/service/interface_extractor.go:613
+msgid "Motherboard"
+msgstr "Carte mère"
+
+#: internal/adapter/sysinfo/motherboard_memory.go:52
+#: internal/core/service/interface_extractor.go:607
+#, c-format
+msgid "Motherboard · %s RAM"
+msgstr "Carte mère · %s de RAM"
+
+#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/ui/gtk/detail_page.go:1231
+msgid "Charging"
+msgstr "En cours de charge"
+
+#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/ui/gtk/detail_page.go:1232
+msgid "Discharging"
+msgstr "En cours de décharge"
+
+#: internal/adapter/sysinfo/power.go:39
+msgid "Not charging"
+msgstr "Ne se charge pas"
+
+#: internal/adapter/sysinfo/power.go:39
+msgid "Full"
+msgstr "Pleine"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "Critical"
+msgstr "Critique"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "Low"
+msgstr "Faible"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "Normal"
+msgstr "Normal"
+
+#: internal/adapter/sysinfo/power.go:40
+msgid "High"
+msgstr "Élevé"
+
+#: internal/adapter/sysinfo/power.go:92
+msgid "AC Adapter"
+msgstr "Adaptateur secteur"
+
+#: internal/adapter/sysinfo/power.go:103
+#: internal/adapter/ui/gtk/detail_page.go:528
+#: internal/adapter/ui/gtk/detail_page.go:1028
+#: internal/core/service/interface_extractor.go:546
+msgid "Disconnected"
+msgstr "Déconnecté"
+
+#: internal/adapter/sysinfo/sensors.go:41
+#: internal/adapter/sysinfo/sensors.go:42
+#: internal/adapter/sysinfo/sensors.go:43
+msgid "CPU Temperature"
+msgstr "Température du CPU"
+
+#: internal/adapter/sysinfo/sensors.go:44
+msgid "ACPI Thermal Zone"
+msgstr "Zone thermique ACPI"
+
+#: internal/adapter/sysinfo/sensors.go:45
+#: internal/adapter/sysinfo/sensors.go:46
+msgid "GPU Temperature"
+msgstr "Température du GPU"
+
+#: internal/adapter/sysinfo/sensors.go:47
+#: internal/adapter/sysinfo/sensors.go:65
+#: internal/adapter/sysinfo/sensors.go:66
+#: internal/adapter/sysinfo/sensors.go:67
+msgid "WiFi Temperature"
+msgstr "Température du WiFi"
+
+#: internal/adapter/sysinfo/sensors.go:48
+msgid "NVMe Temperature"
+msgstr "Température du NVMe"
+
+#: internal/adapter/sysinfo/sensors.go:49
+#: internal/adapter/sysinfo/sensors.go:50
+#: internal/adapter/sysinfo/sensors.go:51
+#: internal/adapter/sysinfo/sensors.go:52
+#: internal/adapter/sysinfo/sensors.go:53
+#: internal/adapter/sysinfo/sensors.go:54
+#: internal/adapter/sysinfo/sensors.go:55
+#: internal/adapter/sysinfo/sensors.go:56
+#: internal/adapter/sysinfo/sensors.go:57
+msgid "Motherboard Sensors"
+msgstr "Capteurs de la carte mère"
+
+#: internal/adapter/sysinfo/sensors.go:58
+msgid "ASUS Sensors"
+msgstr "Capteurs ASUS"
+
+#: internal/adapter/sysinfo/sensors.go:59
+#: internal/adapter/sysinfo/sensors.go:60
+msgid "Gigabyte Sensors"
+msgstr "Capteurs Gigabyte"
+
+#: internal/adapter/sysinfo/sensors.go:61
+msgid "ASUS EC Sensors"
+msgstr "Capteurs ASUS EC"
+
+#: internal/adapter/sysinfo/sensors.go:63
+#: internal/adapter/sysinfo/sensors.go:64
+msgid "Ethernet Temperature"
+msgstr "Température Ethernet"
+
+#: internal/adapter/sysinfo/sensors.go:68
+msgid "CPU Energy Monitor"
+msgstr "Moniteur d’énergie du CPU"
+
+#: internal/adapter/sysinfo/sensors.go:182
+#, c-format
+msgid "Sensor %d"
+msgstr "Capteur n° %d"
+
+#: internal/adapter/sysinfo/sensors.go:223
+#, c-format
+msgid "Fan %d"
+msgstr "Ventilateur n° %d"
+
+#: internal/adapter/sysinfo/sensors.go:256
+#, c-format
+msgid "Voltage %d"
+msgstr "Tension n° %d"
+
+#: internal/adapter/sysinfo/sensors.go:286
+#, c-format
+msgid "Power %d"
+msgstr "Puissance n° %d"
+
+#: internal/adapter/ui/common/startup.go:130
+msgid "daemon not connected"
+msgstr "Le démon n'est pas connecté"
+
+#: internal/adapter/ui/gtk/about.go:22
+msgid "Device Manager for Linux"
+msgstr "Gestionnaire de périphériques pour Linux"
+
+#: internal/adapter/ui/gtk/about.go:24 internal/adapter/ui/gtk/handlers.go:261
+msgid "Wiki"
+msgstr "Wiki"
+
+#: internal/adapter/ui/gtk/about.go:31
+msgid "translator-credits"
+msgstr ""
+
+#: internal/adapter/ui/gtk/app.go:204
+msgid "Error"
+msgstr "Erreur"
+
+#: internal/adapter/ui/gtk/app.go:205
+msgid "OK"
+msgstr "OK"
+
+#: internal/adapter/ui/gtk/constants.go:12
+msgid "Graphics Card"
+msgstr "Carte graphique"
+
+#: internal/adapter/ui/gtk/constants.go:13
+msgid "Network Controller"
+msgstr "Contrôleur réseau"
+
+#: internal/adapter/ui/gtk/constants.go:14
+msgid "Storage Controller"
+msgstr "Contrôleur de stockage"
+
+#: internal/adapter/ui/gtk/constants.go:15
+msgid "Audio Device"
+msgstr "Périphérique audio"
+
+#: internal/adapter/ui/gtk/constants.go:16
+msgid "USB Controller"
+msgstr "Contrôleur USB"
+
+#: internal/adapter/ui/gtk/constants.go:17
+msgid "System Device"
+msgstr "Périphérique système"
+
+#: internal/adapter/ui/gtk/constants.go:18
+msgid "Input Device"
+msgstr "Périphérique d’entrée"
+
+#: internal/adapter/ui/gtk/constants.go:19
+#: internal/core/service/interface_extractor.go:750
+msgid "Game Controller"
+msgstr "Manette de jeu"
+
+#: internal/adapter/ui/gtk/constants.go:20
+msgid "Serial Controller"
+msgstr "Contrôleur série"
+
+#: internal/adapter/ui/gtk/constants.go:21
+msgid "Wireless Device"
+msgstr "Périphérique sans fil"
+
+#: internal/adapter/ui/gtk/constants.go:22
+#: internal/core/service/interface_extractor.go:671
+msgid "Camera"
+msgstr "Caméra"
+
+#: internal/adapter/ui/gtk/constants.go:23
+msgid "Printer"
+msgstr "Imprimante"
+
+#: internal/adapter/ui/gtk/constants.go:24
+msgid "USB Hub"
+msgstr "Hub USB"
+
+#: internal/adapter/ui/gtk/constants.go:25
+msgid "Security Device"
+msgstr "Périphérique de sécurité"
+
+#: internal/adapter/ui/gtk/constants.go:26
+#: internal/adapter/ui/gtk/detail_page.go:359
+#: internal/core/service/interface_extractor.go:596
+msgid "Display"
+msgstr "Écran"
+
+#: internal/adapter/ui/gtk/constants.go:27
+#: internal/adapter/ui/gtk/detail_page.go:282
+#: internal/core/service/interface_extractor.go:576
+msgid "Processor"
+msgstr "Processeur"
+
+#: internal/adapter/ui/gtk/constants.go:28
+msgid "Sensor"
+msgstr "Capteur"
+
+#: internal/adapter/ui/gtk/constants.go:29
+msgid "Power Supply"
+msgstr "Alimentation"
+
+#: internal/adapter/ui/gtk/constants.go:30
+msgid "Lighting Controller"
+msgstr "Contrôleur d’éclairage"
+
+#: internal/adapter/ui/gtk/constants.go:31
+#: internal/adapter/ui/gtk/detail_page.go:480
+#: internal/core/service/interface_extractor.go:630
+msgid "Memory Module"
+msgstr "Module de mémoire"
+
+#: internal/adapter/ui/gtk/constants.go:32
+msgid "Portable Device"
+msgstr "Périphérique portable"
+
+#: internal/adapter/ui/gtk/constants.go:33
+msgid "VR Headset"
+msgstr "Casque de réalité virtuelle"
+
+#: internal/adapter/ui/gtk/constants.go:34
+msgid "Other"
+msgstr "Autre"
+
+#: internal/adapter/ui/gtk/constants.go:40
+#: internal/adapter/ui/gtk/constants.go:61
+#: internal/adapter/ui/gtk/detail_page.go:1055
+#: internal/core/service/interface_extractor.go:516
+msgid "Storage"
+msgstr "Stockage"
+
+#: internal/adapter/ui/gtk/constants.go:41 internal/core/domain/storage.go:48
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: internal/adapter/ui/gtk/constants.go:45
+msgid "Can be disabled"
+msgstr "Peut être désactivé"
+
+#: internal/adapter/ui/gtk/constants.go:46
+msgid "Supports hardware reset"
+msgstr "Prend en charge la réinitialisation matérielle"
+
+#: internal/adapter/ui/gtk/constants.go:57
+msgid "Processors"
+msgstr "Processeurs"
+
+#: internal/adapter/ui/gtk/constants.go:58
+#: internal/adapter/ui/gtk/detail_page.go:904
+#: internal/core/service/interface_extractor.go:452
+msgid "Graphics"
+msgstr "Graphiques"
+
+#: internal/adapter/ui/gtk/constants.go:59
+msgid "Displays"
+msgstr "Écrans"
+
+#: internal/adapter/ui/gtk/constants.go:60
+msgid "Networking"
+msgstr "Réseau"
+
+#: internal/adapter/ui/gtk/constants.go:62
+msgid "Audio"
+msgstr "Audio"
+
+#: internal/adapter/ui/gtk/constants.go:64
+msgid "Input Devices"
+msgstr "Périphériques d’entrée"
+
+#: internal/adapter/ui/gtk/constants.go:65
+msgid "Game Controllers"
+msgstr "Manettes de jeu"
+
+#: internal/adapter/ui/gtk/constants.go:66
+msgid "VR Headsets"
+msgstr "Casques de réalité virtuelle"
+
+#: internal/adapter/ui/gtk/constants.go:67
+msgid "Cameras"
+msgstr "Caméras"
+
+#: internal/adapter/ui/gtk/constants.go:68
+msgid "Memory"
+msgstr "Mémoire"
+
+#: internal/adapter/ui/gtk/constants.go:69
+#: internal/adapter/ui/gtk/detail_page.go:589
+#: internal/core/service/interface_extractor.go:78
+#: internal/core/service/interface_extractor.go:140
+#: internal/core/service/interface_extractor.go:207
+#: internal/core/service/interface_extractor.go:471
+#: internal/core/service/interface_extractor.go:659
+msgid "Sensors"
+msgstr "Capteurs"
+
+#: internal/adapter/ui/gtk/constants.go:70
+msgid "Lighting"
+msgstr "Éclairage"
+
+#: internal/adapter/ui/gtk/constants.go:71
+msgid "Power"
+msgstr "Alimentation"
+
+#: internal/adapter/ui/gtk/constants.go:72
+msgid "Printers"
+msgstr "Imprimantes"
+
+#: internal/adapter/ui/gtk/constants.go:73
+msgid "Portable Devices"
+msgstr "Périphériques portables"
+
+#: internal/adapter/ui/gtk/constants.go:74
+msgid "Security Devices"
+msgstr "Périphériques de sécurité"
+
+#: internal/adapter/ui/gtk/constants.go:75
+msgid "Serial Devices"
+msgstr "Périphériques série"
+
+#: internal/adapter/ui/gtk/constants.go:76
+msgid "Debug Devices"
+msgstr "Périphériques de débogage"
+
+#: internal/adapter/ui/gtk/constants.go:77
+msgid "System Devices"
+msgstr "Périphériques système"
+
+#: internal/adapter/ui/gtk/constants.go:78
+msgid "Other Devices"
+msgstr "Autres périphériques"
+
+#: internal/adapter/ui/gtk/detail_page.go:138
+#: internal/adapter/ui/gtk/detail_page.go:643
+msgid "Device"
+msgstr "Périphérique"
+
+#: internal/adapter/ui/gtk/detail_page.go:141
+msgid "Paths"
+msgstr "Chemins"
+
+#: internal/adapter/ui/gtk/detail_page.go:142
+#, c-format
+msgid "%d device path"
+msgid_plural "%d device paths"
+msgstr[0] "%d chemin de périphérique"
+msgstr[1] "%d chemins de périphériques"
+
+#: internal/adapter/ui/gtk/detail_page.go:238
+#: internal/adapter/ui/gtk/detail_page.go:262
+#: internal/adapter/ui/gtk/detail_page.go:487
+msgid "Type"
+msgstr "Type"
+
+#: internal/adapter/ui/gtk/detail_page.go:238
+#: internal/core/service/interface_extractor.go:732
+msgid "Vendor-specific debug interface"
+msgstr "Interface de débogage spécifique au fabricant"
+
+#: internal/adapter/ui/gtk/detail_page.go:240
+#: internal/adapter/ui/gtk/detail_page.go:263
+#: internal/adapter/ui/gtk/detail_page.go:582
+#: internal/adapter/ui/gtk/detail_page.go:839
+#: internal/adapter/ui/gtk/detail_page.go:864
+msgid "Driver"
+msgstr "Pilote"
+
+#: internal/adapter/ui/gtk/detail_page.go:248
+msgid "Port"
+msgstr "Port"
+
+#: internal/adapter/ui/gtk/detail_page.go:250
+msgid "By ID"
+msgstr "Par ID"
+
+#: internal/adapter/ui/gtk/detail_page.go:252
+msgid "By Path"
+msgstr "Par chemin"
+
+#: internal/adapter/ui/gtk/detail_page.go:261
+msgid "USB Host Controller"
+msgstr "Contrôleur hôte USB"
+
+#: internal/adapter/ui/gtk/detail_page.go:284
+#: internal/adapter/ui/gtk/detail_page.go:362
+#: internal/adapter/ui/gtk/detail_page.go:446
+#: internal/adapter/ui/gtk/detail_page.go:1058
+msgid "Model"
+msgstr "Modèle"
+
+#: internal/adapter/ui/gtk/detail_page.go:293
+#: internal/adapter/ui/gtk/detail_page.go:445
+#: internal/adapter/ui/gtk/detail_page.go:471
+#: internal/adapter/ui/gtk/detail_page.go:492
+#: internal/adapter/ui/gtk/detail_page.go:516
+#: internal/adapter/ui/gtk/detail_page.go:832
+#: internal/adapter/ui/gtk/detail_page.go:849
+#: internal/adapter/ui/gtk/detail_page.go:907
+msgid "Vendor"
+msgstr "Fabricant"
+
+#: internal/adapter/ui/gtk/detail_page.go:295
+msgid "Architecture"
+msgstr "Architecture"
+
+#: internal/adapter/ui/gtk/detail_page.go:298
+msgid "Cores / Threads"
+msgstr "Cœurs / Threads"
+
+#: internal/adapter/ui/gtk/detail_page.go:306
+#: internal/adapter/ui/gtk/detail_page.go:538
+msgid "Frequency"
+msgstr "Fréquence"
+
+#: internal/adapter/ui/gtk/detail_page.go:314
+msgid "Family / Model / Stepping"
+msgstr "Famille / Modèle / Stepping"
+
+#: internal/adapter/ui/gtk/detail_page.go:319
+msgid "Microcode"
+msgstr "Microcode"
+
+#: internal/adapter/ui/gtk/detail_page.go:332
+msgid "Cache"
+msgstr "Cache"
+
+#: internal/adapter/ui/gtk/detail_page.go:335
+msgid "L1 Data"
+msgstr "Données L1"
+
+#: internal/adapter/ui/gtk/detail_page.go:338
+msgid "L1 Instruction"
+msgstr "Instructions L1"
+
+#: internal/adapter/ui/gtk/detail_page.go:361
+#: internal/adapter/ui/gtk/detail_page.go:913
+msgid "Manufacturer"
+msgstr "Constructeur"
+
+#: internal/adapter/ui/gtk/detail_page.go:365
+msgid "Screen Size"
+msgstr "Taille de l’écran"
+
+#: internal/adapter/ui/gtk/detail_page.go:368
+msgid "Resolution"
+msgstr "Résolution"
+
+#: internal/adapter/ui/gtk/detail_page.go:371
+msgid "Refresh Rate"
+msgstr "Taux de rafraîchissement"
+
+#: internal/adapter/ui/gtk/detail_page.go:378
+#: internal/adapter/ui/gtk/detail_page.go:833
+msgid "Connection"
+msgstr "Connexion"
+
+#: internal/adapter/ui/gtk/detail_page.go:403
+#: internal/adapter/ui/gtk/detail_page.go:1061
+msgid "Serial"
+msgstr "Numéro de série"
+
+#: internal/adapter/ui/gtk/detail_page.go:407
+msgid "Manufactured"
+msgstr "Fabriqué"
+
+#: internal/adapter/ui/gtk/detail_page.go:410
+msgid "EDID Version"
+msgstr "Version EDID"
+
+#: internal/adapter/ui/gtk/detail_page.go:423
+msgid "Supported Resolutions"
+msgstr "Résolutions prises en charge"
+
+#: internal/adapter/ui/gtk/detail_page.go:424
+#, c-format
+msgid "%d resolution"
+msgid_plural "%d resolutions"
+msgstr[0] "%d résolution"
+msgstr[1] "%d résolutions"
+
+#: internal/adapter/ui/gtk/detail_page.go:448
+#: internal/adapter/ui/gtk/detail_page.go:472
+msgid "Version"
+msgstr "Version"
+
+#: internal/adapter/ui/gtk/detail_page.go:450
+#: internal/adapter/ui/gtk/detail_page.go:496
+msgid "Serial Number"
+msgstr "Numéro de série"
+
+#: internal/adapter/ui/gtk/detail_page.go:455
+#, c-format
+msgid "%s (%d module)"
+msgid_plural "%s (%d modules)"
+msgstr[0] "%s (%d module)"
+msgstr[1] "%s (%d modules)"
+
+#: internal/adapter/ui/gtk/detail_page.go:457
+msgid "Total Installed Memory"
+msgstr "Mémoire totale installée"
+
+#: internal/adapter/ui/gtk/detail_page.go:469
+msgid "Firmware / BIOS"
+msgstr "Firmware / BIOS"
+
+#: internal/adapter/ui/gtk/detail_page.go:473
+msgid "Date"
+msgstr "Date"
+
+#: internal/adapter/ui/gtk/detail_page.go:483
+#: internal/adapter/ui/gtk/detail_page.go:1067
+msgid "Capacity"
+msgstr "Capacité"
+
+#: internal/adapter/ui/gtk/detail_page.go:485
+msgid "Slot"
+msgstr "Emplacement"
+
+#: internal/adapter/ui/gtk/detail_page.go:490
+msgid "Speed"
+msgstr "Vitesse"
+
+#: internal/adapter/ui/gtk/detail_page.go:494
+msgid "Part Number"
+msgstr "Numéro de pièce"
+
+#: internal/adapter/ui/gtk/detail_page.go:498
+msgid "Rank"
+msgstr "Rang"
+
+#: internal/adapter/ui/gtk/detail_page.go:511
+#: internal/core/service/interface_extractor.go:536
+msgid "Wireless"
+msgstr "Sans fil"
+
+#: internal/adapter/ui/gtk/detail_page.go:513
+#: internal/core/service/interface_extractor.go:531
+msgid "Network"
+msgstr "Réseau"
+
+#: internal/adapter/ui/gtk/detail_page.go:517
+#: internal/adapter/ui/gtk/detail_page.go:853
+msgid "Product"
+msgstr "Produit"
+
+#: internal/adapter/ui/gtk/detail_page.go:519
+#: internal/adapter/ui/gtk/detail_page.go:1070
+msgid "Interface"
+msgstr "Interface"
+
+#: internal/adapter/ui/gtk/detail_page.go:520
+msgid "MAC Address"
+msgstr "Adresse MAC"
+
+#: internal/adapter/ui/gtk/detail_page.go:530
+msgid "Dormant"
+msgstr "Inactif"
+
+#: internal/adapter/ui/gtk/detail_page.go:532
+#: internal/adapter/ui/gtk/detail_page.go:1168
+msgid "Status"
+msgstr "Statut"
+
+#: internal/adapter/ui/gtk/detail_page.go:536
+msgid "Network (SSID)"
+msgstr "Réseau (SSID)"
+
+#: internal/adapter/ui/gtk/detail_page.go:537
+msgid "Signal Strength"
+msgstr "Intensité du signal"
+
+#: internal/adapter/ui/gtk/detail_page.go:539
+msgid "Bit Rate"
+msgstr "Débit"
+
+#: internal/adapter/ui/gtk/detail_page.go:540
+msgid "Security"
+msgstr "Sécurité"
+
+#: internal/adapter/ui/gtk/detail_page.go:566
+msgid "Link Speed"
+msgstr "Vitesse de liaison"
+
+#: internal/adapter/ui/gtk/detail_page.go:570
+msgid "Duplex"
+msgstr "Mode duplex"
+
+#: internal/adapter/ui/gtk/detail_page.go:830
+msgid "Bluetooth Device"
+msgstr "Périphérique Bluetooth"
+
+#: internal/adapter/ui/gtk/detail_page.go:846
+#: internal/adapter/ui/gtk/shortcuts.go:56
+#: internal/core/service/interface_extractor.go:690
+msgid "General"
+msgstr "Général"
+
+#: internal/adapter/ui/gtk/detail_page.go:860
+msgid "None"
+msgstr "Aucun"
+
+#: internal/adapter/ui/gtk/detail_page.go:871
+#, c-format
+msgid "IOMMU Group %d"
+msgstr "Groupe IOMMU %d"
+
+#: internal/adapter/ui/gtk/detail_page.go:893
+msgid "No other devices in this group"
+msgstr "Aucun autre périphérique dans ce groupe"
+
+#: internal/adapter/ui/gtk/detail_page.go:922
+msgid "Graphics Driver"
+msgstr "Pilote graphique"
+
+#: internal/adapter/ui/gtk/detail_page.go:926
+msgid "Description"
+msgstr "Description"
+
+#: internal/adapter/ui/gtk/detail_page.go:934
+#, c-format
+msgid "%s (%.1f GB used)"
+msgstr "%s (%.1f Go utilisés)"
+
+#: internal/adapter/ui/gtk/detail_page.go:936
+#, c-format
+msgid "%s (%d MB used)"
+msgstr "%s (%d Mo utilisés)"
+
+#: internal/adapter/ui/gtk/detail_page.go:939
+msgid "Video Memory"
+msgstr "Mémoire vidéo"
+
+#: internal/adapter/ui/gtk/detail_page.go:947
+msgid "GPU Clock"
+msgstr "Fréquence du GPU"
+
+#: internal/adapter/ui/gtk/detail_page.go:955
+msgid "Memory Clock"
+msgstr "Fréquence de la mémoire"
+
+#: internal/adapter/ui/gtk/detail_page.go:959
+msgid "VRAM Vendor"
+msgstr "Fabricant de la VRAM"
+
+#: internal/adapter/ui/gtk/detail_page.go:963
+msgid "GPU Serial"
+msgstr "Numéro de série du GPU"
+
+#: internal/adapter/ui/gtk/detail_page.go:974
+#, c-format
+msgid "%s (max: %s)"
+msgstr "%s (maximum : %s)"
+
+#: internal/adapter/ui/gtk/detail_page.go:977
+msgid "PCIe Link"
+msgstr "Liaison PCIe"
+
+#: internal/adapter/ui/gtk/detail_page.go:991
+msgid "Save"
+msgstr "Enregistrer"
+
+#: internal/adapter/ui/gtk/detail_page.go:994
+msgid "Save VBIOS ROM to a file"
+msgstr "Enregistrer la ROM VBIOS dans un fichier"
+
+#: internal/adapter/ui/gtk/detail_page.go:1008
+msgid "Display Outputs"
+msgstr "Sorties d’affichage"
+
+#: internal/adapter/ui/gtk/detail_page.go:1064
+msgid "Firmware"
+msgstr "Firmware"
+
+#: internal/adapter/ui/gtk/detail_page.go:1073
+msgid "State"
+msgstr "État"
+
+#: internal/adapter/ui/gtk/detail_page.go:1076
+msgid "Block Device"
+msgstr "Périphérique bloc"
+
+#: internal/adapter/ui/gtk/detail_page.go:1084
+msgid "Drive Health (SMART)"
+msgstr "État du disque (SMART)"
+
+#: internal/adapter/ui/gtk/detail_page.go:1088
+msgid "Health Status"
+msgstr "État de santé"
+
+#: internal/adapter/ui/gtk/detail_page.go:1103
+msgid "Life Used"
+msgstr "Durée de vie utilisée"
+
+#: internal/adapter/ui/gtk/detail_page.go:1106
+msgid "Available Spare"
+msgstr "Espace de réserve disponible"
+
+#: internal/adapter/ui/gtk/detail_page.go:1109
+msgid "Power-On Hours"
+msgstr "Nombre d'heures de fonctionnement"
+
+#: internal/adapter/ui/gtk/detail_page.go:1112
+msgid "Power Cycles"
+msgstr "Nombre de cycles d'alimentation"
+
+#: internal/adapter/ui/gtk/detail_page.go:1115
+msgid "Unsafe Shutdowns"
+msgstr "Arrêts inattendus"
+
+#: internal/adapter/ui/gtk/detail_page.go:1118
+msgid "Media Errors"
+msgstr "Erreurs de média"
+
+#: internal/adapter/ui/gtk/detail_page.go:1121
+msgid "Total Read"
+msgstr "Total lu"
+
+#: internal/adapter/ui/gtk/detail_page.go:1124
+msgid "Total Written"
+msgstr "Total écrit"
+
+#: internal/adapter/ui/gtk/detail_page.go:1148
+msgid "Battery"
+msgstr "Batterie"
+
+#: internal/adapter/ui/gtk/detail_page.go:1156
+msgid "Charge"
+msgstr "Charge"
+
+#: internal/adapter/ui/gtk/detail_page.go:1163
+msgid "Charge Level"
+msgstr "Niveau de charge"
+
+#: internal/adapter/ui/gtk/detail_page.go:1233
+msgid "Empty"
+msgstr "Déchargée"
+
+#: internal/adapter/ui/gtk/detail_page.go:1234
+msgid "Fully charged"
+msgstr "Entièrement chargée"
+
+#: internal/adapter/ui/gtk/detail_page.go:1235
+msgid "Pending charge"
+msgstr "En attente de charge"
+
+#: internal/adapter/ui/gtk/detail_page.go:1236
+msgid "Pending discharge"
+msgstr "En attente de décharge"
+
+#: internal/adapter/ui/gtk/detail_page.go:1268
+msgid "Technical Details"
+msgstr "Détails techniques"
+
+#: internal/adapter/ui/gtk/detail_page.go:1269
+msgid "Internal identifiers and capabilities"
+msgstr "Identifiants et fonctionnalités internes"
+
+#: internal/adapter/ui/gtk/detail_page.go:1271
+msgid "Internal ID"
+msgstr "ID interne"
+
+#: internal/adapter/ui/gtk/detail_page.go:1272
+msgid "Sysfs Path"
+msgstr "Chemin Sysfs"
+
+#: internal/adapter/ui/gtk/detail_page.go:1278
+msgid "Bus Type"
+msgstr "Type de bus"
+
+#: internal/adapter/ui/gtk/detail_page.go:1284
+msgid "Device Class"
+msgstr "Classe de périphérique"
+
+#: internal/adapter/ui/gtk/detail_page.go:1287
+msgid "Class Code"
+msgstr "Code de classe"
+
+#: internal/adapter/ui/gtk/detail_page.go:1299
+msgid "Capabilities"
+msgstr "Fonctionnalités"
+
+#: internal/adapter/ui/gtk/detail_page.go:1303
+msgid "DRM Device"
+msgstr "Périphérique DRM"
+
+#: internal/adapter/ui/gtk/detail_page.go:1307
+msgid "Subsystem"
+msgstr "Sous-système"
+
+#: internal/adapter/ui/gtk/detail_page.go:1324
+msgid "Hardware Resources"
+msgstr "Ressources matérielles"
+
+#: internal/adapter/ui/gtk/detail_page.go:1325
+msgid "IRQ, memory, and I/O assignments"
+msgstr "IRQ, mémoire et affectations d’E/S"
+
+#: internal/adapter/ui/gtk/detail_page.go:1330
+#, c-format
+msgid "%d (MSI: %d IRQs)"
+msgstr "%d (MSI : %d IRQ)"
+
+#: internal/adapter/ui/gtk/detail_page.go:1336
+msgid "NUMA Node"
+msgstr "Nœud NUMA"
+
+#: internal/adapter/ui/gtk/detail_page.go:1340
+msgid "CPU Affinity"
+msgstr "Affinité CPU"
+
+#: internal/adapter/ui/gtk/detail_page.go:1344
+#, c-format
+msgid "Memory BAR%d"
+msgstr "BAR mémoire %d"
+
+#: internal/adapter/ui/gtk/detail_page.go:1347
+msgid "(prefetchable)"
+msgstr "(préchargeable)"
+
+#: internal/adapter/ui/gtk/detail_page.go:1357
+#, c-format
+msgid "I/O BAR%d"
+msgstr "BAR E/S %d"
+
+#: internal/adapter/ui/gtk/detail_page.go:1379
+#, c-format
+msgid "%d more region"
+msgid_plural "%d more regions"
+msgstr[0] "%d région de plus"
+msgstr[1] "%d régions de plus"
+
+#: internal/adapter/ui/gtk/device_list.go:21
+msgid "Search devices…"
+msgstr "Rechercher des périphériques…"
+
+#: internal/adapter/ui/gtk/device_list.go:84
+msgid "Select a Category"
+msgstr "Sélectionner une catégorie"
+
+#: internal/adapter/ui/gtk/device_list.go:85
+msgid "Choose a device category from the sidebar to browse hardware"
+msgstr "Choisissez une catégorie de périphériques dans la barre latérale pour parcourir le matériel"
+
+#: internal/adapter/ui/gtk/device_list.go:116
+#: internal/adapter/ui/gtk/device_list.go:362
+#: internal/adapter/ui/gtk/sidebar.go:236
+msgid "Devices"
+msgstr "Périphériques"
+
+#: internal/adapter/ui/gtk/device_list.go:203
+#, c-format
+msgid "Search: %s"
+msgstr "Recherche : %s"
+
+#: internal/adapter/ui/gtk/device_list.go:229
+#, c-format
+msgid "Group %d"
+msgstr "Groupe %d"
+
+#: internal/adapter/ui/gtk/device_list.go:241
+msgid "No driver"
+msgstr "Aucun pilote"
+
+#: internal/adapter/ui/gtk/handlers.go:27
+msgid "Disable"
+msgstr "Désactiver"
+
+#: internal/adapter/ui/gtk/handlers.go:29
+msgid "Detach the driver and disable this device"
+msgstr "Détacher le pilote et désactiver ce périphérique"
+
+#: internal/adapter/ui/gtk/handlers.go:34
+msgid "Disable Device"
+msgstr "Désactiver le périphérique"
+
+#: internal/adapter/ui/gtk/handlers.go:35
+msgid ""
+"This will disable %q by detaching its driver (%s).\n"
+"\n"
+"The device will stop functioning until re-enabled."
+msgstr ""
+"Cela désactivera %q en détachant son pilote (%s).\n"
+"\n"
+"Le périphérique cessera de fonctionner jusqu’à ce qu’il soit réactivé."
+
+#: internal/adapter/ui/gtk/handlers.go:40
+msgid "Enable"
+msgstr "Activer"
+
+#: internal/adapter/ui/gtk/handlers.go:42
+msgid "Restore the default driver"
+msgstr "Restaurer le pilote par défaut"
+
+#: internal/adapter/ui/gtk/handlers.go:46
+msgid "Enable Device"
+msgstr "Activer le périphérique"
+
+#: internal/adapter/ui/gtk/handlers.go:47
+msgid "This will enable %q by loading the appropriate driver."
+msgstr "Cela activera %q en chargeant le pilote approprié."
+
+#: internal/adapter/ui/gtk/handlers.go:53
+#: internal/adapter/ui/gtk/handlers.go:151
+msgid "Change Driver"
+msgstr "Modifier le pilote"
+
+#: internal/adapter/ui/gtk/handlers.go:54
+msgid "Bind a specific driver to this device"
+msgstr "Associer un pilote spécifique à ce périphérique"
+
+#: internal/adapter/ui/gtk/handlers.go:64
+#: internal/adapter/ui/gtk/handlers.go:154
+msgid "Cancel"
+msgstr "Annuler"
+
+#: internal/adapter/ui/gtk/handlers.go:65
+msgid "Confirm"
+msgstr "Confirmer"
+
+#: internal/adapter/ui/gtk/handlers.go:111
+msgid "Disabling device…"
+msgstr "Désactivation du périphérique…"
+
+#: internal/adapter/ui/gtk/handlers.go:113
+msgid "Enabling device…"
+msgstr "Activation du périphérique…"
+
+#: internal/adapter/ui/gtk/handlers.go:115
+msgid "Working…"
+msgstr "En cours…"
+
+#: internal/adapter/ui/gtk/handlers.go:122
+msgid "Device disabled"
+msgstr "Périphérique désactivé"
+
+#: internal/adapter/ui/gtk/handlers.go:124
+msgid "Device enabled"
+msgstr "Périphérique activé"
+
+#: internal/adapter/ui/gtk/handlers.go:126
+msgid "Driver bound"
+msgstr "Pilote associé"
+
+#: internal/adapter/ui/gtk/handlers.go:128
+msgid "Done"
+msgstr "Terminé"
+
+#: internal/adapter/ui/gtk/handlers.go:152
+msgid ""
+"Enter the driver name to bind to %q.\n"
+"\n"
+"The current driver will be unbound first."
+msgstr ""
+"Saisissez le nom du pilote à associer à %q.\n"
+"\n"
+"Le pilote actuel sera d’abord dissocié."
+
+#: internal/adapter/ui/gtk/handlers.go:155
+msgid "Apply"
+msgstr "Appliquer"
+
+#: internal/adapter/ui/gtk/handlers.go:161
+msgid "e.g. r8169, nvidia, nouveau"
+msgstr "Par exemple, r8169, nvidia, nouveau"
+
+#: internal/adapter/ui/gtk/handlers.go:181
+#, c-format
+msgid "Changing driver to %s…"
+msgstr "Modification du pilote en %s…"
+
+#: internal/adapter/ui/gtk/handlers.go:200
+#, c-format
+msgid "Driver changed to %s"
+msgstr "Pilote modifié en %s"
+
+#: internal/adapter/ui/gtk/handlers.go:212
+msgid "Save VBIOS ROM"
+msgstr "Sauvegarder la ROM VBIOS"
+
+#: internal/adapter/ui/gtk/handlers.go:227
+msgid "Reading VBIOS ROM…"
+msgstr "Lecture de la ROM VBIOS…"
+
+#: internal/adapter/ui/gtk/handlers.go:237
+#, c-format
+msgid "VBIOS saved to %s"
+msgstr "VBIOS enregistré dans %s"
+
+#: internal/adapter/ui/gtk/handlers.go:250
+msgid "Rescan Devices"
+msgstr "Relancer la recherche des périphériques"
+
+#: internal/adapter/ui/gtk/handlers.go:255
+msgid "Setup Service…"
+msgstr "Configurer le service…"
+
+#: internal/adapter/ui/gtk/handlers.go:260
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+#: internal/adapter/ui/gtk/handlers.go:262
+msgid "About"
+msgstr "À propos"
+
+#: internal/adapter/ui/gtk/handlers.go:286
+msgid "Service installed. Restart Chassis for full functionality."
+msgstr "Service installé. Redémarrez Chassis pour une fonctionnalité complète."
+
+#: internal/adapter/ui/gtk/setup.go:19
+msgid "Chassis Setup"
+msgstr "Configuration de Chassis"
+
+#: internal/adapter/ui/gtk/setup.go:21
+msgid "Welcome to Chassis"
+msgstr "Bienvenue dans Chassis"
+
+#: internal/adapter/ui/gtk/setup.go:22
+msgid "An optional system service enables driver management for your devices."
+msgstr "Un service système facultatif permet la gestion des pilotes de vos périphériques."
+
+#: internal/adapter/ui/gtk/setup.go:23
+msgid "Optional Service"
+msgstr "Service facultatif"
+
+#: internal/adapter/ui/gtk/setup.go:29
+msgid "System Service"
+msgstr "Service système"
+
+#: internal/adapter/ui/gtk/setup.go:30
+msgid "Enables driver binding, unbinding, and module management"
+msgstr "Permet d’associer et de dissocier des pilotes et de gérer les modules"
+
+#: internal/adapter/ui/gtk/shortcuts.go:57
+#: internal/adapter/ui/gtk/sidebar.go:25
+msgid "Search devices"
+msgstr "Rechercher les périphériques"
+
+#: internal/adapter/ui/gtk/shortcuts.go:58
+msgid "Rescan devices"
+msgstr "Relancer la recherche des périphériques"
+
+#: internal/adapter/ui/gtk/shortcuts.go:59
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+#: internal/adapter/ui/gtk/shortcuts.go:60
+msgid "Quit"
+msgstr "Quitter"
+
+#: internal/adapter/ui/gtk/sidebar.go:30
+msgid "Categories"
+msgstr "Catégories"
+
+#: internal/adapter/ui/gtk/sidebar.go:163
+#: internal/adapter/ui/gtk/sidebar.go:224
+msgid "IOMMU Groups"
+msgstr "Groupes IOMMU"
+
+#: internal/adapter/ui/gtk/sidebar.go:228
+#, c-format
+msgid "IOMMU Group %s"
+msgstr "Groupe IOMMU %s"
+
+#: internal/core/domain/device.go:119
+#, c-format
+msgid "%d byte"
+msgid_plural "%d bytes"
+msgstr[0] "%d octet"
+msgstr[1] "%d octets"
+
+#: internal/core/domain/display.go:59
+#, c-format
+msgid "Week %d, %d"
+msgstr "Semaine %d, %d"
+
+#: internal/core/domain/errors.go:7
+msgid "device not found"
+msgstr "périphérique introuvable"
+
+#: internal/core/domain/errors.go:8
+msgid "permission denied by policy"
+msgstr "autorisation refusée par la politique"
+
+#: internal/core/domain/errors.go:9
+msgid "device is busy"
+msgstr "le périphérique est utilisé"
+
+#: internal/core/domain/errors.go:10
+msgid "driver not found"
+msgstr "pilote introuvable"
+
+#: internal/core/domain/errors.go:11
+msgid "invalid device path"
+msgstr "chemin d'accès au périphérique non valide"
+
+#: internal/core/domain/errors.go:12
+msgid "failed to load kernel module"
+msgstr "impossible de charger le module du noyau"
+
+#: internal/core/domain/errors.go:13
+msgid "no driver is currently bound to this device"
+msgstr "aucun pilote n'est actuellement associé à ce périphérique"
+
+#: internal/core/domain/monitor.go:112 internal/core/domain/storage.go:41
+#: internal/core/domain/storage.go:71
+msgid "N/A"
+msgstr "N/A"
+
+#: internal/core/domain/names.go:80
+msgid "Unknown Device"
+msgstr "Périphérique inconnu"
+
+#: internal/core/domain/processor.go:68 internal/core/domain/processor.go:72
+#, c-format
+msgid "%d core"
+msgid_plural "%d cores"
+msgstr[0] "%d cœur"
+msgstr[1] "%d cœurs"
+
+#: internal/core/domain/processor.go:69
+#, c-format
+msgid "%d thread"
+msgid_plural "%d threads"
+msgstr[0] "%d thread"
+msgstr[1] "%d threads"
+
+#: internal/core/domain/sensor.go:34
+#, c-format
+msgid "critical: %.0f"
+msgstr "critique : %.0f"
+
+#: internal/core/domain/sensor.go:37
+#, c-format
+msgid "max: %.0f"
+msgstr "maximum : %.0f"
+
+#: internal/core/service/interface_extractor.go:490
+#, c-format
+msgid "Display Output: %s"
+msgstr "Sortie d’affichage : %s"
+
+#: internal/core/service/interface_extractor.go:724
+msgid "Serial Device"
+msgstr "Périphérique série"
+
+#: internal/core/service/interface_extractor.go:740
+msgid "Debug Port"
+msgstr "Port de débogage"
+
 #: addressbook.go:122 addressbook.go:288
 msgid "Addresses"
-msgstr ""
+msgstr "Adresses"
 
 #: addressbook.go:206
 msgid "Couldn't load the addresses"
-msgstr ""
-
-#: addressbook.go:251
-msgid "None"
-msgstr ""
+msgstr "Impossible de charger les adresses"
 
 #: addressbook.go:278 addressbook.go:408
 msgid "Add"
-msgstr ""
+msgstr "Ajouter"
 
 #: addressbook.go:303
 msgid "Edit…"
-msgstr ""
+msgstr "Modifier…"
 
 #: addressbook.go:304
 msgid "Delete…"
-msgstr ""
+msgstr "Supprimer…"
 
 #: addressbook.go:310
 msgid "Address actions"
-msgstr ""
+msgstr "Actions sur l’adresse"
 
 #: addressbook.go:364
 msgid "Label (e.g. Billing, Head office)"
-msgstr ""
+msgstr "Libellé (par exemple, Facturation, Siège social)"
 
 #: addressbook.go:365
 msgid "Recipient (a person or department, e.g. Accounts Payable)"
-msgstr ""
+msgstr "Destinataire (une personne ou un service, par exemple, Service des comptes fournisseurs)"
 
 #: addressbook.go:366
 msgid "Line 1"
-msgstr ""
+msgstr "Ligne 1"
 
 #: addressbook.go:367
 msgid "Line 2"
-msgstr ""
+msgstr "Ligne 2"
 
 #: addressbook.go:368
 msgid "District or neighbourhood"
-msgstr ""
+msgstr "Quartier ou arrondissement"
 
 #: addressbook.go:369
 msgid "City"
-msgstr ""
+msgstr "Ville"
 
 #: addressbook.go:370
 msgid "State, province or region"
-msgstr ""
+msgstr "État, province ou région"
 
 #: addressbook.go:371
 msgid "Postal code"
-msgstr ""
+msgstr "Code postal"
 
 #: addressbook.go:382 addressbook.go:551
 msgid "Country"
-msgstr ""
+msgstr "Pays"
 
 #: addressbook.go:408
 msgid "Add Address"
-msgstr ""
+msgstr "Ajouter une adresse"
 
 #: addressbook.go:410
 msgid "Edit Address"
-msgstr ""
-
-#: addressbook.go:410
-msgid "Save"
-msgstr ""
+msgstr "Modifier l'adresse"
 
 #: addressbook.go:443
 msgid "Couldn't save the address"
-msgstr ""
+msgstr "Impossible d'enregistrer l'adresse"
 
 #: addressbook.go:483
 msgid "Search countries"
-msgstr ""
+msgstr "Rechercher un pays"
 
 #: addressbook.go:491
 msgid "No countries match"
-msgstr ""
+msgstr "Aucun pays ne correspond"
 
 #: addressbook.go:568
 msgid "An address needs its first line"
-msgstr ""
+msgstr "Une adresse doit avoir une première ligne"
 
 #: addressbook.go:570
 msgid "An address needs a city"
-msgstr ""
+msgstr "Une adresse doit avoir une ville"
 
 #: addressbook.go:572
 msgid "An address needs a country"
-msgstr ""
+msgstr "Une adresse doit avoir un pays"
 
 #: addressbook.go:581
 #, c-format
 msgid "Permanently deletes %s."
-msgstr ""
+msgstr "Supprime définitivement %s."
 
 #: addressbook.go:587
 msgid "Delete address?"
-msgstr ""
-
-#: addressbook.go:588 license.go:417
-msgid "Cancel"
-msgstr ""
+msgstr "Supprimer l'adresse ?"
 
 #: addressbook.go:589
 msgid "Delete"
-msgstr ""
+msgstr "Supprimer"
 
 #: addressbook.go:600
 msgid "Couldn't delete the address"
-msgstr ""
+msgstr "Impossible de supprimer l'adresse"
 
 #: agreement.go:48
 msgid "License Agreement"
-msgstr ""
+msgstr "Accord de licence"
 
 #: agreement.go:96
 msgid "Decline"
-msgstr ""
+msgstr "Refuser"
 
 #: agreement.go:97
 msgid "Accept"
-msgstr ""
+msgstr "Accepter"
 
 #: daterow.go:48
 msgid "Choose a date"
-msgstr ""
+msgstr "Choisir une date"
 
 #: daterow.go:54
 msgid "Clear the date"
-msgstr ""
+msgstr "Effacer la date"
 
 #: daterow.go:151
 msgid "Not set"
-msgstr ""
+msgstr "Non défini"
 
 #: daterow.go:165
 #, no-c-format
 msgid "%b %-e, %Y"
-msgstr ""
+msgstr "%-e %b %Y"
 
 #: license.go:108
 #, c-format
 msgid "%s License"
-msgstr ""
-
-#: license.go:116
-msgid "Status"
-msgstr ""
+msgstr "Licence %s"
 
 #: license.go:117
 msgid "Activation"
-msgstr ""
+msgstr "Activation"
 
 #: license.go:118 syncindicator.go:85 syncindicator.go:87
 msgid "Offline"
-msgstr ""
-
-#: license.go:165
-msgid "Unknown"
-msgstr ""
+msgstr "Hors ligne"
 
 #: license.go:183
 msgid "Loading…"
-msgstr ""
+msgstr "Chargement…"
 
 #: license.go:189
 msgid "Refresh"
-msgstr ""
+msgstr "Actualiser"
 
 #: license.go:190
 msgid "Ask My Defenestra for the current terms, after a renewal"
-msgstr ""
+msgstr "Demander à My Defenestra les conditions actuelles, après un renouvellement"
 
 #: license.go:191 license.go:418
 msgid "Deactivate"
-msgstr ""
+msgstr "Désactiver"
 
 #: license.go:197
 msgid "Enter a License Key"
-msgstr ""
+msgstr "Saisir une clé de licence"
 
 #: license.go:222 license.go:362 license.go:426
 msgid "Contacting My Defenestra…"
-msgstr ""
+msgstr "Contact de My Defenestra…"
 
 #: license.go:232
 msgid "License Key"
-msgstr ""
+msgstr "Clé de produit"
 
 #: license.go:233 license.go:342
-msgid ""
-"The key My Defenestra shows for your purchase. Dashes and case do not matter."
-msgstr ""
+msgid "The key My Defenestra shows for your purchase. Dashes and case do not matter."
+msgstr "La clé que My Defenestra affiche pour votre achat. Les tirets et la casse n'ont pas d'importance."
 
 #: license.go:235 license.go:451
 msgid "License key"
-msgstr ""
+msgstr "Clé de licence"
 
 #: license.go:236
 msgid "Activate"
-msgstr ""
+msgstr "Activer"
 
 #: license.go:244
 msgid "License File"
-msgstr ""
+msgstr "Fichier de licence"
 
 #: license.go:245
 msgid "The file downloaded from My Defenestra for this computer."
-msgstr ""
+msgstr "Le fichier téléchargé depuis My Defenestra pour cet ordinateur."
 
 #: license.go:247
 msgid "Open a License File…"
-msgstr ""
+msgstr "Ouvrir un fichier de licence…"
 
 #: license.go:270
 msgid "Offline Activation"
-msgstr ""
+msgstr "Activation hors ligne"
 
 #: license.go:271
-msgid ""
-"For a computer without internet, My Defenestra writes a license file for "
-"this computer's ID."
-msgstr ""
+msgid "For a computer without internet, My Defenestra writes a license file for this computer's ID."
+msgstr "Pour un ordinateur sans internet, My Defenestra génère un fichier de licence pour l'identifiant de cet ordinateur."
 
 #: license.go:274
 msgid "1. Copy this computer's ID"
-msgstr ""
+msgstr "1. Copier l'identifiant de cet ordinateur"
 
 #: license.go:276
 msgid "Copy"
-msgstr ""
+msgstr "Copier"
 
 #: license.go:280
 msgid "Unavailable on this computer"
-msgstr ""
+msgstr "Indisponible sur cet ordinateur"
 
 #: license.go:287
 msgid "ID copied"
-msgstr ""
+msgstr "Identifiant copié"
 
 #: license.go:294
 msgid "2. Download the file from My Defenestra"
-msgstr ""
+msgstr "2. Télécharger le fichier depuis My Defenestra"
 
 #: license.go:295
-msgid ""
-"On any computer with internet, go to Licenses, select this product, enter "
-"the ID, and download."
-msgstr ""
+msgid "On any computer with internet, go to Licenses, select this product, enter the ID, and download."
+msgstr "Sur n'importe quel ordinateur connecté à internet, allez dans Licences, sélectionnez ce produit, saisissez l'identifiant et téléchargez."
 
 #: license.go:300
 msgid "3. Open the license file here"
-msgstr ""
+msgstr "3. Ouvrir le fichier de licence ici"
 
 #: license.go:301
 msgid "The file is named after this computer's ID."
-msgstr ""
+msgstr "Le fichier porte le nom de l'identifiant de cet ordinateur."
 
 #: license.go:344
 msgid "Another key replaces the current activation."
-msgstr ""
+msgstr "Une autre clé remplace l'activation actuelle."
 
 #: license.go:354
 msgid "Type the license key first."
-msgstr ""
+msgstr "Saisissez d'abord la clé de licence."
 
 #: license.go:369
 msgid "License files"
-msgstr ""
+msgstr "Fichiers de licence"
 
 #: license.go:373
 msgid "Open a License File"
-msgstr ""
+msgstr "Ouvrir un fichier de licence"
 
 #: license.go:381
 msgid "Reading the file…"
-msgstr ""
+msgstr "Lecture du fichier…"
 
 #: license.go:416
 msgid "Deactivate this computer?"
-msgstr ""
+msgstr "Désactiver cet ordinateur ?"
 
 #: license.go:416
-msgid ""
-"The license is freed for another computer. This product stops until a key is "
-"entered again."
-msgstr ""
+msgid "The license is freed for another computer. This product stops until a key is entered again."
+msgstr "La licence est libérée pour un autre ordinateur. Ce produit s'arrête jusqu'à ce qu'une clé soit saisie à nouveau."
 
 #: license.go:449
 msgid "Edition"
-msgstr ""
-
-#: license.go:450
-msgid "Type"
-msgstr ""
+msgstr "Édition"
 
 #: license.go:452
 msgid "Licensed to"
-msgstr ""
+msgstr "Licencié à"
 
 #: license.go:453
 msgid "Computer"
-msgstr ""
+msgstr "Ordinateur"
 
 #: license.go:456
 msgid "Instance ID"
-msgstr ""
+msgstr "Identifiant de l'instance"
 
 #: license.go:458
 msgid "Machine ID"
-msgstr ""
+msgstr "Identifiant de la machine"
 
 #: license.go:461
 msgid "Issued"
-msgstr ""
+msgstr "Émise le"
 
 #: license.go:465
 msgid "Expired"
-msgstr ""
+msgstr "Expirée le"
 
 #: license.go:467
 msgid "Expires"
-msgstr ""
+msgstr "Expire le"
 
 #: license.go:471
 msgid "Support until"
-msgstr ""
+msgstr "Support jusqu'au"
 
 #: license.go:474
 msgid "Last verified"
-msgstr ""
+msgstr "Dernière vérification"
 
 #: license.go:474 license.go:562
 #, no-c-format
 msgid "%x"
-msgstr ""
+msgstr "%x"
 
 #: license.go:477
 msgid "From"
-msgstr ""
+msgstr "Source"
 
 #: license.go:477
 msgid "The system license file"
-msgstr ""
+msgstr "Le fichier de licence du système"
 
 #: license.go:486 license.go:488
 msgid "Not Activated"
-msgstr ""
+msgstr "Non activé"
 
 #: license.go:490
 msgid "License Expired"
-msgstr ""
+msgstr "Licence expirée"
 
 #: license.go:503
 msgid "Enter a license key, or open a license file, to use this product."
-msgstr ""
+msgstr "Saisissez une clé de licence ou ouvrez un fichier de licence pour utiliser ce produit."
 
 #: license.go:507
 msgid "The license has expired."
-msgstr ""
+msgstr "La licence a expiré."
 
 #: license.go:509
 msgid "Activated on this computer."
-msgstr ""
+msgstr "Activé sur cet ordinateur."
 
 #: license.go:520
 msgid "That is not a license key; check it for typos."
-msgstr ""
+msgstr "Ce n'est pas une clé de licence ; vérifiez les fautes de frappe."
 
 #: license.go:522
 msgid "My Defenestra does not know that key."
-msgstr ""
+msgstr "My Defenestra ne connaît pas cette clé."
 
 #: license.go:524
 #, c-format
 msgid "My Defenestra refused: %s"
-msgstr ""
+msgstr "My Defenestra a refusé : %s"
 
 #: license.go:526
 msgid "My Defenestra did not answer. Try again, or open a license file."
-msgstr ""
+msgstr "My Defenestra n'a pas répondu. Réessayez ou ouvrez un fichier de licence."
 
 #: license.go:528
 msgid "Not activated."
-msgstr ""
+msgstr "Non activé."
 
 #: license.go:530
 msgid "That license is for another computer."
-msgstr ""
+msgstr "Cette licence est destinée à un autre ordinateur."
 
 #: license.go:532
 msgid "That license is for another product."
-msgstr ""
+msgstr "Cette licence est destinée à un autre produit."
 
 #: license.go:535
 msgid "That license does not verify; it was not issued by Defenestra."
-msgstr ""
+msgstr "Cette licence ne peut pas être vérifiée ; elle n'a pas été émise par Defenestra."
 
 #: license.go:537
 msgid "The file could not be read."
-msgstr ""
+msgstr "Le fichier n'a pas pu être lu."
 
 #: license.go:545
 msgid "Perpetual"
-msgstr ""
+msgstr "Perpétuelle"
 
 #: license.go:547
 msgid "Subscription"
-msgstr ""
+msgstr "Abonnement"
 
 #: license.go:549
 msgid "Trial"
-msgstr ""
+msgstr "Essai"
 
 #: offlinebanner.go:18
 msgid "Can't reach the server"
-msgstr ""
+msgstr "Impossible de joindre le serveur"
 
 #: offlinebanner.go:19
 msgid "Reconnect"
-msgstr ""
+msgstr "Se reconnecter"
 
 #: search.go:101 search.go:171 search.go:198
 msgid "Search"
-msgstr ""
+msgstr "Rechercher"
 
 #: search.go:195
 msgid "Nothing found"
-msgstr ""
+msgstr "Aucun résultat"
 
 #: search.go:202
 msgid "Couldn't search"
-msgstr ""
+msgstr "Impossible de rechercher"
 
 #: search.go:202
 msgid "Try again."
-msgstr ""
+msgstr "Réessayez."
 
 #: search.go:228 search.go:231
 msgid "Archived"
-msgstr ""
+msgstr "Archivé"
 
 #: search.go:241
 msgid "All"
-msgstr ""
+msgstr "Tout"
 
 #: search.go:340
 #, c-format
 msgid "Nothing matches “%s”."
-msgstr ""
+msgstr "Aucun résultat pour « %s »."
 
 #: search.go:365
 msgid "More matched than fit here. Add a word to narrow it."
-msgstr ""
+msgstr "Plus de résultats que la place disponible. Ajoutez un mot pour affiner."
 
 #: servicerow.go:65 servicerow.go:125
 msgid "Install"
-msgstr ""
+msgstr "Installer"
 
 #: servicerow.go:118
 msgid "Running"
-msgstr ""
+msgstr "En cours d’exécution"
 
 #: servicerow.go:121 servicerow.go:180
 msgid "Start"
-msgstr ""
+msgstr "Démarrer"
 
 #: servicerow.go:122
 msgid "Installed but not running"
-msgstr ""
+msgstr "Installé mais pas en cours d’exécution"
 
 #: servicerow.go:141
 msgid "Starting - you may be prompted for your password…"
-msgstr ""
+msgstr "Démarrage en cours… Il se peut que l’on vous demande votre mot de passe…"
 
 #: servicerow.go:143
 msgid "Installing - you may be prompted for your password…"
-msgstr ""
+msgstr "Installation en cours… Il se peut que l’on vous demande votre mot de passe…"
 
 #: servicerow.go:150
 #, c-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "Échec : %s"
 
 #: servicerow.go:165
 msgid "Waiting for service to start…"
-msgstr ""
+msgstr "En attente du démarrage du service…"
 
 #: servicerow.go:181
 msgid "Service installed but failed to start"
-msgstr ""
+msgstr "Service installé, mais le démarrage a échoué"
 
 #: setupwindow.go:97
 msgid "Continue"
-msgstr ""
+msgstr "Continuer"
 
 #: setupwindow.go:113
 msgid "Skip"
-msgstr ""
+msgstr "Ignorer"
 
 #: setupwindow.go:117
 msgid "Don't ask again"
-msgstr ""
-
-#: shortcuts.go:29
-msgid "General"
-msgstr ""
-
-#: shortcuts.go:30
-msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "Ne plus afficher"
 
 #: shortcuts.go:31
 msgid "Main menu"
-msgstr ""
-
-#: shortcuts.go:32
-msgid "Quit"
-msgstr ""
+msgstr "Menu principal"
 
 #: shortcuts.go:37
 msgid "Editing"
-msgstr ""
+msgstr "Édition"
 
 #: shortcuts.go:38 undo.go:56 undo.go:73
 msgid "Undo"
-msgstr ""
+msgstr "Annuler"
 
 #: shortcuts.go:39 undo.go:65
 msgid "Redo"
-msgstr ""
+msgstr "Rétablir"
 
 #: syncindicator.go:86
 msgid "Can't reach the server."
-msgstr ""
-
-#: syncindicator.go:90 syncindicator.go:92
-msgid "Connected"
-msgstr ""
+msgstr "Impossible de joindre le serveur."
 
 #: syncindicator.go:95
 msgid "Not checked yet"
-msgstr ""
+msgstr "Pas encore vérifié"
 
 #: syncindicator.go:96
 msgid "The connection hasn't been checked yet."
-msgstr ""
+msgstr "La connexion n'a pas encore été vérifiée."
 
 #: syncindicator.go:97
 msgid "Connection status"
-msgstr ""
+msgstr "Statut de la connexion"
 
 #: syncindicator.go:105
 #, c-format
 msgid "Last reached %s."
-msgstr ""
+msgstr "Dernière connexion : %s."
 
 #: syncindicator.go:111
 msgid "just now"
-msgstr ""
+msgstr "il y a quelques instants"
 
 #: syncindicator.go:113
 msgid "a minute ago"
-msgstr ""
+msgstr "il y a une minute"
 
 #: syncindicator.go:116
 #, c-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Il y a %d minute"
+msgstr[1] "Il y a %d minutes"
 
 #: syncindicator.go:118
 msgid "an hour ago"
-msgstr ""
+msgstr "il y a une heure"
 
 #: syncindicator.go:121
 #, c-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Il y a %d heure"
+msgstr[1] "Il y a %d heures"
 
 #: undo.go:65
 msgid "Couldn't undo"
-msgstr ""
+msgstr "Impossible d'annuler"
 
 #: undo.go:65
 #, c-format
 msgid "Undone: %s"
-msgstr ""
+msgstr "Annulé : %s"
 
 #: undo.go:73
 msgid "Couldn't redo"
-msgstr ""
+msgstr "Impossible de rétablir"
 
 #: undo.go:73
 #, c-format
 msgid "Redone: %s"
-msgstr ""
+msgstr "Rétabli : %s"
 
 #: windowfix.go:63
 msgid "Close"
-msgstr ""
+msgstr "Fermer"
 
 #: windowfix.go:67
 msgid "Maximize"
-msgstr ""
+msgstr "Agrandir"
 
 #: windowfix.go:77
 msgid "Minimize"
-msgstr ""
+msgstr "Réduire"

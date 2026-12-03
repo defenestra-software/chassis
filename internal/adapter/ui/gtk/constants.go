@@ -3,45 +3,47 @@ package gtk
 import (
 	"strings"
 
+	kit "gitlab.com/defenestra-software/go-adw-kit"
+
 	"defenestra.io/chassis/internal/core/domain"
 )
 
 var classDisplayNames = map[domain.DeviceClass]string{
-	domain.DeviceClassGPU:            "Graphics Card",
-	domain.DeviceClassNetwork:        "Network Controller",
-	domain.DeviceClassStorage:        "Storage Controller",
-	domain.DeviceClassAudio:          "Audio Device",
-	domain.DeviceClassUSBController:  "USB Controller",
-	domain.DeviceClassBridge:         "System Device",
-	domain.DeviceClassInput:          "Input Device",
-	domain.DeviceClassGameController: "Game Controller",
-	domain.DeviceClassSerial:         "Serial Controller",
-	domain.DeviceClassWireless:       "Wireless Device",
-	domain.DeviceClassCamera:         "Camera",
-	domain.DeviceClassPrinter:        "Printer",
-	domain.DeviceClassHub:            "USB Hub",
-	domain.DeviceClassSecurity:       "Security Device",
-	domain.DeviceClassDisplay:        "Display",
-	domain.DeviceClassProcessor:      "Processor",
-	domain.DeviceClassSensor:         "Sensor",
-	domain.DeviceClassPower:          "Power Supply",
-	domain.DeviceClassLighting:       "Lighting Controller",
-	domain.DeviceClassMemory:         "Memory Module",
-	domain.DeviceClassPortable:       "Portable Device",
-	domain.DeviceClassVRHeadset:      "VR Headset",
-	domain.DeviceClassOther:          "Other",
+	domain.DeviceClassGPU:            kit.Mark("Graphics Card"),
+	domain.DeviceClassNetwork:        kit.Mark("Network Controller"),
+	domain.DeviceClassStorage:        kit.Mark("Storage Controller"),
+	domain.DeviceClassAudio:          kit.Mark("Audio Device"),
+	domain.DeviceClassUSBController:  kit.Mark("USB Controller"),
+	domain.DeviceClassBridge:         kit.Mark("System Device"),
+	domain.DeviceClassInput:          kit.Mark("Input Device"),
+	domain.DeviceClassGameController: kit.Mark("Game Controller"),
+	domain.DeviceClassSerial:         kit.Mark("Serial Controller"),
+	domain.DeviceClassWireless:       kit.Mark("Wireless Device"),
+	domain.DeviceClassCamera:         kit.Mark("Camera"),
+	domain.DeviceClassPrinter:        kit.Mark("Printer"),
+	domain.DeviceClassHub:            kit.Mark("USB Hub"),
+	domain.DeviceClassSecurity:       kit.Mark("Security Device"),
+	domain.DeviceClassDisplay:        kit.Mark("Display"),
+	domain.DeviceClassProcessor:      kit.Mark("Processor"),
+	domain.DeviceClassSensor:         kit.Mark("Sensor"),
+	domain.DeviceClassPower:          kit.Mark("Power Supply"),
+	domain.DeviceClassLighting:       kit.Mark("Lighting Controller"),
+	domain.DeviceClassMemory:         kit.Mark("Memory Module"),
+	domain.DeviceClassPortable:       kit.Mark("Portable Device"),
+	domain.DeviceClassVRHeadset:      kit.Mark("VR Headset"),
+	domain.DeviceClassOther:          kit.Mark("Other"),
 }
 
 var typeDisplayNames = map[domain.DeviceType]string{
 	domain.DeviceTypePCI:     "PCI",
 	domain.DeviceTypeUSB:     "USB",
-	domain.DeviceTypeStorage: "Storage",
-	domain.DeviceTypeUnknown: "Unknown",
+	domain.DeviceTypeStorage: kit.Mark("Storage"),
+	domain.DeviceTypeUnknown: kit.Mark("Unknown"),
 }
 
 var capabilityLabels = map[string]string{
-	"unbind": "Can be disabled",
-	"reset":  "Supports hardware reset",
+	"unbind": kit.Mark("Can be disabled"),
+	"reset":  kit.Mark("Supports hardware reset"),
 }
 
 type categoryInfo struct {
@@ -52,28 +54,28 @@ type categoryInfo struct {
 }
 
 var categoryRegistry = []categoryInfo{
-	{domain.DeviceClassProcessor, "Processors", "computer-symbolic", 1},
-	{domain.DeviceClassGPU, "Graphics", "applications-graphics-symbolic", 2},
-	{domain.DeviceClassDisplay, "Displays", "video-single-display-symbolic", 3},
-	{domain.DeviceClassNetwork, "Networking", "network-transmit-receive-symbolic", 4},
-	{domain.DeviceClassStorage, "Storage", "drive-harddisk-symbolic", 5},
-	{domain.DeviceClassAudio, "Audio", "audio-card-symbolic", 6},
+	{domain.DeviceClassProcessor, kit.Mark("Processors"), "computer-symbolic", 1},
+	{domain.DeviceClassGPU, kit.Mark("Graphics"), "applications-graphics-symbolic", 2},
+	{domain.DeviceClassDisplay, kit.Mark("Displays"), "video-single-display-symbolic", 3},
+	{domain.DeviceClassNetwork, kit.Mark("Networking"), "network-transmit-receive-symbolic", 4},
+	{domain.DeviceClassStorage, kit.Mark("Storage"), "drive-harddisk-symbolic", 5},
+	{domain.DeviceClassAudio, kit.Mark("Audio"), "audio-card-symbolic", 6},
 	{domain.DeviceClassUSBController, "USB", "drive-removable-media-symbolic", 7},
-	{domain.DeviceClassInput, "Input Devices", "input-keyboard-symbolic", 8},
-	{domain.DeviceClassGameController, "Game Controllers", "input-gaming-symbolic", 9},
-	{domain.DeviceClassVRHeadset, "VR Headsets", "video-display-symbolic", 10},
-	{domain.DeviceClassCamera, "Cameras", "camera-photo-symbolic", 11},
-	{domain.DeviceClassMemory, "Memory", "drive-harddisk-solidstate-symbolic", 12},
-	{domain.DeviceClassSensor, "Sensors", "applications-engineering-symbolic", 13},
-	{domain.DeviceClassLighting, "Lighting", "preferences-color-symbolic", 14},
-	{domain.DeviceClassPower, "Power", "battery-symbolic", 15},
-	{domain.DeviceClassPrinter, "Printers", "printer-symbolic", 16},
-	{domain.DeviceClassPortable, "Portable Devices", "phone-symbolic", 17},
-	{domain.DeviceClassSecurity, "Security Devices", "channel-secure-symbolic", 18},
-	{domain.DeviceClassSerial, "Serial Devices", "preferences-other-symbolic", 19},
-	{domain.DeviceClassDebug, "Debug Devices", "utilities-terminal-symbolic", 20},
-	{domain.DeviceClassBridge, "System Devices", "emblem-system-symbolic", 21},
-	{domain.DeviceClassOther, "Other Devices", "dialog-question-symbolic", 99},
+	{domain.DeviceClassInput, kit.Mark("Input Devices"), "input-keyboard-symbolic", 8},
+	{domain.DeviceClassGameController, kit.Mark("Game Controllers"), "input-gaming-symbolic", 9},
+	{domain.DeviceClassVRHeadset, kit.Mark("VR Headsets"), "video-display-symbolic", 10},
+	{domain.DeviceClassCamera, kit.Mark("Cameras"), "camera-photo-symbolic", 11},
+	{domain.DeviceClassMemory, kit.Mark("Memory"), "drive-harddisk-solidstate-symbolic", 12},
+	{domain.DeviceClassSensor, kit.Mark("Sensors"), "applications-engineering-symbolic", 13},
+	{domain.DeviceClassLighting, kit.Mark("Lighting"), "preferences-color-symbolic", 14},
+	{domain.DeviceClassPower, kit.Mark("Power"), "battery-symbolic", 15},
+	{domain.DeviceClassPrinter, kit.Mark("Printers"), "printer-symbolic", 16},
+	{domain.DeviceClassPortable, kit.Mark("Portable Devices"), "phone-symbolic", 17},
+	{domain.DeviceClassSecurity, kit.Mark("Security Devices"), "channel-secure-symbolic", 18},
+	{domain.DeviceClassSerial, kit.Mark("Serial Devices"), "preferences-other-symbolic", 19},
+	{domain.DeviceClassDebug, kit.Mark("Debug Devices"), "utilities-terminal-symbolic", 20},
+	{domain.DeviceClassBridge, kit.Mark("System Devices"), "emblem-system-symbolic", 21},
+	{domain.DeviceClassOther, kit.Mark("Other Devices"), "dialog-question-symbolic", 99},
 }
 
 var subsystemVendors = map[string]string{

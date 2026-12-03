@@ -5,6 +5,7 @@ import (
 
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
 	gtklib "github.com/diamondburned/gotk4/pkg/gtk/v4"
+	kit "gitlab.com/defenestra-software/go-adw-kit"
 )
 
 func showAboutDialog(parent *gtklib.Window) {
@@ -18,13 +19,18 @@ func showAboutDialog(parent *gtklib.Window) {
 	about.SetWebsite("https://defenestra.io/products/chassis/")
 	about.SetIssueURL("https://gitlab.com/defenestra-software/chassis/-/issues")
 	about.SetLicenseType(gtklib.LicenseGPL30)
-	about.SetComments("Device Manager for Linux")
+	about.SetComments(kit.T("Device Manager for Linux"))
 
-	about.AddLink("Wiki", "https://wiki.defenestra.io/")
+	about.AddLink(kit.T("Wiki"), "https://wiki.defenestra.io/")
 
 	about.SetDevelopers([]string{
 		"Defenestra, LLC https://defenestra.io",
 	})
+
+	// translator-credits is the gettext convention for translator names.
+	if credits := kit.T("translator-credits"); credits != "translator-credits" {
+		about.SetTranslatorCredits(credits)
+	}
 
 	about.Present(parent)
 }

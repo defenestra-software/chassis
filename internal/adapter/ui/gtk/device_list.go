@@ -18,7 +18,7 @@ func (g *GtkUI) buildDeviceListPage() *adw.NavigationPage {
 	kit.PatchHeaderBar(headerBar, g.window)
 
 	g.searchEntry = gtk.NewSearchEntry()
-	g.searchEntry.SetPlaceholderText("Search devices…")
+	g.searchEntry.SetPlaceholderText(kit.T("Search devices…"))
 	g.searchEntry.SetHExpand(true)
 
 	g.searchBar = gtk.NewSearchBar()
@@ -81,8 +81,8 @@ func (g *GtkUI) buildDeviceListPage() *adw.NavigationPage {
 
 	placeholder := adw.NewStatusPage()
 	placeholder.SetIconName("computer-symbolic")
-	placeholder.SetTitle("Select a Category")
-	placeholder.SetDescription("Choose a device category from the sidebar to browse hardware")
+	placeholder.SetTitle(kit.T("Select a Category"))
+	placeholder.SetDescription(kit.T("Choose a device category from the sidebar to browse hardware"))
 
 	g.iommuViewBox = gtk.NewBox(gtk.OrientationVertical, 12)
 	g.iommuViewBox.SetMarginStart(12)
@@ -113,7 +113,7 @@ func (g *GtkUI) buildDeviceListPage() *adw.NavigationPage {
 	toolbarView.AddTopBar(headerBar)
 	toolbarView.SetContent(contentBox)
 
-	page := adw.NewNavigationPage(toolbarView, "Devices")
+	page := adw.NewNavigationPage(toolbarView, kit.T("Devices"))
 	return page
 }
 
@@ -200,7 +200,7 @@ func (g *GtkUI) rebuildGlobalSearchResults(filter string) {
 		g.deviceListBox.Append(row)
 	}
 
-	g.listPage.SetTitle(fmt.Sprintf("Search: %s", filter))
+	g.listPage.SetTitle(fmt.Sprintf(kit.T("Search: %s"), filter))
 	g.contentStack.SetVisibleChildName("list")
 }
 
@@ -226,7 +226,7 @@ func (g *GtkUI) rebuildIOMMUGroupedView() {
 		devices := groups[num]
 
 		group := adw.NewPreferencesGroup()
-		group.SetTitle(fmt.Sprintf("Group %d", num))
+		group.SetTitle(fmt.Sprintf(kit.T("Group %d"), num))
 
 		hasVisible := false
 		for _, node := range devices {
@@ -234,11 +234,11 @@ func (g *GtkUI) rebuildIOMMUGroupedView() {
 				continue
 			}
 			row := adw.NewActionRow()
-			row.SetTitle(node.DisplayName())
+			row.SetTitle(displayName(node))
 			if node.Driver != "" {
 				row.SetSubtitle(node.Driver)
 			} else {
-				row.SetSubtitle("No driver")
+				row.SetSubtitle(kit.T("No driver"))
 			}
 			icon := gtk.NewImageFromIconName(g.getIconName(node))
 			row.AddPrefix(icon)
@@ -298,13 +298,13 @@ func (g *GtkUI) createDeviceRow(entry interfaceEntry) *gtk.ListBoxRow {
 	actionRow := adw.NewActionRow()
 	// Use interface Name override if set (e.g., sensor source names like
 	// "Gigabyte Sensors" instead of the parent device name)
-	title := node.DisplayName()
+	title := displayName(node)
 	if iface.Name != "" {
 		title = iface.Name
 	}
 	actionRow.SetTitle(title)
 	actionRow.SetTitleLines(2)
-	actionRow.SetTooltipText(node.Name)
+	actionRow.SetTooltipText(kit.T(node.Name))
 
 	if iface.Subtitle != "" {
 		actionRow.SetSubtitle(iface.Subtitle)
@@ -329,7 +329,7 @@ func (g *GtkUI) createDeviceRowSimple(node *domain.DeviceNode) *gtk.ListBoxRow {
 	row.SetActivatable(true)
 
 	actionRow := adw.NewActionRow()
-	actionRow.SetTitle(node.DisplayName())
+	actionRow.SetTitle(displayName(node))
 	actionRow.SetTitleLines(2)
 	actionRow.SetTooltipText(node.Name)
 
@@ -359,7 +359,7 @@ func (g *GtkUI) onSearchChanged(text string) {
 		if view != "" {
 			g.listPage.SetTitle(g.titleForView(view))
 		} else {
-			g.listPage.SetTitle("Devices")
+			g.listPage.SetTitle(kit.T("Devices"))
 		}
 	}
 

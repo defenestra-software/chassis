@@ -2,6 +2,7 @@ package common
 
 import (
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"log/slog"
 	"os"
 	"strings"
@@ -126,7 +127,7 @@ func (a *App) WireUI(ui port.UIAdapter) {
 				slog.Info("VBIOS saved", "path", destPath, "bytes", len(data))
 				return nil
 			}
-			return fmt.Errorf("daemon not connected")
+			return i18n.Userf("daemon not connected")
 		}
 		return nil
 	})

@@ -109,7 +109,7 @@ func (m *Monitor) FormattedName() string {
 
 func (m *Monitor) Resolution() string {
 	if m.CurrentMode == nil {
-		return "N/A"
+		return T("N/A")
 	}
 	return m.CurrentMode.Name
 }

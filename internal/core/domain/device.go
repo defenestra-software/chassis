@@ -116,7 +116,7 @@ func (r *Resource) FormattedSize() string {
 	if r.Size >= 1024 {
 		return fmt.Sprintf("%.1f KB", float64(r.Size)/1024)
 	}
-	return fmt.Sprintf("%d bytes", r.Size)
+	return fmt.Sprintf(TN("%d byte", "%d bytes", int(r.Size)), r.Size)
 }
 
 type DeviceResources struct {

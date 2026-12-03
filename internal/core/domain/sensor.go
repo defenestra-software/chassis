@@ -31,10 +31,10 @@ func (s *SensorInfo) FormattedValue() string {
 
 func (s *SensorInfo) ThresholdString() string {
 	if s.Critical > 0 {
-		return fmt.Sprintf("critical: %.0f", s.Critical)
+		return fmt.Sprintf(T("critical: %.0f"), s.Critical)
 	}
 	if s.Max > 0 {
-		return fmt.Sprintf("max: %.0f", s.Max)
+		return fmt.Sprintf(T("max: %.0f"), s.Max)
 	}
 	return ""
 }

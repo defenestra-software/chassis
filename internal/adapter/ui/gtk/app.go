@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"sync"
 
-	"defenestra.io/chassis/internal/adapter/ui/gtk/uitext"
 	"defenestra.io/chassis/internal/core/domain"
 	"defenestra.io/chassis/internal/core/port"
 
@@ -12,6 +11,7 @@ import (
 	"github.com/diamondburned/gotk4/pkg/core/glib"
 	"github.com/diamondburned/gotk4/pkg/gio/v2"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
+	kit "gitlab.com/defenestra-software/go-adw-kit"
 )
 
 type interfaceEntry struct {
@@ -201,8 +201,8 @@ func (g *GtkUI) indexDevices(node *domain.DeviceNode) {
 
 func (g *GtkUI) ShowError(err error) {
 	glib.IdleAdd(func() {
-		dialog := adw.NewMessageDialog(&g.window.Window, "Error", uitext.Err(err))
-		dialog.AddResponse("ok", "OK")
+		dialog := adw.NewMessageDialog(&g.window.Window, kit.T("Error"), kit.ErrorText(err))
+		dialog.AddResponse("ok", kit.T("OK"))
 		dialog.SetDefaultResponse("ok")
 		dialog.Show()
 	})

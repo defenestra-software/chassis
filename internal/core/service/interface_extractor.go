@@ -65,7 +65,7 @@ func attachCPUSensors(root *domain.DeviceNode) {
 		var subtitleParts []string
 		for _, s := range child.SensorReadings {
 			if s.Type == "temperature" {
-				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 				if len(subtitleParts) >= 2 {
 					break
 				}
@@ -75,7 +75,7 @@ func attachCPUSensors(root *domain.DeviceNode) {
 		processor.Interfaces = append(processor.Interfaces, &domain.DeviceInterface{
 			Type:         domain.InterfaceSensor,
 			Category:     domain.DeviceClassSensor,
-			SectionTitle: "Sensors",
+			SectionTitle: domain.T("Sensors"),
 			ScrollTag:    "sensors",
 			Subtitle:     strings.Join(subtitleParts, " · "),
 			SensorData:   child.SensorReadings,
@@ -127,7 +127,7 @@ func attachGPUSensors(root *domain.DeviceNode) {
 		var subtitleParts []string
 		for _, s := range child.SensorReadings {
 			if s.Type == "temperature" {
-				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 				if len(subtitleParts) >= 2 {
 					break
 				}
@@ -137,7 +137,7 @@ func attachGPUSensors(root *domain.DeviceNode) {
 		gpu.Interfaces = append(gpu.Interfaces, &domain.DeviceInterface{
 			Type:         domain.InterfaceSensor,
 			Category:     domain.DeviceClassSensor,
-			SectionTitle: "Sensors",
+			SectionTitle: domain.T("Sensors"),
 			ScrollTag:    "sensors",
 			Subtitle:     strings.Join(subtitleParts, " · "),
 			SensorData:   child.SensorReadings,
@@ -194,7 +194,7 @@ func attachPCISensors(root *domain.DeviceNode) {
 		var subtitleParts []string
 		for _, s := range child.SensorReadings {
 			if s.Type == "temperature" {
-				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 				if len(subtitleParts) >= 2 {
 					break
 				}
@@ -204,7 +204,7 @@ func attachPCISensors(root *domain.DeviceNode) {
 		target.Interfaces = append(target.Interfaces, &domain.DeviceInterface{
 			Type:         domain.InterfaceSensor,
 			Category:     domain.DeviceClassSensor,
-			SectionTitle: "Sensors",
+			SectionTitle: domain.T("Sensors"),
 			ScrollTag:    "sensors",
 			Subtitle:     strings.Join(subtitleParts, " · "),
 			SensorData:   child.SensorReadings,
@@ -272,7 +272,7 @@ func attachMotherboardSensors(root *domain.DeviceNode) {
 		var subtitleParts []string
 		for _, s := range child.SensorReadings {
 			if s.Type == "temperature" {
-				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 				if len(subtitleParts) >= 2 {
 					break
 				}
@@ -285,9 +285,9 @@ func attachMotherboardSensors(root *domain.DeviceNode) {
 		motherboard.Interfaces = append(motherboard.Interfaces, &domain.DeviceInterface{
 			Type:         domain.InterfaceSensor,
 			Category:     domain.DeviceClassSensor,
-			SectionTitle: child.Name,
+			SectionTitle: domain.T(child.Name),
 			ScrollTag:    scrollTag,
-			Name:         child.Name, // sidebar shows source name, not motherboard
+			Name:         domain.T(child.Name), // sidebar shows source name, not motherboard
 			Subtitle:     strings.Join(subtitleParts, " · "),
 			SensorData:   child.SensorReadings,
 		})
@@ -449,7 +449,7 @@ func extractGPUInterfaces(node *domain.DeviceNode) []*domain.DeviceInterface {
 	ifaces = append(ifaces, &domain.DeviceInterface{
 		Type:         domain.InterfaceGraphics,
 		Category:     domain.DeviceClassGPU,
-		SectionTitle: "Graphics",
+		SectionTitle: domain.T("Graphics"),
 		ScrollTag:    "graphics",
 		Subtitle:     subtitle,
 		GPUInfo:      gpu,
@@ -459,7 +459,7 @@ func extractGPUInterfaces(node *domain.DeviceNode) []*domain.DeviceInterface {
 		var subtitleParts []string
 		for _, s := range node.SensorReadings {
 			if s.Type == "temperature" {
-				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+				subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 				if len(subtitleParts) >= 2 {
 					break
 				}
@@ -468,7 +468,7 @@ func extractGPUInterfaces(node *domain.DeviceNode) []*domain.DeviceInterface {
 		ifaces = append(ifaces, &domain.DeviceInterface{
 			Type:         domain.InterfaceSensor,
 			Category:     domain.DeviceClassSensor,
-			SectionTitle: "Sensors",
+			SectionTitle: domain.T("Sensors"),
 			ScrollTag:    "sensors",
 			Subtitle:     strings.Join(subtitleParts, " · "),
 			SensorData:   node.SensorReadings,
@@ -487,7 +487,7 @@ func extractGPUInterfaces(node *domain.DeviceNode) []*domain.DeviceInterface {
 		ifaces = append(ifaces, &domain.DeviceInterface{
 			Type:         domain.InterfaceDisplay,
 			Category:     domain.DeviceClassDisplay,
-			SectionTitle: fmt.Sprintf("Display Output: %s", monitor.FormattedName()),
+			SectionTitle: fmt.Sprintf(domain.T("Display Output: %s"), monitor.FormattedName()),
 			ScrollTag:    fmt.Sprintf("display-%s", monitor.FormattedName()),
 			Subtitle:     subtitle,
 		})
@@ -513,7 +513,7 @@ func extractStorageInterfaces(node *domain.DeviceNode) []*domain.DeviceInterface
 	ifaces = append(ifaces, &domain.DeviceInterface{
 		Type:         domain.InterfaceStorage,
 		Category:     domain.DeviceClassStorage,
-		SectionTitle: "Storage",
+		SectionTitle: domain.T("Storage"),
 		ScrollTag:    "storage",
 		Subtitle:     subtitle,
 		StorageInfo:  stor,
@@ -528,12 +528,12 @@ func extractStorageInterfaces(node *domain.DeviceNode) []*domain.DeviceInterface
 func extractNetworkInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	net := node.NetworkInfo
 
-	sectionTitle := "Network"
+	sectionTitle := domain.T("Network")
 	ifaceType := domain.InterfaceNetwork
 	if net.IsBluetooth {
 		sectionTitle = "Bluetooth"
 	} else if net.IsWireless {
-		sectionTitle = "Wireless"
+		sectionTitle = domain.T("Wireless")
 	}
 
 	parts := []string{}
@@ -541,9 +541,9 @@ func extractNetworkInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 		parts = append(parts, node.Driver)
 	}
 	if net.State == "up" {
-		parts = append(parts, "Connected")
+		parts = append(parts, domain.T("Connected"))
 	} else if net.State == "down" {
-		parts = append(parts, "Disconnected")
+		parts = append(parts, domain.T("Disconnected"))
 	}
 	if net.Speed != "" && net.Speed != "-1" && net.Speed != "unknown" {
 		parts = append(parts, net.Speed)
@@ -573,7 +573,7 @@ func extractProcessorInterface(node *domain.DeviceNode) *domain.DeviceInterface 
 	return &domain.DeviceInterface{
 		Type:          domain.InterfaceProcessor,
 		Category:      domain.DeviceClassProcessor,
-		SectionTitle:  "Processor",
+		SectionTitle:  domain.T("Processor"),
 		ScrollTag:     "processor",
 		Subtitle:      subtitle,
 		ProcessorInfo: info,
@@ -593,7 +593,7 @@ func extractDisplayInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceDisplay,
 		Category:     domain.DeviceClassDisplay,
-		SectionTitle: "Display",
+		SectionTitle: domain.T("Display"),
 		ScrollTag:    "display",
 		Subtitle:     subtitle,
 		DisplayInfo:  info,
@@ -602,15 +602,15 @@ func extractDisplayInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 
 func extractMotherboardInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	info := node.MotherboardInfo
-	subtitle := "Motherboard"
+	subtitle := domain.T("Motherboard")
 	if info.TotalMemoryBytes > 0 {
-		subtitle = fmt.Sprintf("Motherboard · %s RAM", info.TotalMemoryString())
+		subtitle = fmt.Sprintf(domain.T("Motherboard · %s RAM"), info.TotalMemoryString())
 	}
 
 	return &domain.DeviceInterface{
 		Type:            domain.InterfaceSystem,
 		Category:        domain.DeviceClassBridge,
-		SectionTitle:    "Motherboard",
+		SectionTitle:    domain.T("Motherboard"),
 		ScrollTag:       "motherboard",
 		Subtitle:        subtitle,
 		MotherboardInfo: info,
@@ -627,7 +627,7 @@ func extractMemoryInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceMemory,
 		Category:     domain.DeviceClassMemory,
-		SectionTitle: "Memory Module",
+		SectionTitle: domain.T("Memory Module"),
 		ScrollTag:    "memory",
 		Subtitle:     subtitle,
 		MemoryModule: mod,
@@ -638,7 +638,7 @@ func extractSensorInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	var subtitleParts []string
 	for _, s := range node.SensorReadings {
 		if s.Type == "temperature" {
-			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 			if len(subtitleParts) >= 2 {
 				break
 			}
@@ -646,7 +646,7 @@ func extractSensorInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	}
 	if len(subtitleParts) == 0 {
 		for _, s := range node.SensorReadings {
-			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", s.Label, s.FormattedValue()))
+			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(s.Label), s.FormattedValue()))
 			if len(subtitleParts) >= 2 {
 				break
 			}
@@ -656,7 +656,7 @@ func extractSensorInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceSensor,
 		Category:     domain.DeviceClassSensor,
-		SectionTitle: "Sensors",
+		SectionTitle: domain.T("Sensors"),
 		ScrollTag:    "sensors",
 		Subtitle:     strings.Join(subtitleParts, " · "),
 		SensorData:   node.SensorReadings,
@@ -668,7 +668,7 @@ func extractCameraInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceCamera,
 		Category:     domain.DeviceClassCamera,
-		SectionTitle: "Camera",
+		SectionTitle: domain.T("Camera"),
 		ScrollTag:    "camera",
 		Subtitle:     subtitle,
 		DevicePaths:  node.DevicePaths,
@@ -687,7 +687,7 @@ func extractFallbackInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         ifaceType,
 		Category:     category,
-		SectionTitle: "General",
+		SectionTitle: domain.T("General"),
 		ScrollTag:    "general",
 		Subtitle:     subtitle,
 	}
@@ -721,7 +721,7 @@ func extractSerialInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceSerial,
 		Category:     domain.DeviceClassSerial,
-		SectionTitle: "Serial Device",
+		SectionTitle: domain.T("Serial Device"),
 		ScrollTag:    "serial",
 		Subtitle:     subtitle,
 		DevicePaths:  serialPaths,
@@ -729,7 +729,7 @@ func extractSerialInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 }
 
 func extractDebugInterface(node *domain.DeviceNode) *domain.DeviceInterface {
-	subtitle := "Vendor-specific debug interface"
+	subtitle := domain.T("Vendor-specific debug interface")
 	if node.Driver != "" {
 		subtitle = node.Driver
 	}
@@ -737,7 +737,7 @@ func extractDebugInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceDebug,
 		Category:     domain.DeviceClassDebug,
-		SectionTitle: "Debug Port",
+		SectionTitle: domain.T("Debug Port"),
 		ScrollTag:    "debug",
 		Subtitle:     subtitle,
 	}
@@ -747,7 +747,7 @@ func extractGameControllerInterface(node *domain.DeviceNode) *domain.DeviceInter
 	return &domain.DeviceInterface{
 		Type:         domain.InterfaceGameController,
 		Category:     domain.DeviceClassGameController,
-		SectionTitle: "Game Controller",
+		SectionTitle: domain.T("Game Controller"),
 		ScrollTag:    "game-controller",
 		Subtitle:     node.Driver,
 	}

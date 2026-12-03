@@ -2,6 +2,7 @@ package sysinfo
 
 import (
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -37,34 +38,34 @@ func (s *Scanner) ScanSensors() []*domain.DeviceNode {
 }
 
 var hwmonFriendlyNames = map[string]string{
-	"k10temp":          "CPU Temperature",
-	"zenpower":         "CPU Temperature",
-	"coretemp":         "CPU Temperature",
-	"acpitz":           "ACPI Thermal Zone",
-	"amdgpu":           "GPU Temperature",
-	"nouveau":          "GPU Temperature",
-	"iwlwifi_1":        "WiFi Temperature",
-	"nvme":             "NVMe Temperature",
-	"it87":             "Motherboard Sensors",
-	"nct6775":          "Motherboard Sensors",
-	"nct6776":          "Motherboard Sensors",
-	"nct6779":          "Motherboard Sensors",
-	"nct6791":          "Motherboard Sensors",
-	"nct6792":          "Motherboard Sensors",
-	"nct6795":          "Motherboard Sensors",
-	"nct6796":          "Motherboard Sensors",
-	"nct6798":          "Motherboard Sensors",
-	"asus_wmi_sensors": "ASUS Sensors",
-	"gigabyte_wmi":     "Gigabyte Sensors",
-	"Gigabyte_wmi":     "Gigabyte Sensors",
-	"asus-ec-sensors":  "ASUS EC Sensors",
+	"k10temp":          i18n.Mark("CPU Temperature"),
+	"zenpower":         i18n.Mark("CPU Temperature"),
+	"coretemp":         i18n.Mark("CPU Temperature"),
+	"acpitz":           i18n.Mark("ACPI Thermal Zone"),
+	"amdgpu":           i18n.Mark("GPU Temperature"),
+	"nouveau":          i18n.Mark("GPU Temperature"),
+	"iwlwifi_1":        i18n.Mark("WiFi Temperature"),
+	"nvme":             i18n.Mark("NVMe Temperature"),
+	"it87":             i18n.Mark("Motherboard Sensors"),
+	"nct6775":          i18n.Mark("Motherboard Sensors"),
+	"nct6776":          i18n.Mark("Motherboard Sensors"),
+	"nct6779":          i18n.Mark("Motherboard Sensors"),
+	"nct6791":          i18n.Mark("Motherboard Sensors"),
+	"nct6792":          i18n.Mark("Motherboard Sensors"),
+	"nct6795":          i18n.Mark("Motherboard Sensors"),
+	"nct6796":          i18n.Mark("Motherboard Sensors"),
+	"nct6798":          i18n.Mark("Motherboard Sensors"),
+	"asus_wmi_sensors": i18n.Mark("ASUS Sensors"),
+	"gigabyte_wmi":     i18n.Mark("Gigabyte Sensors"),
+	"Gigabyte_wmi":     i18n.Mark("Gigabyte Sensors"),
+	"asus-ec-sensors":  i18n.Mark("ASUS EC Sensors"),
 	"nzxt-smart2":      "NZXT Smart Device",
-	"r8169":            "Ethernet Temperature",
-	"igb":              "Ethernet Temperature",
-	"iwlwifi":          "WiFi Temperature",
-	"mt7921_phy0":      "WiFi Temperature",
-	"rtw89_phy0":       "WiFi Temperature",
-	"zenergy":          "CPU Energy Monitor",
+	"r8169":            i18n.Mark("Ethernet Temperature"),
+	"igb":              i18n.Mark("Ethernet Temperature"),
+	"iwlwifi":          i18n.Mark("WiFi Temperature"),
+	"mt7921_phy0":      i18n.Mark("WiFi Temperature"),
+	"rtw89_phy0":       i18n.Mark("WiFi Temperature"),
+	"zenergy":          i18n.Mark("CPU Energy Monitor"),
 }
 
 func (s *Scanner) scanHWMonChip(chipPath, hwmonName string) *domain.DeviceNode {
@@ -123,7 +124,7 @@ func (s *Scanner) scanHWMonChip(chipPath, hwmonName string) *domain.DeviceNode {
 	var subtitleParts []string
 	for _, sensor := range sensors {
 		if sensor.Type == "temperature" {
-			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", sensor.Label, sensor.FormattedValue()))
+			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(sensor.Label), sensor.FormattedValue()))
 			if len(subtitleParts) >= 2 {
 				break // Show max 2 temp readings in subtitle
 			}
@@ -131,7 +132,7 @@ func (s *Scanner) scanHWMonChip(chipPath, hwmonName string) *domain.DeviceNode {
 	}
 	if len(subtitleParts) == 0 {
 		for _, sensor := range sensors {
-			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", sensor.Label, sensor.FormattedValue()))
+			subtitleParts = append(subtitleParts, fmt.Sprintf("%s: %s", domain.T(sensor.Label), sensor.FormattedValue()))
 			if len(subtitleParts) >= 2 {
 				break
 			}
@@ -178,7 +179,7 @@ func (s *Scanner) readTempSensors(chipPath, chipName string) []*domain.SensorInf
 
 		sensor.Label = readFile(filepath.Join(chipPath, fmt.Sprintf("temp%d_label", i)))
 		if sensor.Label == "" {
-			sensor.Label = fmt.Sprintf("Sensor %d", i)
+			sensor.Label = fmt.Sprintf(domain.T("Sensor %d"), i)
 		}
 
 		if v := readFile(filepath.Join(chipPath, fmt.Sprintf("temp%d_crit", i))); v != "" {
@@ -219,7 +220,7 @@ func (s *Scanner) readFanSensors(chipPath, chipName string) []*domain.SensorInfo
 		}
 		sensor.Label = readFile(filepath.Join(chipPath, fmt.Sprintf("fan%d_label", i)))
 		if sensor.Label == "" {
-			sensor.Label = fmt.Sprintf("Fan %d", i)
+			sensor.Label = fmt.Sprintf(domain.T("Fan %d"), i)
 		}
 
 		sensors = append(sensors, sensor)
@@ -252,7 +253,7 @@ func (s *Scanner) readVoltageSensors(chipPath, chipName string) []*domain.Sensor
 		}
 		sensor.Label = readFile(filepath.Join(chipPath, fmt.Sprintf("in%d_label", i)))
 		if sensor.Label == "" {
-			sensor.Label = fmt.Sprintf("Voltage %d", i)
+			sensor.Label = fmt.Sprintf(domain.T("Voltage %d"), i)
 		}
 
 		sensors = append(sensors, sensor)
@@ -282,7 +283,7 @@ func (s *Scanner) readPowerSensors(chipPath, chipName string) []*domain.SensorIn
 		}
 		sensor.Label = readFile(filepath.Join(chipPath, fmt.Sprintf("power%d_label", i)))
 		if sensor.Label == "" {
-			sensor.Label = fmt.Sprintf("Power %d", i)
+			sensor.Label = fmt.Sprintf(domain.T("Power %d"), i)
 		}
 
 		sensors = append(sensors, sensor)

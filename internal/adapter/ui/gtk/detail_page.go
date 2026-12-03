@@ -35,7 +35,7 @@ func (g *GtkUI) showDeviceDetailScrollTo(node *domain.DeviceNode, scrollTo strin
 	toolbarView.AddTopBar(headerBar)
 	toolbarView.SetContent(scroll)
 
-	page := adw.NewNavigationPage(toolbarView, node.DisplayName())
+	page := adw.NewNavigationPage(toolbarView, displayName(node))
 	// Tag with the device ID so a post-action refresh can tell whether this
 	// exact device is still on screen before re-rendering it.
 	page.SetTag(node.ID)
@@ -82,7 +82,7 @@ func (g *GtkUI) buildDetailContent(node *domain.DeviceNode) (gtk.Widgetter, map[
 	titleIcon.SetIconSize(gtk.IconSizeLarge)
 	titleBox.Append(titleIcon)
 
-	titleLabel := gtk.NewLabel(node.DisplayName())
+	titleLabel := gtk.NewLabel(displayName(node))
 	titleLabel.AddCSSClass("title-1")
 	titleLabel.SetHAlign(gtk.AlignStart)
 	titleLabel.SetHExpand(true)
@@ -135,11 +135,11 @@ func (g *GtkUI) buildDetailContent(node *domain.DeviceNode) (gtk.Widgetter, map[
 	if len(extraPaths) > 0 {
 		pathsGroup := adw.NewPreferencesGroup()
 		if len(extraPaths) == 1 {
-			addDetailRow(pathsGroup, "Device", extraPaths[0])
+			addDetailRow(pathsGroup, kit.T("Device"), extraPaths[0])
 		} else {
 			expander := adw.NewExpanderRow()
-			expander.SetTitle("Paths")
-			expander.SetSubtitle(fmt.Sprintf("%d device paths", len(extraPaths)))
+			expander.SetTitle(kit.T("Paths"))
+			expander.SetSubtitle(fmt.Sprintf(kit.TN("%d device path", "%d device paths", len(extraPaths)), len(extraPaths)))
 			for _, p := range extraPaths {
 				row := adw.NewActionRow()
 				row.SetTitle(p)
@@ -235,9 +235,9 @@ func (g *GtkUI) buildInterfaceSection(node *domain.DeviceNode, iface *domain.Dev
 	case iface.Type == domain.InterfaceDebug:
 		group := adw.NewPreferencesGroup()
 		group.SetTitle(iface.SectionTitle)
-		addDetailRow(group, "Type", "Vendor-specific debug interface")
+		addDetailRow(group, kit.T("Type"), kit.T("Vendor-specific debug interface"))
 		if node.Driver != "" {
-			addDetailRow(group, "Driver", node.Driver)
+			addDetailRow(group, kit.T("Driver"), node.Driver)
 		}
 		return group
 
@@ -245,11 +245,11 @@ func (g *GtkUI) buildInterfaceSection(node *domain.DeviceNode, iface *domain.Dev
 		group := adw.NewPreferencesGroup()
 		group.SetTitle(iface.SectionTitle)
 		for _, p := range iface.DevicePaths {
-			label := "Port"
+			label := kit.T("Port")
 			if strings.Contains(p, "/serial/by-id/") {
-				label = "By ID"
+				label = kit.T("By ID")
 			} else if strings.Contains(p, "/serial/by-path/") {
-				label = "By Path"
+				label = kit.T("By Path")
 			}
 			addDetailRow(group, label, p)
 		}
@@ -258,9 +258,9 @@ func (g *GtkUI) buildInterfaceSection(node *domain.DeviceNode, iface *domain.Dev
 	default:
 		if iface.Type == domain.InterfaceUSB && strings.HasPrefix(node.ID, "usb:usb") {
 			group := adw.NewPreferencesGroup()
-			group.SetTitle("USB Host Controller")
-			addDetailRow(group, "Type", node.Name)
-			addDetailRow(group, "Driver", node.Driver)
+			group.SetTitle(kit.T("USB Host Controller"))
+			addDetailRow(group, kit.T("Type"), node.Name)
+			addDetailRow(group, kit.T("Driver"), node.Driver)
 			return group
 		}
 		if strings.HasPrefix(node.ID, "bt-hid:") {
@@ -279,9 +279,9 @@ func (g *GtkUI) buildMonitorsSection(node *domain.DeviceNode) gtk.Widgetter {
 
 func (g *GtkUI) buildProcessorInfoGroup(info *domain.ProcessorInfo) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Processor")
+	group.SetTitle(kit.T("Processor"))
 
-	addDetailRow(group, "Model", info.ModelName)
+	addDetailRow(group, kit.T("Model"), info.ModelName)
 
 	vendor := info.Vendor
 	switch vendor {
@@ -290,12 +290,12 @@ func (g *GtkUI) buildProcessorInfoGroup(info *domain.ProcessorInfo) *adw.Prefere
 	case "GenuineIntel":
 		vendor = "Intel"
 	}
-	addDetailRow(group, "Vendor", vendor)
+	addDetailRow(group, kit.T("Vendor"), vendor)
 
-	addDetailRow(group, "Architecture", info.Architecture)
+	addDetailRow(group, kit.T("Architecture"), info.Architecture)
 
 	if info.Cores > 0 {
-		addDetailRow(group, "Cores / Threads", info.CoreString())
+		addDetailRow(group, kit.T("Cores / Threads"), info.CoreString())
 	}
 
 	if info.MaxFreqMHz > 0 {
@@ -303,7 +303,7 @@ func (g *GtkUI) buildProcessorInfoGroup(info *domain.ProcessorInfo) *adw.Prefere
 		if info.MinFreqMHz > 0 {
 			freqStr = fmt.Sprintf("%.0f MHz – %s", info.MinFreqMHz, freqStr)
 		}
-		addDetailRow(group, "Frequency", freqStr)
+		addDetailRow(group, kit.T("Frequency"), freqStr)
 	}
 
 	if info.BogoMIPS > 0 {
@@ -311,12 +311,12 @@ func (g *GtkUI) buildProcessorInfoGroup(info *domain.ProcessorInfo) *adw.Prefere
 	}
 
 	if info.Family != "" {
-		addDetailRow(group, "Family / Model / Stepping",
+		addDetailRow(group, kit.T("Family / Model / Stepping"),
 			fmt.Sprintf("%s / %s / %s", info.Family, info.Model, info.Stepping))
 	}
 
 	if info.Microcode != "" {
-		addDetailRow(group, "Microcode", info.Microcode)
+		addDetailRow(group, kit.T("Microcode"), info.Microcode)
 	}
 
 	return group
@@ -329,13 +329,13 @@ func (g *GtkUI) buildProcessorCacheGroup(info *domain.ProcessorInfo) *adw.Prefer
 	}
 
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Cache")
+	group.SetTitle(kit.T("Cache"))
 
 	if info.CacheL1d > 0 {
-		addDetailRow(group, "L1 Data", formatCacheSize(info.CacheL1d))
+		addDetailRow(group, kit.T("L1 Data"), formatCacheSize(info.CacheL1d))
 	}
 	if info.CacheL1i > 0 {
-		addDetailRow(group, "L1 Instruction", formatCacheSize(info.CacheL1i))
+		addDetailRow(group, kit.T("L1 Instruction"), formatCacheSize(info.CacheL1i))
 	}
 	if info.CacheL2 > 0 {
 		addDetailRow(group, "L2", formatCacheSize(info.CacheL2))
@@ -356,26 +356,26 @@ func formatCacheSize(bytes uint64) string {
 
 func (g *GtkUI) buildDisplayInfoGroup(info *domain.DisplayInfo) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Display")
+	group.SetTitle(kit.T("Display"))
 
-	addDetailRow(group, "Manufacturer", info.Vendor)
-	addDetailRow(group, "Model", info.MonitorName)
+	addDetailRow(group, kit.T("Manufacturer"), info.Vendor)
+	addDetailRow(group, kit.T("Model"), info.MonitorName)
 
 	if sz := info.SizeString(); sz != "" {
-		addDetailRow(group, "Screen Size", sz)
+		addDetailRow(group, kit.T("Screen Size"), sz)
 	}
 
-	addDetailRow(group, "Resolution", info.CurrentMode)
+	addDetailRow(group, kit.T("Resolution"), info.CurrentMode)
 
 	if r := info.RefreshString(); r != "" {
-		addDetailRow(group, "Refresh Rate", r)
+		addDetailRow(group, kit.T("Refresh Rate"), r)
 	}
 
 	connStr := info.ConnectorType
 	if info.ConnectorIndex != "" {
 		connStr = fmt.Sprintf("%s-%s", connStr, info.ConnectorIndex)
 	}
-	addDetailRow(group, "Connection", connStr)
+	addDetailRow(group, kit.T("Connection"), connStr)
 	gpuRow := adw.NewActionRow()
 	gpuRow.SetTitle("GPU")
 	gpuName := info.GPUCard
@@ -383,7 +383,7 @@ func (g *GtkUI) buildDisplayInfoGroup(info *domain.DisplayInfo) *adw.Preferences
 	g.mu.RLock()
 	for _, dev := range g.deviceMap {
 		if dev.GPUInfo != nil && fmt.Sprintf("%d", dev.GPUInfo.CardIndex) == cardIndex {
-			gpuName = dev.DisplayName()
+			gpuName = displayName(dev)
 			break
 		}
 	}
@@ -400,14 +400,14 @@ func (g *GtkUI) buildDisplayInfoGroup(info *domain.DisplayInfo) *adw.Preferences
 	group.Add(gpuRow)
 
 	if info.Serial != "" && info.Serial != "0000000000001" {
-		addDetailRow(group, "Serial", info.Serial)
+		addDetailRow(group, kit.T("Serial"), info.Serial)
 	}
 
 	if m := info.ManufactureString(); m != "" {
-		addDetailRow(group, "Manufactured", m)
+		addDetailRow(group, kit.T("Manufactured"), m)
 	}
 
-	addDetailRow(group, "EDID Version", info.EDIDVersion)
+	addDetailRow(group, kit.T("EDID Version"), info.EDIDVersion)
 
 	return group
 }
@@ -420,8 +420,8 @@ func (g *GtkUI) buildDisplayModesGroup(info *domain.DisplayInfo) *adw.Preference
 	group := adw.NewPreferencesGroup()
 
 	expander := adw.NewExpanderRow()
-	expander.SetTitle("Supported Resolutions")
-	expander.SetSubtitle(fmt.Sprintf("%d resolutions", info.ModeCount))
+	expander.SetTitle(kit.T("Supported Resolutions"))
+	expander.SetSubtitle(fmt.Sprintf(kit.TN("%d resolution", "%d resolutions", info.ModeCount), info.ModeCount))
 
 	seen := map[string]bool{}
 	for _, mode := range info.Modes {
@@ -440,21 +440,21 @@ func (g *GtkUI) buildDisplayModesGroup(info *domain.DisplayInfo) *adw.Preference
 
 func (g *GtkUI) buildMotherboardInfoGroup(info *domain.MotherboardInfo) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Motherboard")
+	group.SetTitle(kit.T("Motherboard"))
 
-	addDetailRow(group, "Vendor", info.Vendor)
-	addDetailRow(group, "Model", info.Product)
+	addDetailRow(group, kit.T("Vendor"), info.Vendor)
+	addDetailRow(group, kit.T("Model"), info.Product)
 	if info.Version != "" && info.Version != "Not Applicable" {
-		addDetailRow(group, "Version", info.Version)
+		addDetailRow(group, kit.T("Version"), info.Version)
 	}
-	addDetailRow(group, "Serial Number", info.SerialNumber)
+	addDetailRow(group, kit.T("Serial Number"), info.SerialNumber)
 
 	if info.TotalMemoryBytes > 0 {
 		memStr := info.TotalMemoryString()
 		if info.MemoryModules > 0 {
-			memStr = fmt.Sprintf("%s (%d modules)", memStr, info.MemoryModules)
+			memStr = fmt.Sprintf(kit.TN("%s (%d module)", "%s (%d modules)", info.MemoryModules), memStr, info.MemoryModules)
 		}
-		addDetailRow(group, "Total Installed Memory", memStr)
+		addDetailRow(group, kit.T("Total Installed Memory"), memStr)
 	}
 
 	return group
@@ -466,36 +466,36 @@ func (g *GtkUI) buildBIOSInfoGroup(info *domain.MotherboardInfo) *adw.Preference
 	}
 
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Firmware / BIOS")
+	group.SetTitle(kit.T("Firmware / BIOS"))
 
-	addDetailRow(group, "Vendor", info.BIOSVendor)
-	addDetailRow(group, "Version", info.BIOSVersion)
-	addDetailRow(group, "Date", info.BIOSDate)
+	addDetailRow(group, kit.T("Vendor"), info.BIOSVendor)
+	addDetailRow(group, kit.T("Version"), info.BIOSVersion)
+	addDetailRow(group, kit.T("Date"), info.BIOSDate)
 
 	return group
 }
 
 func (g *GtkUI) buildMemoryModuleGroup(mod *domain.MemoryModuleInfo) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Memory Module")
+	group.SetTitle(kit.T("Memory Module"))
 
 	if mod.Size != "" {
-		addDetailRow(group, "Capacity", mod.Size)
+		addDetailRow(group, kit.T("Capacity"), mod.Size)
 	}
-	addDetailRow(group, "Slot", mod.Label)
+	addDetailRow(group, kit.T("Slot"), mod.Label)
 	if mod.Type != "" && mod.Type != "Unknown" {
-		addDetailRow(group, "Type", mod.Type)
+		addDetailRow(group, kit.T("Type"), mod.Type)
 	}
 	if mod.Speed != "" && mod.Speed != "Unknown" {
-		addDetailRow(group, "Speed", mod.Speed)
+		addDetailRow(group, kit.T("Speed"), mod.Speed)
 	}
-	addDetailRow(group, "Vendor", mod.Vendor)
+	addDetailRow(group, kit.T("Vendor"), mod.Vendor)
 	if mod.PartNumber != "" {
-		addDetailRow(group, "Part Number", mod.PartNumber)
+		addDetailRow(group, kit.T("Part Number"), mod.PartNumber)
 	}
-	addDetailRow(group, "Serial Number", mod.SerialNumber)
+	addDetailRow(group, kit.T("Serial Number"), mod.SerialNumber)
 	if mod.Rank != "" && mod.Rank != "Unknown" {
-		addDetailRow(group, "Rank", mod.Rank)
+		addDetailRow(group, kit.T("Rank"), mod.Rank)
 	}
 
 	return group
@@ -508,36 +508,36 @@ func (g *GtkUI) buildNetworkInfoGroup(node *domain.DeviceNode) *adw.PreferencesG
 	if net.IsBluetooth {
 		group.SetTitle("Bluetooth")
 	} else if net.IsWireless {
-		group.SetTitle("Wireless")
+		group.SetTitle(kit.T("Wireless"))
 	} else {
-		group.SetTitle("Network")
+		group.SetTitle(kit.T("Network"))
 	}
 
-	addDetailRow(group, "Vendor", node.Vendor)
-	addDetailRow(group, "Product", node.Product)
+	addDetailRow(group, kit.T("Vendor"), node.Vendor)
+	addDetailRow(group, kit.T("Product"), node.Product)
 
-	addDetailRow(group, "Interface", net.InterfaceName)
-	addDetailRow(group, "MAC Address", net.MACAddress)
+	addDetailRow(group, kit.T("Interface"), net.InterfaceName)
+	addDetailRow(group, kit.T("MAC Address"), net.MACAddress)
 
 	if net.State != "" && net.State != "unknown" {
 		stateStr := net.State
 		switch stateStr {
 		case "up":
-			stateStr = "Connected"
+			stateStr = kit.T("Connected")
 		case "down":
-			stateStr = "Disconnected"
+			stateStr = kit.T("Disconnected")
 		case "dormant":
-			stateStr = "Dormant"
+			stateStr = kit.T("Dormant")
 		}
-		addDetailRow(group, "Status", stateStr)
+		addDetailRow(group, kit.T("Status"), stateStr)
 	}
 
 	if net.IsWireless {
-		ssidRow := addLiveRow(group, "Network (SSID)", net.SSID)
-		signalRow := addLiveRow(group, "Signal Strength", net.SignalString())
-		freqRow := addLiveRow(group, "Frequency", net.FrequencyString())
-		bitrateRow := addLiveRow(group, "Bit Rate", net.BitRateString())
-		securityRow := addLiveRow(group, "Security", net.SecurityType)
+		ssidRow := addLiveRow(group, kit.T("Network (SSID)"), net.SSID)
+		signalRow := addLiveRow(group, kit.T("Signal Strength"), net.SignalString())
+		freqRow := addLiveRow(group, kit.T("Frequency"), net.FrequencyString())
+		bitrateRow := addLiveRow(group, kit.T("Bit Rate"), net.BitRateString())
+		securityRow := addLiveRow(group, kit.T("Security"), kit.T(net.SecurityType))
 
 		var sourceID glib.SourceHandle
 		group.ConnectMap(func() {
@@ -550,7 +550,7 @@ func (g *GtkUI) buildNetworkInfoGroup(node *domain.DeviceNode) *adw.PreferencesG
 				setLiveRow(signalRow, w.SignalString())
 				setLiveRow(freqRow, w.FrequencyString())
 				setLiveRow(bitrateRow, w.BitRateString())
-				setLiveRow(securityRow, w.SecurityType)
+				setLiveRow(securityRow, kit.T(w.SecurityType))
 				return true
 			})
 		})
@@ -563,11 +563,11 @@ func (g *GtkUI) buildNetworkInfoGroup(node *domain.DeviceNode) *adw.PreferencesG
 	}
 
 	if net.Speed != "" && net.Speed != "-1" && net.Speed != "unknown" {
-		addDetailRow(group, "Link Speed", net.Speed)
+		addDetailRow(group, kit.T("Link Speed"), net.Speed)
 	}
 
 	if net.Duplex != "" && net.Duplex != "unknown" && net.Duplex != "Unknown!" {
-		addDetailRow(group, "Duplex", net.Duplex)
+		addDetailRow(group, kit.T("Duplex"), net.Duplex)
 	}
 
 	if net.MTU != "" && net.MTU != "0" {
@@ -579,14 +579,14 @@ func (g *GtkUI) buildNetworkInfoGroup(node *domain.DeviceNode) *adw.PreferencesG
 	}
 
 	if node.Driver != "" {
-		addDetailRow(group, "Driver", node.Driver)
+		addDetailRow(group, kit.T("Driver"), node.Driver)
 	}
 
 	return group
 }
 
 func (g *GtkUI) buildSensorReadingsGroup(node *domain.DeviceNode) *adw.PreferencesGroup {
-	return g.buildSensorReadingsGroupTitle(node, "Sensors")
+	return g.buildSensorReadingsGroupTitle(node, kit.T("Sensors"))
 }
 
 func (g *GtkUI) buildSensorReadingsGroupTitle(node *domain.DeviceNode, title string) *adw.PreferencesGroup {
@@ -601,7 +601,7 @@ func (g *GtkUI) buildSensorReadingsGroupTitle(node *domain.DeviceNode, title str
 
 	addSensorRow := func(s *domain.SensorInfo) {
 		row := adw.NewActionRow()
-		row.SetTitle(s.Label)
+		row.SetTitle(kit.T(s.Label))
 		row.SetSubtitleSelectable(true)
 
 		value := s.FormattedValue()
@@ -640,7 +640,7 @@ func (g *GtkUI) buildSensorReadingsGroupTitle(node *domain.DeviceNode, title str
 	}
 
 	if node.Driver != "" {
-		addDetailRow(group, "Device", node.Driver)
+		addDetailRow(group, kit.T("Device"), node.Driver)
 	}
 
 	// Live update: refresh sensor values every 3 seconds while page is visible
@@ -811,7 +811,7 @@ func nmSecurityString(rsnFlags, wpaFlags uint32) string {
 		return "OWE"
 	default:
 		if rsnFlags == 0 && wpaFlags == 0 {
-			return "Open"
+			return kit.Mark("Open")
 		}
 		return ""
 	}
@@ -827,48 +827,48 @@ func readSysfsForUI(path string) string {
 
 func (g *GtkUI) buildBluetoothHIDGroup(node *domain.DeviceNode) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Bluetooth Device")
+	group.SetTitle(kit.T("Bluetooth Device"))
 
-	addDetailRow(group, "Vendor", node.Vendor)
-	addDetailRow(group, "Connection", "Bluetooth")
+	addDetailRow(group, kit.T("Vendor"), node.Vendor)
+	addDetailRow(group, kit.T("Connection"), "Bluetooth")
 
 	if node.VendorID != "" && node.ProductID != "" {
 		addDetailRow(group, "VID:PID", fmt.Sprintf("%s:%s", node.VendorID, node.ProductID))
 	}
 
-	addDetailRow(group, "Driver", node.Driver)
+	addDetailRow(group, kit.T("Driver"), node.Driver)
 
 	return group
 }
 
 func (g *GtkUI) buildGeneralInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("General")
+	group.SetTitle(kit.T("General"))
 
 	if node.Vendor != "" {
-		addDetailRow(group, "Vendor", node.Vendor)
+		addDetailRow(group, kit.T("Vendor"), node.Vendor)
 	}
 
 	if node.Product != "" {
-		addDetailRow(group, "Product", node.Product)
+		addDetailRow(group, kit.T("Product"), node.Product)
 	}
 
 	if node.VendorID != "" && node.ProductID != "" {
 		addDetailRow(group, "VID:PID", fmt.Sprintf("%s:%s", node.VendorID, node.ProductID))
 	}
 
-	driverText := "None"
+	driverText := kit.T("None")
 	if node.Driver != "" {
 		driverText = node.Driver
 	}
-	addDetailRow(group, "Driver", driverText)
+	addDetailRow(group, kit.T("Driver"), driverText)
 
 	return group
 }
 
 func (g *GtkUI) buildIOMMUGroupSection(node *domain.DeviceNode) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle(fmt.Sprintf("IOMMU Group %d", node.IOMMUGroup))
+	group.SetTitle(fmt.Sprintf(kit.T("IOMMU Group %d"), node.IOMMUGroup))
 
 	g.mu.RLock()
 	members := g.iommuGroups[node.IOMMUGroup]
@@ -879,7 +879,7 @@ func (g *GtkUI) buildIOMMUGroupSection(node *domain.DeviceNode) *adw.Preferences
 			continue
 		}
 		row := adw.NewActionRow()
-		row.SetTitle(member.DisplayName())
+		row.SetTitle(displayName(member))
 		if member.Driver != "" {
 			row.SetSubtitle(member.Driver)
 		}
@@ -890,7 +890,7 @@ func (g *GtkUI) buildIOMMUGroupSection(node *domain.DeviceNode) *adw.Preferences
 
 	if len(members) <= 1 {
 		row := adw.NewActionRow()
-		row.SetTitle("No other devices in this group")
+		row.SetTitle(kit.T("No other devices in this group"))
 		row.AddCSSClass("dim-label")
 		group.Add(row)
 	}
@@ -901,16 +901,16 @@ func (g *GtkUI) buildIOMMUGroupSection(node *domain.DeviceNode) *adw.Preferences
 func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup {
 	gpuInfo := node.GPUInfo
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Graphics")
+	group.SetTitle(kit.T("Graphics"))
 
 	if node.Vendor != "" {
-		addDetailRow(group, "Vendor", node.Vendor)
+		addDetailRow(group, kit.T("Vendor"), node.Vendor)
 	}
 
 	if gpuInfo.SubsystemVendor != "" {
 		mfr := lookupSubsystemVendor(gpuInfo.SubsystemVendor)
 		if mfr != "" && mfr != node.Vendor {
-			addDetailRow(group, "Manufacturer", mfr)
+			addDetailRow(group, kit.T("Manufacturer"), mfr)
 		}
 	}
 
@@ -919,11 +919,11 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 		if gpuInfo.DriverVersion != "" {
 			driverStr = fmt.Sprintf("%s %s", gpuInfo.DriverName, gpuInfo.DriverVersion)
 		}
-		addDetailRow(group, "Graphics Driver", driverStr)
+		addDetailRow(group, kit.T("Graphics Driver"), driverStr)
 	}
 
 	if gpuInfo.DriverDesc != "" {
-		addDetailRow(group, "Description", gpuInfo.DriverDesc)
+		addDetailRow(group, kit.T("Description"), gpuInfo.DriverDesc)
 	}
 
 	if vram := gpuInfo.VRAMTotalString(); vram != "" {
@@ -931,12 +931,12 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 		if gpuInfo.VRAMUsed > 0 {
 			usedMB := gpuInfo.VRAMUsed / (1024 * 1024)
 			if usedMB >= 1024 {
-				vramStr = fmt.Sprintf("%s (%.1f GB used)", vram, gpuInfo.VRAMUsedGB())
+				vramStr = fmt.Sprintf(kit.T("%s (%.1f GB used)"), vram, gpuInfo.VRAMUsedGB())
 			} else {
-				vramStr = fmt.Sprintf("%s (%d MB used)", vram, usedMB)
+				vramStr = fmt.Sprintf(kit.T("%s (%d MB used)"), vram, usedMB)
 			}
 		}
-		addDetailRow(group, "Video Memory", vramStr)
+		addDetailRow(group, kit.T("Video Memory"), vramStr)
 	}
 
 	if gpuInfo.GPUClockMax > 0 {
@@ -944,7 +944,7 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 		if gpuInfo.GPUClockMin > 0 {
 			clockStr = fmt.Sprintf("%d – %d MHz", gpuInfo.GPUClockMin, gpuInfo.GPUClockMax)
 		}
-		addDetailRow(group, "GPU Clock", clockStr)
+		addDetailRow(group, kit.T("GPU Clock"), clockStr)
 	}
 
 	if gpuInfo.MemClockMax > 0 {
@@ -952,15 +952,15 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 		if gpuInfo.MemClockMin > 0 {
 			memStr = fmt.Sprintf("%d – %d MHz", gpuInfo.MemClockMin, gpuInfo.MemClockMax)
 		}
-		addDetailRow(group, "Memory Clock", memStr)
+		addDetailRow(group, kit.T("Memory Clock"), memStr)
 	}
 
 	if gpuInfo.VRAMVendor != "" {
-		addDetailRow(group, "VRAM Vendor", gpuInfo.VRAMVendor)
+		addDetailRow(group, kit.T("VRAM Vendor"), gpuInfo.VRAMVendor)
 	}
 
 	if gpuInfo.UniqueID != "" {
-		addDetailRow(group, "GPU Serial", gpuInfo.UniqueID)
+		addDetailRow(group, kit.T("GPU Serial"), gpuInfo.UniqueID)
 	}
 
 	if gpuInfo.PCIeLinkSpeed != "" {
@@ -971,10 +971,10 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 		if gpuInfo.MaxLinkSpeed != "" && gpuInfo.MaxLinkWidth != "" {
 			maxStr := fmt.Sprintf("%s × %s", gpuInfo.MaxLinkSpeed, gpuInfo.MaxLinkWidth)
 			if maxStr != linkStr {
-				linkStr = fmt.Sprintf("%s (max: %s)", linkStr, maxStr)
+				linkStr = fmt.Sprintf(kit.T("%s (max: %s)"), linkStr, maxStr)
 			}
 		}
-		addDetailRow(group, "PCIe Link", linkStr)
+		addDetailRow(group, kit.T("PCIe Link"), linkStr)
 	}
 
 	if gpuInfo.VBIOSVersion != "" {
@@ -988,10 +988,10 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 			romPath := fmt.Sprintf("/sys/bus/pci/devices/%s/rom", pciAddr)
 			if _, err := os.Stat(romPath); err == nil {
 				saveBtn := gtk.NewButton()
-				saveBtn.SetLabel("Save")
+				saveBtn.SetLabel(kit.T("Save"))
 				saveBtn.AddCSSClass("flat")
 				saveBtn.SetVAlign(gtk.AlignCenter)
-				saveBtn.SetTooltipText("Save VBIOS ROM to a file")
+				saveBtn.SetTooltipText(kit.T("Save VBIOS ROM to a file"))
 				saveBtn.ConnectClicked(func() { g.saveVBIOS(pciAddr) })
 				vbiosRow.AddSuffix(saveBtn)
 			}
@@ -1005,7 +1005,7 @@ func (g *GtkUI) buildGPUInfoGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 
 func (g *GtkUI) buildMonitorsGroup(gpuInfo *domain.GPUInfo) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Display Outputs")
+	group.SetTitle(kit.T("Display Outputs"))
 
 	for _, monitor := range gpuInfo.Monitors {
 		row := adw.NewActionRow()
@@ -1014,18 +1014,18 @@ func (g *GtkUI) buildMonitorsGroup(gpuInfo *domain.GPUInfo) *adw.PreferencesGrou
 		var subtitle string
 		if monitor.Status == domain.ConnectionConnected {
 			if monitor.CurrentMode != nil {
-				subtitle = fmt.Sprintf("Connected · %dx%d", monitor.CurrentMode.Width, monitor.CurrentMode.Height)
+				subtitle = fmt.Sprintf("%s · %dx%d", kit.T("Connected"), monitor.CurrentMode.Width, monitor.CurrentMode.Height)
 				if monitor.CurrentMode.RefreshRate > 0 {
 					subtitle = fmt.Sprintf("%s @ %d Hz", subtitle, monitor.CurrentMode.RefreshRate)
 				}
 			} else {
-				subtitle = "Connected"
+				subtitle = kit.T("Connected")
 			}
 			if monitor.WidthMM > 0 && monitor.HeightMM > 0 {
 				subtitle = fmt.Sprintf("%s · %d × %d mm", subtitle, monitor.WidthMM, monitor.HeightMM)
 			}
 		} else {
-			subtitle = "Disconnected"
+			subtitle = kit.T("Disconnected")
 		}
 		row.SetSubtitle(subtitle)
 
@@ -1052,28 +1052,28 @@ func (g *GtkUI) buildMonitorsGroup(gpuInfo *domain.GPUInfo) *adw.PreferencesGrou
 
 func (g *GtkUI) buildStorageInfoGroup(info *domain.StorageInfo) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Storage")
+	group.SetTitle(kit.T("Storage"))
 
 	if info.Model != "" {
-		addDetailRow(group, "Model", info.Model)
+		addDetailRow(group, kit.T("Model"), info.Model)
 	}
 	if info.Serial != "" {
-		addDetailRow(group, "Serial", info.Serial)
+		addDetailRow(group, kit.T("Serial"), info.Serial)
 	}
 	if info.Firmware != "" {
-		addDetailRow(group, "Firmware", info.Firmware)
+		addDetailRow(group, kit.T("Firmware"), info.Firmware)
 	}
 	if info.SizeBytes > 0 {
-		addDetailRow(group, "Capacity", info.SizeString())
+		addDetailRow(group, kit.T("Capacity"), info.SizeString())
 	}
 	if info.Transport != "" {
-		addDetailRow(group, "Interface", strings.ToUpper(info.Transport))
+		addDetailRow(group, kit.T("Interface"), strings.ToUpper(info.Transport))
 	}
 	if info.State != "" {
-		addDetailRow(group, "State", info.State)
+		addDetailRow(group, kit.T("State"), kit.T(info.State))
 	}
 	if info.BlockDevice != "" {
-		addDetailRow(group, "Block Device", "/dev/"+info.BlockDevice)
+		addDetailRow(group, kit.T("Block Device"), "/dev/"+info.BlockDevice)
 	}
 
 	return group
@@ -1081,12 +1081,12 @@ func (g *GtkUI) buildStorageInfoGroup(info *domain.StorageInfo) *adw.Preferences
 
 func (g *GtkUI) buildSMARTGroup(smart *domain.SMARTData) *adw.PreferencesGroup {
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Drive Health (SMART)")
+	group.SetTitle(kit.T("Drive Health (SMART)"))
 
 	if smart.Status != "" {
 		row := adw.NewActionRow()
-		row.SetTitle("Health Status")
-		row.SetSubtitle(smart.Status)
+		row.SetTitle(kit.T("Health Status"))
+		row.SetSubtitle(kit.T(smart.Status))
 		if smart.Healthy {
 			icon := gtk.NewImageFromIconName("emblem-ok-symbolic")
 			icon.AddCSSClass("success")
@@ -1100,28 +1100,28 @@ func (g *GtkUI) buildSMARTGroup(smart *domain.SMARTData) *adw.PreferencesGroup {
 	}
 
 	if smart.PercentageUsed > 0 {
-		addDetailRow(group, "Life Used", fmt.Sprintf("%d%%", smart.PercentageUsed))
+		addDetailRow(group, kit.T("Life Used"), fmt.Sprintf("%d%%", smart.PercentageUsed))
 	}
 	if smart.AvailableSpare > 0 {
-		addDetailRow(group, "Available Spare", fmt.Sprintf("%d%%", smart.AvailableSpare))
+		addDetailRow(group, kit.T("Available Spare"), fmt.Sprintf("%d%%", smart.AvailableSpare))
 	}
 	if smart.PowerOnHours > 0 {
-		addDetailRow(group, "Power-On Hours", fmt.Sprintf("%d", smart.PowerOnHours))
+		addDetailRow(group, kit.T("Power-On Hours"), fmt.Sprintf("%d", smart.PowerOnHours))
 	}
 	if smart.PowerCycles > 0 {
-		addDetailRow(group, "Power Cycles", fmt.Sprintf("%d", smart.PowerCycles))
+		addDetailRow(group, kit.T("Power Cycles"), fmt.Sprintf("%d", smart.PowerCycles))
 	}
 	if smart.UnsafeShutdowns > 0 {
-		addDetailRow(group, "Unsafe Shutdowns", fmt.Sprintf("%d", smart.UnsafeShutdowns))
+		addDetailRow(group, kit.T("Unsafe Shutdowns"), fmt.Sprintf("%d", smart.UnsafeShutdowns))
 	}
 	if smart.MediaErrors > 0 {
-		addDetailRow(group, "Media Errors", fmt.Sprintf("%d", smart.MediaErrors))
+		addDetailRow(group, kit.T("Media Errors"), fmt.Sprintf("%d", smart.MediaErrors))
 	}
 	if smart.DataReadBytes > 0 {
-		addDetailRow(group, "Total Read", smart.DataReadString())
+		addDetailRow(group, kit.T("Total Read"), smart.DataReadString())
 	}
 	if smart.DataWrittenBytes > 0 {
-		addDetailRow(group, "Total Written", smart.DataWrittenString())
+		addDetailRow(group, kit.T("Total Written"), smart.DataWrittenString())
 	}
 
 	return group
@@ -1145,7 +1145,7 @@ func batteryIconName(capacity int, status string) string {
 func (g *GtkUI) buildBatteryGroup(node *domain.DeviceNode) *adw.PreferencesGroup {
 	battery := node.BatteryInfo
 	group := adw.NewPreferencesGroup()
-	group.SetTitle("Battery")
+	group.SetTitle(kit.T("Battery"))
 
 	var chargeRow *adw.ActionRow
 	var chargeIcon *gtk.Image
@@ -1153,20 +1153,20 @@ func (g *GtkUI) buildBatteryGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 
 	if battery.Capacity >= 0 {
 		chargeRow = adw.NewActionRow()
-		chargeRow.SetTitle("Charge")
+		chargeRow.SetTitle(kit.T("Charge"))
 		chargeRow.SetSubtitle(fmt.Sprintf("%d%%", battery.Capacity))
 
 		chargeIcon = gtk.NewImageFromIconName(batteryIconName(battery.Capacity, battery.Status))
 		chargeRow.AddPrefix(chargeIcon)
 		group.Add(chargeRow)
 	} else if battery.CapacityLevel != "" {
-		addDetailRow(group, "Charge Level", battery.CapacityLevel)
+		addDetailRow(group, kit.T("Charge Level"), kit.T(battery.CapacityLevel))
 	}
 
 	if battery.Status != "" && battery.Status != "Connected" {
 		statusRow = adw.NewActionRow()
-		statusRow.SetTitle("Status")
-		statusRow.SetSubtitle(battery.Status)
+		statusRow.SetTitle(kit.T("Status"))
+		statusRow.SetSubtitle(kit.T(battery.Status))
 		group.Add(statusRow)
 	}
 
@@ -1184,7 +1184,7 @@ func (g *GtkUI) buildBatteryGroup(node *domain.DeviceNode) *adw.PreferencesGroup
 						chargeIcon.SetFromIconName(batteryIconName(pct, status))
 					}
 					if statusRow != nil && status != "" {
-						statusRow.SetSubtitle(status)
+						statusRow.SetSubtitle(kit.T(status))
 					}
 					return true
 				})
@@ -1228,12 +1228,12 @@ func findUPowerDevice(usbAddr string) dbus.ObjectPath {
 }
 
 var upowerStateNames = map[uint32]string{
-	1: "Charging",
-	2: "Discharging",
-	3: "Empty",
-	4: "Fully charged",
-	5: "Pending charge",
-	6: "Pending discharge",
+	1: kit.Mark("Charging"),
+	2: kit.Mark("Discharging"),
+	3: kit.Mark("Empty"),
+	4: kit.Mark("Fully charged"),
+	5: kit.Mark("Pending charge"),
+	6: kit.Mark("Pending discharge"),
 }
 
 func pollUPowerBattery(path dbus.ObjectPath) (int, string) {
@@ -1265,46 +1265,46 @@ func (g *GtkUI) buildTechnicalDetailsGroup(node *domain.DeviceNode) *adw.Prefere
 	group := adw.NewPreferencesGroup()
 
 	expander := adw.NewExpanderRow()
-	expander.SetTitle("Technical Details")
-	expander.SetSubtitle("Internal identifiers and capabilities")
+	expander.SetTitle(kit.T("Technical Details"))
+	expander.SetSubtitle(kit.T("Internal identifiers and capabilities"))
 
-	addExpanderRow(expander, "Internal ID", node.ID)
-	addExpanderRow(expander, "Sysfs Path", node.Path)
+	addExpanderRow(expander, kit.T("Internal ID"), node.ID)
+	addExpanderRow(expander, kit.T("Sysfs Path"), node.Path)
 
-	typeName := typeDisplayNames[node.Type]
+	typeName := kit.T(typeDisplayNames[node.Type])
 	if typeName == "" {
 		typeName = string(node.Type)
 	}
-	addExpanderRow(expander, "Bus Type", typeName)
+	addExpanderRow(expander, kit.T("Bus Type"), typeName)
 
-	className := classDisplayNames[node.Class]
+	className := kit.T(classDisplayNames[node.Class])
 	if className == "" {
 		className = string(node.Class)
 	}
-	addExpanderRow(expander, "Device Class", className)
+	addExpanderRow(expander, kit.T("Device Class"), className)
 
 	if node.ClassCode != "" {
-		addExpanderRow(expander, "Class Code", "0x"+node.ClassCode)
+		addExpanderRow(expander, kit.T("Class Code"), "0x"+node.ClassCode)
 	}
 
 	if len(node.Capabilities) > 0 {
 		var humanCaps []string
 		for _, cap := range node.Capabilities {
 			if label, ok := capabilityLabels[cap]; ok {
-				humanCaps = append(humanCaps, label)
+				humanCaps = append(humanCaps, kit.T(label))
 			} else {
 				humanCaps = append(humanCaps, cap)
 			}
 		}
-		addExpanderRow(expander, "Capabilities", strings.Join(humanCaps, ", "))
+		addExpanderRow(expander, kit.T("Capabilities"), strings.Join(humanCaps, ", "))
 	}
 
 	if node.GPUInfo != nil && node.GPUInfo.CardPath != "" {
-		addExpanderRow(expander, "DRM Device", node.GPUInfo.CardPath)
+		addExpanderRow(expander, kit.T("DRM Device"), node.GPUInfo.CardPath)
 	}
 
 	if node.GPUInfo != nil && node.GPUInfo.SubsystemVendor != "" {
-		addExpanderRow(expander, "Subsystem",
+		addExpanderRow(expander, kit.T("Subsystem"),
 			fmt.Sprintf("%s:%s", node.GPUInfo.SubsystemVendor, node.GPUInfo.SubsystemDevice))
 	}
 
@@ -1321,53 +1321,62 @@ func (g *GtkUI) buildResourcesGroup(res *domain.DeviceResources) *adw.Preference
 	group := adw.NewPreferencesGroup()
 
 	expander := adw.NewExpanderRow()
-	expander.SetTitle("Hardware Resources")
-	expander.SetSubtitle("IRQ, memory, and I/O assignments")
+	expander.SetTitle(kit.T("Hardware Resources"))
+	expander.SetSubtitle(kit.T("IRQ, memory, and I/O assignments"))
 
 	if res.IRQ >= 0 {
 		irqStr := fmt.Sprintf("%d", res.IRQ)
 		if len(res.IRQs) > 1 {
-			irqStr = fmt.Sprintf("%d (MSI: %d IRQs)", res.IRQ, len(res.IRQs))
+			irqStr = fmt.Sprintf(kit.T("%d (MSI: %d IRQs)"), res.IRQ, len(res.IRQs))
 		}
 		addExpanderRow(expander, "IRQ", irqStr)
 	}
 
 	if res.NUMANode >= 0 {
-		addExpanderRow(expander, "NUMA Node", fmt.Sprintf("%d", res.NUMANode))
+		addExpanderRow(expander, kit.T("NUMA Node"), fmt.Sprintf("%d", res.NUMANode))
 	}
 
 	if res.LocalCPUs != "" {
-		addExpanderRow(expander, "CPU Affinity", res.LocalCPUs)
+		addExpanderRow(expander, kit.T("CPU Affinity"), res.LocalCPUs)
 	}
 
 	for i, mem := range res.Memory {
-		label := fmt.Sprintf("Memory BAR%d", mem.Index)
+		label := fmt.Sprintf(kit.T("Memory BAR%d"), mem.Index)
 		value := fmt.Sprintf("%s [%s]", mem.FormattedRange(), mem.FormattedSize())
 		if mem.Prefetchable {
-			value += " (prefetchable)"
+			value += " " + kit.T("(prefetchable)")
 		}
 		addExpanderRow(expander, label, value)
 		if i >= 5 {
-			addExpanderRow(expander, "…", fmt.Sprintf("%d more regions", len(res.Memory)-i-1))
+			addExpanderRow(expander, "…", moreRegions(len(res.Memory)-i-1))
 			break
 		}
 	}
 
 	for i, io := range res.IOPorts {
-		label := fmt.Sprintf("I/O BAR%d", io.Index)
+		label := fmt.Sprintf(kit.T("I/O BAR%d"), io.Index)
 		value := io.FormattedRange()
 		if io.Size > 0 {
 			value = fmt.Sprintf("%s [%s]", value, io.FormattedSize())
 		}
 		addExpanderRow(expander, label, value)
 		if i >= 3 {
-			addExpanderRow(expander, "…", fmt.Sprintf("%d more regions", len(res.IOPorts)-i-1))
+			addExpanderRow(expander, "…", moreRegions(len(res.IOPorts)-i-1))
 			break
 		}
 	}
 
 	group.Add(expander)
 	return group
+}
+
+// Sensor source names are English in the tree (matched by name) and translated here.
+func displayName(node *domain.DeviceNode) string {
+	return kit.T(node.DisplayName())
+}
+
+func moreRegions(n int) string {
+	return fmt.Sprintf(kit.TN("%d more region", "%d more regions", n), n)
 }
 
 func addDetailRow(group *adw.PreferencesGroup, label, value string) {

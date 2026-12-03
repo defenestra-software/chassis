@@ -10,6 +10,7 @@ import (
 	"defenestra.io/chassis/internal/adapter/config"
 	"defenestra.io/chassis/internal/adapter/ui/common"
 	gtkui "defenestra.io/chassis/internal/adapter/ui/gtk"
+	"defenestra.io/chassis/internal/core/domain"
 	"defenestra.io/chassis/internal/setup"
 )
 
@@ -30,6 +31,7 @@ func main() {
 	if err := kit.InitLocale(textDomain, localeDir()); err != nil {
 		slog.Warn("translations unavailable, continuing in English", "error", err)
 	}
+	domain.SetTranslator(kit.T, kit.TN)
 
 	if len(os.Args) > 1 {
 		switch os.Args[1] {

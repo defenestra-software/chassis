@@ -3,6 +3,7 @@ package daemon
 import (
 	"errors"
 	"fmt"
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"log/slog"
 	"os/exec"
 	"path/filepath"
@@ -153,7 +154,7 @@ func (s *Server) EmitDeviceChanged(deviceID, action string) {
 }
 
 func failed(err error) *dbus.Error {
-	return dbus.MakeFailedError(errors.New(domain.EncodeUserError(err)))
+	return dbus.MakeFailedError(errors.New(i18n.EncodeUserError(err)))
 }
 
 func (s *Server) Ping() (string, *dbus.Error) {

@@ -16,18 +16,18 @@ func RunSetup() int {
 
 	return kit.RunSetup(kit.SetupConfig{
 		AppID:              "io.defenestra.Chassis.Setup",
-		Title:              "Chassis Setup",
+		Title:              kit.T("Chassis Setup"),
 		WelcomeIcon:        "system-run-symbolic",
-		WelcomeTitle:       "Welcome to Chassis",
-		WelcomeDescription: "An optional system service enables driver management for your devices.",
-		GroupTitle:         "Optional Service",
+		WelcomeTitle:       kit.T("Welcome to Chassis"),
+		WelcomeDescription: kit.T("An optional system service enables driver management for your devices."),
+		GroupTitle:         kit.T("Optional Service"),
 		OnSkip: func() {
 			config.SaveSkipSetup(true)
 		},
 		Services: []kit.ServiceRowConfig{
 			{
-				Title:    "System Service",
-				Subtitle: "Enables driver binding, unbinding, and module management",
+				Title:    kit.T("System Service"),
+				Subtitle: kit.T("Enables driver binding, unbinding, and module management"),
 				Required: &optional,
 				Callbacks: kit.ServiceCallbacks{
 					Check: func() kit.ServiceStatus {

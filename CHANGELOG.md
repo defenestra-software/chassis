@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added German, French, Japanese, and Brazilian Portuguese translations.
+
 ## [0.2.1] - 2026-11-20
 
 ### Changed
