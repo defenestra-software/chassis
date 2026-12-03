@@ -925,7 +925,7 @@ msgstr ""
 
 #: internal/adapter/ui/gtk/device_list.go:116
 #: internal/adapter/ui/gtk/device_list.go:362
-#: internal/adapter/ui/gtk/sidebar.go:236
+#: internal/adapter/ui/gtk/sidebar.go:237
 msgid "Devices"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgid "Enables driver binding, unbinding, and module management"
 msgstr ""
 
 #: internal/adapter/ui/gtk/shortcuts.go:57
-#: internal/adapter/ui/gtk/sidebar.go:25
+#: internal/adapter/ui/gtk/sidebar.go:26
 msgid "Search devices"
 msgstr ""
 
@@ -1123,16 +1123,16 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-#: internal/adapter/ui/gtk/sidebar.go:30
+#: internal/adapter/ui/gtk/sidebar.go:31
 msgid "Categories"
 msgstr ""
 
-#: internal/adapter/ui/gtk/sidebar.go:163
-#: internal/adapter/ui/gtk/sidebar.go:224
+#: internal/adapter/ui/gtk/sidebar.go:164
+#: internal/adapter/ui/gtk/sidebar.go:225
 msgid "IOMMU Groups"
 msgstr ""
 
-#: internal/adapter/ui/gtk/sidebar.go:228
+#: internal/adapter/ui/gtk/sidebar.go:229
 #, c-format
 msgid "IOMMU Group %s"
 msgstr ""
@@ -1353,35 +1353,35 @@ msgstr ""
 msgid "driver"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:10
+#: api/io.defenestra.Chassis.policy.in:8
 msgid "Bind or unbind a device driver"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:11
+#: api/io.defenestra.Chassis.policy.in:9
 msgid "Authentication is required to change device driver bindings"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:20
+#: api/io.defenestra.Chassis.policy.in:18
 msgid "Load or unload a kernel module"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:21
+#: api/io.defenestra.Chassis.policy.in:19
 msgid "Authentication is required to load or unload a kernel module"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:30
+#: api/io.defenestra.Chassis.policy.in:28
 msgid "Dump the video BIOS of a graphics device"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:31
+#: api/io.defenestra.Chassis.policy.in:29
 msgid "Authentication is required to dump the video BIOS"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:40
+#: api/io.defenestra.Chassis.policy.in:38
 msgid "Read hardware serial numbers and network addresses"
 msgstr ""
 
-#: api/io.defenestra.Chassis.policy.in:41
+#: api/io.defenestra.Chassis.policy.in:39
 msgid "Authentication is required to read hardware serial numbers and network addresses"
 msgstr ""
 

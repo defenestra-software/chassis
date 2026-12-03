@@ -920,7 +920,7 @@ msgstr "サイドバーからデバイスのカテゴリを選択して、ハー
 
 #: internal/adapter/ui/gtk/device_list.go:116
 #: internal/adapter/ui/gtk/device_list.go:362
-#: internal/adapter/ui/gtk/sidebar.go:236
+#: internal/adapter/ui/gtk/sidebar.go:237
 msgid "Devices"
 msgstr "デバイス"
 
@@ -1108,7 +1108,7 @@ msgid "Enables driver binding, unbinding, and module management"
 msgstr "ドライバーのバインド、アンバインド、およびモジュールの管理を有効にします"
 
 #: internal/adapter/ui/gtk/shortcuts.go:57
-#: internal/adapter/ui/gtk/sidebar.go:25
+#: internal/adapter/ui/gtk/sidebar.go:26
 msgid "Search devices"
 msgstr "デバイスを検索"
 
@@ -1124,16 +1124,16 @@ msgstr "キーボードショートカット"
 msgid "Quit"
 msgstr "終了"
 
-#: internal/adapter/ui/gtk/sidebar.go:30
+#: internal/adapter/ui/gtk/sidebar.go:31
 msgid "Categories"
 msgstr "カテゴリ"
 
-#: internal/adapter/ui/gtk/sidebar.go:163
-#: internal/adapter/ui/gtk/sidebar.go:224
+#: internal/adapter/ui/gtk/sidebar.go:164
+#: internal/adapter/ui/gtk/sidebar.go:225
 msgid "IOMMU Groups"
 msgstr "IOMMUグループ"
 
-#: internal/adapter/ui/gtk/sidebar.go:228
+#: internal/adapter/ui/gtk/sidebar.go:229
 #, c-format
 msgid "IOMMU Group %s"
 msgstr "IOMMUグループ %s"
@@ -1276,7 +1276,6 @@ msgstr "バッテリー監視機能付きのBluetoothデバイス検出"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:31
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:60
-
 msgid "IOMMU group browser"
 msgstr "IOMMUグループブラウザ"
 
@@ -1297,7 +1296,6 @@ msgid "Hardware resource details: IRQ assignments, memory regions, and I/O ports
 msgstr "ハードウェアリソースの詳細：IRQ割り当て、メモリ領域、およびI/Oポート"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:36
-
 msgid "Search across all devices"
 msgstr "すべてのデバイスを検索"
 
@@ -1322,7 +1320,6 @@ msgid "Drive health monitoring"
 msgstr "ドライブの健全性監視"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:64
-
 msgid "Driver management"
 msgstr "ドライバー管理"
 
@@ -1331,65 +1328,58 @@ msgid "Device search and filtering"
 msgstr "デバイスの検索とフィルタリング"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:105
-
 msgid "device"
 msgstr "デバイス"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:106
-
 msgid "hardware"
 msgstr "ハードウェア"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:107
-
 msgid "device manager"
 msgstr "デバイスマネージャー"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:109
-
 msgid "sensor"
 msgstr "センサー"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:110
-
 msgid "temperature"
 msgstr "温度"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:112
-
 msgid "driver"
 msgstr "ドライバー"
 
-#: api/io.defenestra.Chassis.policy.in:10
+#: api/io.defenestra.Chassis.policy.in:8
 msgid "Bind or unbind a device driver"
 msgstr "デバイスドライバーをバインドまたはアンバインドします"
 
-#: api/io.defenestra.Chassis.policy.in:11
+#: api/io.defenestra.Chassis.policy.in:9
 msgid "Authentication is required to change device driver bindings"
 msgstr "デバイスドライバーのバインドを変更するには認証が必要です"
 
-#: api/io.defenestra.Chassis.policy.in:20
-
+#: api/io.defenestra.Chassis.policy.in:18
 msgid "Load or unload a kernel module"
 msgstr "カーネルモジュールをロードまたはアンロードします"
 
-#: api/io.defenestra.Chassis.policy.in:21
+#: api/io.defenestra.Chassis.policy.in:19
 msgid "Authentication is required to load or unload a kernel module"
 msgstr "カーネルモジュールをロードまたはアンロードするには認証が必要です"
 
-#: api/io.defenestra.Chassis.policy.in:30
+#: api/io.defenestra.Chassis.policy.in:28
 msgid "Dump the video BIOS of a graphics device"
 msgstr "グラフィックデバイスのビデオBIOSをダンプします"
 
-#: api/io.defenestra.Chassis.policy.in:31
+#: api/io.defenestra.Chassis.policy.in:29
 msgid "Authentication is required to dump the video BIOS"
 msgstr "ビデオBIOSをダンプするには認証が必要です"
 
-#: api/io.defenestra.Chassis.policy.in:40
+#: api/io.defenestra.Chassis.policy.in:38
 msgid "Read hardware serial numbers and network addresses"
 msgstr "ハードウェアのシリアル番号とネットワークアドレスを読み取ります"
 
-#: api/io.defenestra.Chassis.policy.in:41
+#: api/io.defenestra.Chassis.policy.in:39
 msgid "Authentication is required to read hardware serial numbers and network addresses"
 msgstr "ハードウェアのシリアル番号とネットワークアドレスを読み取るには認証が必要です"
 

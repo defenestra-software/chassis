@@ -925,7 +925,7 @@ msgstr "Escolha uma categoria de dispositivo na barra lateral para navegar pelo 
 
 #: internal/adapter/ui/gtk/device_list.go:116
 #: internal/adapter/ui/gtk/device_list.go:362
-#: internal/adapter/ui/gtk/sidebar.go:236
+#: internal/adapter/ui/gtk/sidebar.go:237
 msgid "Devices"
 msgstr "Dispositivos"
 
@@ -1113,7 +1113,7 @@ msgid "Enables driver binding, unbinding, and module management"
 msgstr "Habilita a vinculação e desvinculação de drivers e o gerenciamento de módulos"
 
 #: internal/adapter/ui/gtk/shortcuts.go:57
-#: internal/adapter/ui/gtk/sidebar.go:25
+#: internal/adapter/ui/gtk/sidebar.go:26
 msgid "Search devices"
 msgstr "Pesquisar dispositivos"
 
@@ -1129,16 +1129,16 @@ msgstr "Atalhos de teclado"
 msgid "Quit"
 msgstr "Sair"
 
-#: internal/adapter/ui/gtk/sidebar.go:30
+#: internal/adapter/ui/gtk/sidebar.go:31
 msgid "Categories"
 msgstr "Categorias"
 
-#: internal/adapter/ui/gtk/sidebar.go:163
-#: internal/adapter/ui/gtk/sidebar.go:224
+#: internal/adapter/ui/gtk/sidebar.go:164
+#: internal/adapter/ui/gtk/sidebar.go:225
 msgid "IOMMU Groups"
 msgstr "Grupos IOMMU"
 
-#: internal/adapter/ui/gtk/sidebar.go:228
+#: internal/adapter/ui/gtk/sidebar.go:229
 #, c-format
 msgid "IOMMU Group %s"
 msgstr "Grupo IOMMU %s"
@@ -1284,7 +1284,6 @@ msgstr "Detecção de dispositivo Bluetooth com monitoramento de bateria"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:31
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:60
-
 msgid "IOMMU group browser"
 msgstr "Navegador de grupos IOMMU"
 
@@ -1305,7 +1304,6 @@ msgid "Hardware resource details: IRQ assignments, memory regions, and I/O ports
 msgstr "Detalhes dos recursos de hardware: atribuições de IRQ, regiões de memória e portas de E/S"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:36
-
 msgid "Search across all devices"
 msgstr "Pesquisar em todos os dispositivos"
 
@@ -1330,7 +1328,6 @@ msgid "Drive health monitoring"
 msgstr "Monitoramento da saúde do disco"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:64
-
 msgid "Driver management"
 msgstr "Gerenciamento de drivers"
 
@@ -1339,65 +1336,58 @@ msgid "Device search and filtering"
 msgstr "Pesquisa e filtragem de dispositivos"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:105
-
 msgid "device"
 msgstr "dispositivo"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:106
-
 msgid "hardware"
 msgstr "hardware"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:107
-
 msgid "device manager"
 msgstr "gerenciador de dispositivos"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:109
-
 msgid "sensor"
 msgstr "sensor"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:110
-
 msgid "temperature"
 msgstr "temperatura"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:112
-
 msgid "driver"
 msgstr "driver"
 
-#: api/io.defenestra.Chassis.policy.in:10
+#: api/io.defenestra.Chassis.policy.in:8
 msgid "Bind or unbind a device driver"
 msgstr "Vincular ou desvincular um driver de dispositivo"
 
-#: api/io.defenestra.Chassis.policy.in:11
+#: api/io.defenestra.Chassis.policy.in:9
 msgid "Authentication is required to change device driver bindings"
 msgstr "Autenticação é necessária para alterar as vinculações de drivers de dispositivos"
 
-#: api/io.defenestra.Chassis.policy.in:20
-
+#: api/io.defenestra.Chassis.policy.in:18
 msgid "Load or unload a kernel module"
 msgstr "Carregar ou descarregar um módulo do kernel"
 
-#: api/io.defenestra.Chassis.policy.in:21
+#: api/io.defenestra.Chassis.policy.in:19
 msgid "Authentication is required to load or unload a kernel module"
 msgstr "Autenticação é necessária para carregar ou descarregar um módulo do kernel"
 
-#: api/io.defenestra.Chassis.policy.in:30
+#: api/io.defenestra.Chassis.policy.in:28
 msgid "Dump the video BIOS of a graphics device"
 msgstr "Fazer um dump do BIOS de vídeo de um dispositivo gráfico"
 
-#: api/io.defenestra.Chassis.policy.in:31
+#: api/io.defenestra.Chassis.policy.in:29
 msgid "Authentication is required to dump the video BIOS"
 msgstr "Autenticação é necessária para fazer um dump do BIOS de vídeo"
 
-#: api/io.defenestra.Chassis.policy.in:40
+#: api/io.defenestra.Chassis.policy.in:38
 msgid "Read hardware serial numbers and network addresses"
 msgstr "Ler números de série do hardware e endereços de rede"
 
-#: api/io.defenestra.Chassis.policy.in:41
+#: api/io.defenestra.Chassis.policy.in:39
 msgid "Authentication is required to read hardware serial numbers and network addresses"
 msgstr "Autenticação é necessária para ler números de série do hardware e endereços de rede"
 

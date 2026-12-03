@@ -15,7 +15,7 @@ import (
 
 func (g *GtkUI) buildDeviceListPage() *adw.NavigationPage {
 	headerBar := adw.NewHeaderBar()
-	kit.PatchHeaderBar(headerBar, g.window)
+	kit.PatchContentHeaderBar(headerBar, g.window, g.splitView)
 
 	g.searchEntry = gtk.NewSearchEntry()
 	g.searchEntry.SetPlaceholderText(kit.T("Search devices…"))

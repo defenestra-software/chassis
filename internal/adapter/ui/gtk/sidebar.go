@@ -14,6 +14,7 @@ import (
 
 func (g *GtkUI) buildSidebarPage() *adw.NavigationPage {
 	headerBar := adw.NewHeaderBar()
+	kit.PatchSidebarHeaderBar(headerBar, g.window, g.splitView)
 
 	menuBtn := gtk.NewMenuButton()
 	menuBtn.SetIconName("open-menu-symbolic")

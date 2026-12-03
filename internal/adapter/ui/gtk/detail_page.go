@@ -29,7 +29,7 @@ func (g *GtkUI) showDeviceDetailScrollTo(node *domain.DeviceNode, scrollTo strin
 	scroll.SetPolicy(gtk.PolicyNever, gtk.PolicyAutomatic)
 
 	headerBar := adw.NewHeaderBar()
-	kit.PatchHeaderBar(headerBar, g.window)
+	kit.PatchContentHeaderBar(headerBar, g.window, g.splitView)
 
 	toolbarView := adw.NewToolbarView()
 	toolbarView.AddTopBar(headerBar)

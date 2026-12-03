@@ -924,7 +924,7 @@ msgstr "Wählen Sie eine Gerätekategorie aus der Seitenleiste aus, um die Hardw
 
 #: internal/adapter/ui/gtk/device_list.go:116
 #: internal/adapter/ui/gtk/device_list.go:362
-#: internal/adapter/ui/gtk/sidebar.go:236
+#: internal/adapter/ui/gtk/sidebar.go:237
 msgid "Devices"
 msgstr "Geräte"
 
@@ -1112,7 +1112,7 @@ msgid "Enables driver binding, unbinding, and module management"
 msgstr "Ermöglicht das Binden und Lösen von Treibern sowie die Modulverwaltung"
 
 #: internal/adapter/ui/gtk/shortcuts.go:57
-#: internal/adapter/ui/gtk/sidebar.go:25
+#: internal/adapter/ui/gtk/sidebar.go:26
 msgid "Search devices"
 msgstr "Geräte suchen"
 
@@ -1128,16 +1128,16 @@ msgstr "Tastenkombinationen"
 msgid "Quit"
 msgstr "Beenden"
 
-#: internal/adapter/ui/gtk/sidebar.go:30
+#: internal/adapter/ui/gtk/sidebar.go:31
 msgid "Categories"
 msgstr "Kategorien"
 
-#: internal/adapter/ui/gtk/sidebar.go:163
-#: internal/adapter/ui/gtk/sidebar.go:224
+#: internal/adapter/ui/gtk/sidebar.go:164
+#: internal/adapter/ui/gtk/sidebar.go:225
 msgid "IOMMU Groups"
 msgstr "IOMMU-Gruppen"
 
-#: internal/adapter/ui/gtk/sidebar.go:228
+#: internal/adapter/ui/gtk/sidebar.go:229
 #, c-format
 msgid "IOMMU Group %s"
 msgstr "IOMMU-Gruppe %s"
@@ -1283,7 +1283,6 @@ msgstr "Bluetooth-Geräteerkennung mit Akkuüberwachung"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:31
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:60
-
 msgid "IOMMU group browser"
 msgstr "IOMMU-Gruppen-Browser"
 
@@ -1304,7 +1303,6 @@ msgid "Hardware resource details: IRQ assignments, memory regions, and I/O ports
 msgstr "Details zu Hardware-Ressourcen: IRQ-Zuweisungen, Speicherbereiche und E/A-Ports"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:36
-
 msgid "Search across all devices"
 msgstr "Suche über alle Geräte"
 
@@ -1329,7 +1327,6 @@ msgid "Drive health monitoring"
 msgstr "Überwachung des Laufwerkszustands"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:64
-
 msgid "Driver management"
 msgstr "Treiberverwaltung"
 
@@ -1338,65 +1335,58 @@ msgid "Device search and filtering"
 msgstr "Gerätesuche und -filterung"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:105
-
 msgid "device"
 msgstr "Gerät"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:106
-
 msgid "hardware"
 msgstr "Hardware"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:107
-
 msgid "device manager"
 msgstr "Geräte-Manager"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:109
-
 msgid "sensor"
 msgstr "Sensor"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:110
-
 msgid "temperature"
 msgstr "Temperatur"
 
 #: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:112
-
 msgid "driver"
 msgstr "Treiber"
 
-#: api/io.defenestra.Chassis.policy.in:10
+#: api/io.defenestra.Chassis.policy.in:8
 msgid "Bind or unbind a device driver"
 msgstr "Gerätetreiber binden oder lösen"
 
-#: api/io.defenestra.Chassis.policy.in:11
+#: api/io.defenestra.Chassis.policy.in:9
 msgid "Authentication is required to change device driver bindings"
 msgstr "Legitimierung ist erforderlich, um Gerätetreiber-Bindungen zu ändern"
 
-#: api/io.defenestra.Chassis.policy.in:20
-
+#: api/io.defenestra.Chassis.policy.in:18
 msgid "Load or unload a kernel module"
 msgstr "Kernelmodul laden oder entladen"
 
-#: api/io.defenestra.Chassis.policy.in:21
+#: api/io.defenestra.Chassis.policy.in:19
 msgid "Authentication is required to load or unload a kernel module"
 msgstr "Legitimierung ist erforderlich, um ein Kernelmodul zu laden oder zu entladen"
 
-#: api/io.defenestra.Chassis.policy.in:30
+#: api/io.defenestra.Chassis.policy.in:28
 msgid "Dump the video BIOS of a graphics device"
 msgstr "Video-BIOS eines Grafikgeräts auslesen"
 
-#: api/io.defenestra.Chassis.policy.in:31
+#: api/io.defenestra.Chassis.policy.in:29
 msgid "Authentication is required to dump the video BIOS"
 msgstr "Legitimierung ist erforderlich, um das Video-BIOS auszulesen"
 
-#: api/io.defenestra.Chassis.policy.in:40
+#: api/io.defenestra.Chassis.policy.in:38
 msgid "Read hardware serial numbers and network addresses"
 msgstr "Hardware-Seriennummern und Netzwerkadressen auslesen"
 
-#: api/io.defenestra.Chassis.policy.in:41
+#: api/io.defenestra.Chassis.policy.in:39
 msgid "Authentication is required to read hardware serial numbers and network addresses"
 msgstr "Legitimierung ist erforderlich, um Hardware-Seriennummern und Netzwerkadressen auszulesen"
 
