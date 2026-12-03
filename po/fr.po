@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chassis\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 01:22-0600\n"
+"POT-Creation-Date: 2026-12-03 02:26-0600\n"
 "PO-Revision-Date: 2026-11-20 01:25-0600\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -28,7 +28,7 @@ msgid "ROM data is empty for %s"
 msgstr "Les données ROM sont vides pour %s"
 
 #: internal/adapter/sysinfo/enrichment.go:205
-#: internal/adapter/sysinfo/power.go:101
+#: internal/adapter/sysinfo/power.go:100
 #: internal/adapter/ui/gtk/detail_page.go:526
 #: internal/adapter/ui/gtk/detail_page.go:1017
 #: internal/adapter/ui/gtk/detail_page.go:1022
@@ -55,45 +55,45 @@ msgstr "Carte mère"
 msgid "Motherboard · %s RAM"
 msgstr "Carte mère · %s de RAM"
 
-#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/sysinfo/power.go:38
 #: internal/adapter/ui/gtk/detail_page.go:1231
 msgid "Charging"
 msgstr "En cours de charge"
 
-#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/sysinfo/power.go:38
 #: internal/adapter/ui/gtk/detail_page.go:1232
 msgid "Discharging"
 msgstr "En cours de décharge"
 
-#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/sysinfo/power.go:38
 msgid "Not charging"
 msgstr "Ne se charge pas"
 
-#: internal/adapter/sysinfo/power.go:39
+#: internal/adapter/sysinfo/power.go:38
 msgid "Full"
 msgstr "Pleine"
 
-#: internal/adapter/sysinfo/power.go:40
+#: internal/adapter/sysinfo/power.go:39
 msgid "Critical"
 msgstr "Critique"
 
-#: internal/adapter/sysinfo/power.go:40
+#: internal/adapter/sysinfo/power.go:39
 msgid "Low"
 msgstr "Faible"
 
-#: internal/adapter/sysinfo/power.go:40
+#: internal/adapter/sysinfo/power.go:39
 msgid "Normal"
 msgstr "Normal"
 
-#: internal/adapter/sysinfo/power.go:40
+#: internal/adapter/sysinfo/power.go:39
 msgid "High"
 msgstr "Élevé"
 
-#: internal/adapter/sysinfo/power.go:92
+#: internal/adapter/sysinfo/power.go:91
 msgid "AC Adapter"
 msgstr "Adaptateur secteur"
 
-#: internal/adapter/sysinfo/power.go:103
+#: internal/adapter/sysinfo/power.go:102
 #: internal/adapter/ui/gtk/detail_page.go:528
 #: internal/adapter/ui/gtk/detail_page.go:1028
 #: internal/core/service/interface_extractor.go:546
@@ -1227,6 +1227,178 @@ msgstr "Périphérique série"
 #: internal/core/service/interface_extractor.go:740
 msgid "Debug Port"
 msgstr "Port de débogage"
+
+#: deploy/share/applications/io.defenestra.Chassis.desktop.in:9
+#: deploy/flatpak/io.defenestra.Chassis.desktop.in:9
+msgid "device;hardware;pci;usb;driver;iommu;"
+msgstr "périphérique;matériel;pci;usb;pilote;iommu;"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:13
+msgid "Chassis is a graphical device manager for Linux that lets you browse, inspect, and manage your hardware. View detailed information about all system devices, including GPUs, storage drives, sensors, and network adapters."
+msgstr "Chassis est un gestionnaire de périphériques graphique pour Linux qui vous permet de parcourir, d'inspecter et de gérer votre matériel. Consultez des informations détaillées sur tous les périphériques du système, y compris les GPU, les disques de stockage, les capteurs et les adaptateurs réseau."
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:19
+msgid "Features include:"
+msgstr "Les fonctionnalités incluent :"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:21
+msgid "Browse devices by category: Graphics, Networking, Storage, Audio, USB, and more"
+msgstr "Parcourez les périphériques par catégorie : Graphiques, Réseau, Stockage, Audio, USB, et plus encore"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:22
+msgid "Live sensor readings with temperature, fan speed, voltage, and power monitoring"
+msgstr "Affichage en temps réel des données des capteurs, avec surveillance de la température, de la vitesse du ventilateur, de la tension et de la consommation d'énergie"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:23
+msgid "GPU details including VRAM, clocks, PCIe link, and display outputs"
+msgstr "Détails du GPU, notamment la VRAM, les fréquences d'horloge, la connexion PCIe et les sorties d'affichage"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:24
+msgid "Display and monitor info from EDID: model, resolution, refresh rate, and physical size"
+msgstr "Informations sur l'écran et le moniteur provenant de l'EDID : modèle, résolution, taux de rafraîchissement et taille physique"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:25
+msgid "Storage drive health with SMART data and NVMe temperature tracking"
+msgstr "État du disque de stockage avec les données SMART et le suivi de la température NVMe"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:26
+msgid "Network interface details including link speed, state, and wireless/Bluetooth detection"
+msgstr "Détails de l'interface réseau, y compris la vitesse de la liaison, l'état et la détection sans fil/Bluetooth"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:27
+msgid "CPU, memory module, and motherboard information"
+msgstr "Informations sur le CPU, le module de mémoire et la carte mère"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:28
+msgid "Camera, serial port, and USB debug probe detection"
+msgstr "Détection des caméras, des ports série et des sondes de débogage USB"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:29
+msgid "Security key, RGB controller, and portable device recognition"
+msgstr "Reconnaissance des clés de sécurité, des contrôleurs RGB et des périphériques portables"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:30
+msgid "Bluetooth device detection with battery monitoring"
+msgstr "Détection des périphériques Bluetooth avec surveillance de la batterie"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:31
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:60
+
+msgid "IOMMU group browser"
+msgstr "Navigateur de groupes IOMMU"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:32
+msgid "Kernel driver management (bind, unbind, change drivers)"
+msgstr "Gestion des pilotes du noyau (associer, dissocier, changer de pilote)"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:33
+msgid "VBIOS dump for GPU passthrough"
+msgstr "Sauvegarde du VBIOS pour le passage direct du GPU"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:34
+msgid "Live hotplug: devices appear and disappear as you plug them in"
+msgstr "Branchement à chaud en direct : les périphériques apparaissent et disparaissent lorsque vous les branchez ou les débranchez"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:35
+msgid "Hardware resource details: IRQ assignments, memory regions, and I/O ports"
+msgstr "Détails des ressources matérielles : attributions IRQ, régions de mémoire et ports d’E/S"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:36
+
+msgid "Search across all devices"
+msgstr "Recherche dans tous les périphériques"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:37
+msgid "Adaptive layout for any screen size"
+msgstr "Disposition adaptative pour toutes les tailles d’écran"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:39
+msgid "Most features work without elevated privileges. A system daemon provides additional capabilities including driver management, SMART data, and SMBIOS information."
+msgstr "La plupart des fonctionnalités fonctionnent sans privilèges élevés. Un démon système fournit des fonctionnalités supplémentaires, notamment la gestion des pilotes, les données SMART et les informations SMBIOS."
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:48
+msgid "Device categories and hardware tree"
+msgstr "Catégories de périphériques et arborescence du matériel"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:52
+msgid "GPU driver and display details"
+msgstr "Pilote GPU et détails de l’affichage"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:56
+msgid "Drive health monitoring"
+msgstr "Surveillance de l’état des disques"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:64
+
+msgid "Driver management"
+msgstr "Gestion des pilotes"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:68
+msgid "Device search and filtering"
+msgstr "Recherche et filtrage des périphériques"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:105
+
+msgid "device"
+msgstr "périphérique"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:106
+
+msgid "hardware"
+msgstr "matériel"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:107
+
+msgid "device manager"
+msgstr "gestionnaire de périphériques"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:109
+
+msgid "sensor"
+msgstr "capteur"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:110
+
+msgid "temperature"
+msgstr "température"
+
+#: deploy/share/metainfo/io.defenestra.Chassis.metainfo.xml.in:112
+
+msgid "driver"
+msgstr "pilote"
+
+#: api/io.defenestra.Chassis.policy.in:10
+msgid "Bind or unbind a device driver"
+msgstr "Associer ou dissocier un pilote de périphérique"
+
+#: api/io.defenestra.Chassis.policy.in:11
+msgid "Authentication is required to change device driver bindings"
+msgstr "Authentification requise pour modifier les associations de pilotes de périphériques"
+
+#: api/io.defenestra.Chassis.policy.in:20
+
+msgid "Load or unload a kernel module"
+msgstr "Charger ou décharger un module du noyau"
+
+#: api/io.defenestra.Chassis.policy.in:21
+msgid "Authentication is required to load or unload a kernel module"
+msgstr "Authentification requise pour charger ou décharger un module du noyau"
+
+#: api/io.defenestra.Chassis.policy.in:30
+msgid "Dump the video BIOS of a graphics device"
+msgstr "Exporter le BIOS vidéo d'un périphérique graphique"
+
+#: api/io.defenestra.Chassis.policy.in:31
+msgid "Authentication is required to dump the video BIOS"
+msgstr "Authentification requise pour exporter le BIOS vidéo"
+
+#: api/io.defenestra.Chassis.policy.in:40
+msgid "Read hardware serial numbers and network addresses"
+msgstr "Lire les numéros de série du matériel et les adresses réseau"
+
+#: api/io.defenestra.Chassis.policy.in:41
+msgid "Authentication is required to read hardware serial numbers and network addresses"
+msgstr "Authentification requise pour lire les numéros de série du matériel et les adresses réseau"
 
 #: addressbook.go:122 addressbook.go:288
 msgid "Addresses"

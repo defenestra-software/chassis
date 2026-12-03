@@ -1,44 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE policyconfig PUBLIC
- "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
- "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
 <policyconfig>
   <vendor>Defenestra</vendor>
   <vendor_url>https://defenestra.io</vendor_url>
-
   <action id="io.defenestra.Chassis.manage-drivers">
     <description>Bind or unbind a device driver</description>
+    <description xml:lang="pt-BR">Vincular ou desvincular um driver de dispositivo</description>
+    <description xml:lang="ja">デバイスドライバーをバインドまたはアンバインドします</description>
+    <description xml:lang="fr">Associer ou dissocier un pilote de périphérique</description>
+    <description xml:lang="de">Gerätetreiber binden oder lösen</description>
     <message>Authentication is required to change device driver bindings</message>
+    <message xml:lang="pt-BR">Autenticação é necessária para alterar as vinculações de drivers de dispositivos</message>
+    <message xml:lang="ja">デバイスドライバーのバインドを変更するには認証が必要です</message>
+    <message xml:lang="fr">Authentification requise pour modifier les associations de pilotes de périphériques</message>
+    <message xml:lang="de">Legitimierung ist erforderlich, um Gerätetreiber-Bindungen zu ändern</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
   </action>
-
   <action id="io.defenestra.Chassis.manage-modules">
     <description>Load or unload a kernel module</description>
+    <description xml:lang="pt-BR">Carregar ou descarregar um módulo do kernel</description>
+    <description xml:lang="ja">カーネルモジュールをロードまたはアンロードします</description>
+    <description xml:lang="fr">Charger ou décharger un module du noyau</description>
+    <description xml:lang="de">Kernelmodul laden oder entladen</description>
     <message>Authentication is required to load or unload a kernel module</message>
+    <message xml:lang="pt-BR">Autenticação é necessária para carregar ou descarregar um módulo do kernel</message>
+    <message xml:lang="ja">カーネルモジュールをロードまたはアンロードするには認証が必要です</message>
+    <message xml:lang="fr">Authentification requise pour charger ou décharger un module du noyau</message>
+    <message xml:lang="de">Legitimierung ist erforderlich, um ein Kernelmodul zu laden oder zu entladen</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
       <allow_active>auth_admin</allow_active>
     </defaults>
   </action>
-
   <action id="io.defenestra.Chassis.dump-vbios">
     <description>Dump the video BIOS of a graphics device</description>
+    <description xml:lang="pt-BR">Fazer um dump do BIOS de vídeo de um dispositivo gráfico</description>
+    <description xml:lang="ja">グラフィックデバイスのビデオBIOSをダンプします</description>
+    <description xml:lang="fr">Exporter le BIOS vidéo d'un périphérique graphique</description>
+    <description xml:lang="de">Video-BIOS eines Grafikgeräts auslesen</description>
     <message>Authentication is required to dump the video BIOS</message>
+    <message xml:lang="pt-BR">Autenticação é necessária para fazer um dump do BIOS de vídeo</message>
+    <message xml:lang="ja">ビデオBIOSをダンプするには認証が必要です</message>
+    <message xml:lang="fr">Authentification requise pour exporter le BIOS vidéo</message>
+    <message xml:lang="de">Legitimierung ist erforderlich, um das Video-BIOS auszulesen</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
   </action>
-
   <action id="io.defenestra.Chassis.read-identifiers">
     <description>Read hardware serial numbers and network addresses</description>
+    <description xml:lang="pt-BR">Ler números de série do hardware e endereços de rede</description>
+    <description xml:lang="ja">ハードウェアのシリアル番号とネットワークアドレスを読み取ります</description>
+    <description xml:lang="fr">Lire les numéros de série du matériel et les adresses réseau</description>
+    <description xml:lang="de">Hardware-Seriennummern und Netzwerkadressen auslesen</description>
     <message>Authentication is required to read hardware serial numbers and network addresses</message>
+    <message xml:lang="pt-BR">Autenticação é necessária para ler números de série do hardware e endereços de rede</message>
+    <message xml:lang="ja">ハードウェアのシリアル番号とネットワークアドレスを読み取るには認証が必要です</message>
+    <message xml:lang="fr">Authentification requise pour lire les numéros de série du matériel et les adresses réseau</message>
+    <message xml:lang="de">Legitimierung ist erforderlich, um Hardware-Seriennummern und Netzwerkadressen auszulesen</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

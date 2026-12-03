@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.defenestra.Chassis</id>
+  <name translate="no">Chassis</name>
+  <summary>Device Manager for Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="io.defenestra">
+    <name translate="no">Defenestra, LLC</name>
+  </developer>
+
+  <description>
+    <p>
+      Chassis is a graphical device manager for Linux that lets you browse,
+      inspect, and manage your hardware. View detailed information about all
+      system devices, including GPUs, storage drives, sensors, and network
+      adapters.
+    </p>
+    <p>Features include:</p>
+    <ul>
+      <li>Browse devices by category: Graphics, Networking, Storage, Audio, USB, and more</li>
+      <li>Live sensor readings with temperature, fan speed, voltage, and power monitoring</li>
+      <li>GPU details including VRAM, clocks, PCIe link, and display outputs</li>
+      <li>Display and monitor info from EDID: model, resolution, refresh rate, and physical size</li>
+      <li>Storage drive health with SMART data and NVMe temperature tracking</li>
+      <li>Network interface details including link speed, state, and wireless/Bluetooth detection</li>
+      <li>CPU, memory module, and motherboard information</li>
+      <li>Camera, serial port, and USB debug probe detection</li>
+      <li>Security key, RGB controller, and portable device recognition</li>
+      <li>Bluetooth device detection with battery monitoring</li>
+      <li>IOMMU group browser</li>
+      <li>Kernel driver management (bind, unbind, change drivers)</li>
+      <li>VBIOS dump for GPU passthrough</li>
+      <li>Live hotplug: devices appear and disappear as you plug them in</li>
+      <li>Hardware resource details: IRQ assignments, memory regions, and I/O ports</li>
+      <li>Search across all devices</li>
+      <li>Adaptive layout for any screen size</li>
+    </ul>
+    <p>
+      Most features work without elevated privileges. A system daemon provides
+      additional capabilities including driver management, SMART data, and
+      SMBIOS information.
+    </p>
+  </description>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Device categories and hardware tree</caption>
+      <image>https://defenestra.io/products/chassis/device-tree.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>GPU driver and display details</caption>
+      <image>https://defenestra.io/products/chassis/gpu-details.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Drive health monitoring</caption>
+      <image>https://defenestra.io/products/chassis/storage-health.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>IOMMU group browser</caption>
+      <image>https://defenestra.io/products/chassis/iommu-groups.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Driver management</caption>
+      <image>https://defenestra.io/products/chassis/driver-management.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Device search and filtering</caption>
+      <image>https://defenestra.io/products/chassis/search.png</image>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>System</category>
+    <category>HardwareSettings</category>
+  </categories>
+
+  <launchable type="desktop-id">io.defenestra.Chassis.desktop</launchable>
+
+  <url type="homepage">https://defenestra.io</url>
+  <url type="help">https://wiki.defenestra.io/</url>
+
+  <content_rating type="oars-1.1">
+  </content_rating>
+
+  <!-- make_srpm.sh and build-bundle.sh fill releases from CHANGELOG.md. -->
+  <releases>
+  </releases>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <provides>
+    <binary>chassis</binary>
+  </provides>
+
+  <keywords>
+    <keyword>device</keyword>
+    <keyword>hardware</keyword>
+    <keyword>device manager</keyword>
+    <keyword translate="no">GPU</keyword>
+    <keyword>sensor</keyword>
+    <keyword>temperature</keyword>
+    <keyword translate="no">IOMMU</keyword>
+    <keyword>driver</keyword>
+    <keyword translate="no">PCI</keyword>
+    <keyword translate="no">USB</keyword>
+    <keyword translate="no">SMART</keyword>
+    <keyword translate="no">NVMe</keyword>
+  </keywords>
+</component>

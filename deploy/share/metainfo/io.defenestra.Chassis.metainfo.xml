@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>io.defenestra.Chassis</id>
-  <name>Chassis</name>
+  <name translate="no">Chassis</name>
   <summary>Device Manager for Linux</summary>
+  <summary xml:lang="pt-BR">Gerenciador de dispositivos para Linux</summary>
+  <summary xml:lang="ja">Linux 用デバイスマネージャー</summary>
+  <summary xml:lang="fr">Gestionnaire de périphériques pour Linux</summary>
+  <summary xml:lang="de">Geräte-Manager für Linux</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <developer id="io.defenestra">
-    <name>Defenestra, LLC</name>
+    <name translate="no">Defenestra, LLC</name>
   </developer>
-
   <description>
     <p>
       Chassis is a graphical device manager for Linux that lets you browse,
@@ -16,103 +19,261 @@
       system devices, including GPUs, storage drives, sensors, and network
       adapters.
     </p>
+    <p xml:lang="pt-BR">Chassis é um gerenciador de dispositivos gráfico para Linux que permite
+      navegar, inspecionar e gerenciar seu hardware. Veja informações detalhadas sobre todos os
+      dispositivos do sistema, incluindo GPUs, unidades de armazenamento, sensores e adaptadores de
+      rede.</p>
+    <p xml:lang="ja">
+      Chassisは、Linux用のグラフィカルなデバイスマネージャーで、ハードウェアを参照、検査、管理できます。GPU、ストレージドライブ、センサー、ネットワークアダプターなど、すべてのシステムデバイスの詳細情報を表示します。</p>
+    <p xml:lang="fr">Chassis est un gestionnaire de périphériques graphique pour Linux qui vous
+      permet de parcourir, d'inspecter et de gérer votre matériel. Consultez des informations
+      détaillées sur tous les périphériques du système, y compris les GPU, les disques de stockage,
+      les capteurs et les adaptateurs réseau.</p>
+    <p xml:lang="de">Chassis ist ein grafischer Geräte-Manager für Linux, mit dem Sie Ihre Hardware
+      durchsuchen, untersuchen und verwalten können. Zeigen Sie detaillierte Informationen zu allen
+      Systemgeräten an, einschließlich GPUs, Laufwerken, Sensoren und Netzwerkadaptern.</p>
     <p>Features include:</p>
+    <p xml:lang="pt-BR">Os recursos incluem:</p>
+    <p xml:lang="ja">主な機能：</p>
+    <p xml:lang="fr">Les fonctionnalités incluent :</p>
+    <p xml:lang="de">Funktionen:</p>
     <ul>
       <li>Browse devices by category: Graphics, Networking, Storage, Audio, USB, and more</li>
+      <li xml:lang="pt-BR">Navegue pelos dispositivos por categoria: Gráficos, Rede, Armazenamento,
+        Áudio, USB e muito mais</li>
+      <li xml:lang="ja">カテゴリ別にデバイスを参照：グラフィックス、ネットワーク、ストレージ、オーディオ、USBなど</li>
+      <li xml:lang="fr">Parcourez les périphériques par catégorie : Graphiques, Réseau, Stockage,
+        Audio, USB, et plus encore</li>
+      <li xml:lang="de">Geräte nach Kategorie durchsuchen: Grafik, Netzwerk, Speicher, Audio, USB
+        und mehr</li>
       <li>Live sensor readings with temperature, fan speed, voltage, and power monitoring</li>
+      <li xml:lang="pt-BR">Leituras de sensores em tempo real com monitoramento de temperatura,
+        velocidade da ventoinha, voltagem e energia</li>
+      <li xml:lang="ja">温度、ファン速度、電圧、電力の監視を含む、リアルタイムのセンサーデータ</li>
+      <li xml:lang="fr">Affichage en temps réel des données des capteurs, avec surveillance de la
+        température, de la vitesse du ventilateur, de la tension et de la consommation d'énergie</li>
+      <li xml:lang="de">Live-Sensorwerte mit Überwachung von Temperatur, Lüfterdrehzahl, Spannung
+        und Leistung</li>
       <li>GPU details including VRAM, clocks, PCIe link, and display outputs</li>
+      <li xml:lang="pt-BR">Detalhes da GPU, incluindo VRAM, clocks, link PCIe e saídas de vídeo</li>
+      <li xml:lang="ja">VRAM、クロック、PCIeリンク、ディスプレイ出力などを含むGPUの詳細</li>
+      <li xml:lang="fr">Détails du GPU, notamment la VRAM, les fréquences d'horloge, la connexion
+        PCIe et les sorties d'affichage</li>
+      <li xml:lang="de">GPU-Details einschließlich VRAM, Taktraten, PCIe-Verbindung und
+        Anzeigeausgängen</li>
       <li>Display and monitor info from EDID: model, resolution, refresh rate, and physical size</li>
+      <li xml:lang="pt-BR">Informações da tela e do monitor a partir do EDID: modelo, resolução,
+        taxa de atualização e tamanho físico</li>
+      <li xml:lang="ja">EDIDからのディスプレイおよびモニター情報：モデル、解像度、リフレッシュレート、物理サイズ</li>
+      <li xml:lang="fr">Informations sur l'écran et le moniteur provenant de l'EDID : modèle,
+        résolution, taux de rafraîchissement et taille physique</li>
+      <li xml:lang="de">Anzeige- und Monitorinformationen aus EDID: Modell, Auflösung,
+        Bildwiederholfrequenz und physische Größe</li>
       <li>Storage drive health with SMART data and NVMe temperature tracking</li>
+      <li xml:lang="pt-BR">Saúde da unidade de armazenamento com dados SMART e monitoramento da
+        temperatura NVMe</li>
+      <li xml:lang="ja">SMARTデータとNVMe温度追跡によるストレージドライブの状態</li>
+      <li xml:lang="fr">État du disque de stockage avec les données SMART et le suivi de la
+        température NVMe</li>
+      <li xml:lang="de">Laufwerkszustand mit SMART-Daten und NVMe-Temperaturüberwachung</li>
       <li>Network interface details including link speed, state, and wireless/Bluetooth detection</li>
+      <li xml:lang="pt-BR">Detalhes da interface de rede, incluindo velocidade do link, estado e
+        detecção de dispositivos sem fio/Bluetooth</li>
+      <li xml:lang="ja">リンク速度、状態、およびワイヤレス/Bluetooth検出を含むネットワークインターフェースの詳細</li>
+      <li xml:lang="fr">Détails de l'interface réseau, y compris la vitesse de la liaison, l'état et
+        la détection sans fil/Bluetooth</li>
+      <li xml:lang="de">Netzwerkinterface-Details, einschließlich Link-Geschwindigkeit, Status und
+        drahtlose/Bluetooth-Erkennung</li>
       <li>CPU, memory module, and motherboard information</li>
+      <li xml:lang="pt-BR">Informações da CPU, módulo de memória e placa-mãe</li>
+      <li xml:lang="ja">CPU、メモリモジュール、およびマザーボードの情報</li>
+      <li xml:lang="fr">Informations sur le CPU, le module de mémoire et la carte mère</li>
+      <li xml:lang="de">Informationen zu CPU, Speichermodulen und Hauptplatine</li>
       <li>Camera, serial port, and USB debug probe detection</li>
+      <li xml:lang="pt-BR">Detecção de câmeras, portas seriais e sondas de depuração USB</li>
+      <li xml:lang="ja">カメラ、シリアルポート、およびUSBデバッグプローブの検出</li>
+      <li xml:lang="fr">Détection des caméras, des ports série et des sondes de débogage USB</li>
+      <li xml:lang="de">Erkennung von Kameras, seriellen Schnittstellen und USB-Debug-Sonden</li>
       <li>Security key, RGB controller, and portable device recognition</li>
+      <li xml:lang="pt-BR">Reconhecimento de chaves de segurança, controladores RGB e dispositivos
+        portáteis</li>
+      <li xml:lang="ja">セキュリティキー、RGBコントローラー、およびポータブルデバイスの認識</li>
+      <li xml:lang="fr">Reconnaissance des clés de sécurité, des contrôleurs RGB et des
+        périphériques portables</li>
+      <li xml:lang="de">Erkennung von Sicherheitsschlüsseln, RGB-Controllern und tragbaren Geräten</li>
       <li>Bluetooth device detection with battery monitoring</li>
+      <li xml:lang="pt-BR">Detecção de dispositivo Bluetooth com monitoramento de bateria</li>
+      <li xml:lang="ja">バッテリー監視機能付きのBluetoothデバイス検出</li>
+      <li xml:lang="fr">Détection des périphériques Bluetooth avec surveillance de la batterie</li>
+      <li xml:lang="de">Bluetooth-Geräteerkennung mit Akkuüberwachung</li>
       <li>IOMMU group browser</li>
+      <li xml:lang="pt-BR">Navegador de grupos IOMMU</li>
+      <li xml:lang="ja">IOMMUグループブラウザ</li>
+      <li xml:lang="fr">Navigateur de groupes IOMMU</li>
+      <li xml:lang="de">IOMMU-Gruppen-Browser</li>
       <li>Kernel driver management (bind, unbind, change drivers)</li>
+      <li xml:lang="pt-BR">Gerenciamento de drivers do kernel (vincular, desvincular, alterar
+        drivers)</li>
+      <li xml:lang="ja">カーネルドライバーの管理（バインド、アンバインド、ドライバーの変更）</li>
+      <li xml:lang="fr">Gestion des pilotes du noyau (associer, dissocier, changer de pilote)</li>
+      <li xml:lang="de">Kernel-Treiberverwaltung (Treiber binden, lösen, ändern)</li>
       <li>VBIOS dump for GPU passthrough</li>
+      <li xml:lang="pt-BR">Dump de VBIOS para GPU passthrough</li>
+      <li xml:lang="ja">GPUパススルー用のVBIOSダンプ</li>
+      <li xml:lang="fr">Sauvegarde du VBIOS pour le passage direct du GPU</li>
+      <li xml:lang="de">VBIOS-Dump für GPU-Passthrough</li>
       <li>Live hotplug: devices appear and disappear as you plug them in</li>
+      <li xml:lang="pt-BR">Hotplug ao vivo: os dispositivos aparecem e desaparecem conforme você os
+        conecta ou desconecta</li>
+      <li xml:lang="ja">ライブホットプラグ：デバイスの抜き差しに合わせて表示が更新されます</li>
+      <li xml:lang="fr">Branchement à chaud en direct : les périphériques apparaissent et
+        disparaissent lorsque vous les branchez ou les débranchez</li>
+      <li xml:lang="de">Live-Hotplug: Geräte erscheinen und verschwinden, wenn Sie sie anschließen
+        oder entfernen</li>
       <li>Hardware resource details: IRQ assignments, memory regions, and I/O ports</li>
+      <li xml:lang="pt-BR">Detalhes dos recursos de hardware: atribuições de IRQ, regiões de memória
+        e portas de E/S</li>
+      <li xml:lang="ja">ハードウェアリソースの詳細：IRQ割り当て、メモリ領域、およびI/Oポート</li>
+      <li xml:lang="fr">Détails des ressources matérielles : attributions IRQ, régions de mémoire et
+        ports d’E/S</li>
+      <li xml:lang="de">Details zu Hardware-Ressourcen: IRQ-Zuweisungen, Speicherbereiche und
+        E/A-Ports</li>
       <li>Search across all devices</li>
+      <li xml:lang="pt-BR">Pesquisar em todos os dispositivos</li>
+      <li xml:lang="ja">すべてのデバイスを検索</li>
+      <li xml:lang="fr">Recherche dans tous les périphériques</li>
+      <li xml:lang="de">Suche über alle Geräte</li>
       <li>Adaptive layout for any screen size</li>
+      <li xml:lang="pt-BR">Layout adaptável para qualquer tamanho de tela</li>
+      <li xml:lang="ja">任意の画面サイズに対応したアダプティブレイアウト</li>
+      <li xml:lang="fr">Disposition adaptative pour toutes les tailles d’écran</li>
+      <li xml:lang="de">Adaptives Layout für jede Bildschirmgröße</li>
     </ul>
     <p>
       Most features work without elevated privileges. A system daemon provides
       additional capabilities including driver management, SMART data, and
       SMBIOS information.
     </p>
+    <p xml:lang="pt-BR">A maioria dos recursos funciona sem privilégios elevados. Um daemon do
+      sistema fornece recursos adicionais, incluindo gerenciamento de drivers, dados SMART e
+      informações SMBIOS.</p>
+    <p xml:lang="ja">ほとんどの機能は、管理者権限なしで動作します。システムデーモンは、ドライバー管理、SMARTデータ、およびSMBIOS情報を含む、追加の機能を提供します。</p>
+    <p xml:lang="fr">La plupart des fonctionnalités fonctionnent sans privilèges élevés. Un démon
+      système fournit des fonctionnalités supplémentaires, notamment la gestion des pilotes, les
+      données SMART et les informations SMBIOS.</p>
+    <p xml:lang="de">Die meisten Funktionen funktionieren ohne erhöhte Berechtigungen. Ein
+      Systemdienst bietet zusätzliche Funktionen, einschließlich Treiberverwaltung, SMART-Daten und
+      SMBIOS-Informationen.</p>
   </description>
-
   <screenshots>
     <screenshot type="default">
       <caption>Device categories and hardware tree</caption>
+      <caption xml:lang="pt-BR">Categorias de dispositivos e árvore de hardware</caption>
+      <caption xml:lang="ja">デバイスカテゴリとハードウェアツリー</caption>
+      <caption xml:lang="fr">Catégories de périphériques et arborescence du matériel</caption>
+      <caption xml:lang="de">Gerätekategorien und Hardware-Baum</caption>
       <image>https://defenestra.io/products/chassis/device-tree.png</image>
     </screenshot>
     <screenshot>
       <caption>GPU driver and display details</caption>
+      <caption xml:lang="pt-BR">Driver da GPU e detalhes da tela</caption>
+      <caption xml:lang="ja">GPUドライバーとディスプレイの詳細</caption>
+      <caption xml:lang="fr">Pilote GPU et détails de l’affichage</caption>
+      <caption xml:lang="de">GPU-Treiber und Anzeigedetails</caption>
       <image>https://defenestra.io/products/chassis/gpu-details.png</image>
     </screenshot>
     <screenshot>
       <caption>Drive health monitoring</caption>
+      <caption xml:lang="pt-BR">Monitoramento da saúde do disco</caption>
+      <caption xml:lang="ja">ドライブの健全性監視</caption>
+      <caption xml:lang="fr">Surveillance de l’état des disques</caption>
+      <caption xml:lang="de">Überwachung des Laufwerkszustands</caption>
       <image>https://defenestra.io/products/chassis/storage-health.png</image>
     </screenshot>
     <screenshot>
       <caption>IOMMU group browser</caption>
+      <caption xml:lang="pt-BR">Navegador de grupos IOMMU</caption>
+      <caption xml:lang="ja">IOMMUグループブラウザ</caption>
+      <caption xml:lang="fr">Navigateur de groupes IOMMU</caption>
+      <caption xml:lang="de">IOMMU-Gruppen-Browser</caption>
       <image>https://defenestra.io/products/chassis/iommu-groups.png</image>
     </screenshot>
     <screenshot>
       <caption>Driver management</caption>
+      <caption xml:lang="pt-BR">Gerenciamento de drivers</caption>
+      <caption xml:lang="ja">ドライバー管理</caption>
+      <caption xml:lang="fr">Gestion des pilotes</caption>
+      <caption xml:lang="de">Treiberverwaltung</caption>
       <image>https://defenestra.io/products/chassis/driver-management.png</image>
     </screenshot>
     <screenshot>
       <caption>Device search and filtering</caption>
+      <caption xml:lang="pt-BR">Pesquisa e filtragem de dispositivos</caption>
+      <caption xml:lang="ja">デバイスの検索とフィルタリング</caption>
+      <caption xml:lang="fr">Recherche et filtrage des périphériques</caption>
+      <caption xml:lang="de">Gerätesuche und -filterung</caption>
       <image>https://defenestra.io/products/chassis/search.png</image>
     </screenshot>
   </screenshots>
-
   <categories>
     <category>System</category>
     <category>HardwareSettings</category>
   </categories>
-
   <launchable type="desktop-id">io.defenestra.Chassis.desktop</launchable>
-
   <url type="homepage">https://defenestra.io</url>
   <url type="help">https://wiki.defenestra.io/</url>
-
   <content_rating type="oars-1.1">
   </content_rating>
-
   <!-- make_srpm.sh and build-bundle.sh fill releases from CHANGELOG.md. -->
   <releases>
   </releases>
-
   <requires>
     <display_length compare="ge">360</display_length>
   </requires>
-
   <supports>
     <control>pointing</control>
     <control>keyboard</control>
     <control>touch</control>
   </supports>
-
   <provides>
     <binary>chassis</binary>
   </provides>
-
   <keywords>
     <keyword>device</keyword>
+    <keyword xml:lang="pt-BR">dispositivo</keyword>
+    <keyword xml:lang="ja">デバイス</keyword>
+    <keyword xml:lang="fr">périphérique</keyword>
+    <keyword xml:lang="de">Gerät</keyword>
     <keyword>hardware</keyword>
+    <keyword xml:lang="pt-BR">hardware</keyword>
+    <keyword xml:lang="ja">ハードウェア</keyword>
+    <keyword xml:lang="fr">matériel</keyword>
+    <keyword xml:lang="de">Hardware</keyword>
     <keyword>device manager</keyword>
-    <keyword>GPU</keyword>
+    <keyword xml:lang="pt-BR">gerenciador de dispositivos</keyword>
+    <keyword xml:lang="ja">デバイスマネージャー</keyword>
+    <keyword xml:lang="fr">gestionnaire de périphériques</keyword>
+    <keyword xml:lang="de">Geräte-Manager</keyword>
+    <keyword translate="no">GPU</keyword>
     <keyword>sensor</keyword>
+    <keyword xml:lang="pt-BR">sensor</keyword>
+    <keyword xml:lang="ja">センサー</keyword>
+    <keyword xml:lang="fr">capteur</keyword>
+    <keyword xml:lang="de">Sensor</keyword>
     <keyword>temperature</keyword>
-    <keyword>IOMMU</keyword>
+    <keyword xml:lang="pt-BR">temperatura</keyword>
+    <keyword xml:lang="ja">温度</keyword>
+    <keyword xml:lang="fr">température</keyword>
+    <keyword xml:lang="de">Temperatur</keyword>
+    <keyword translate="no">IOMMU</keyword>
     <keyword>driver</keyword>
-    <keyword>PCI</keyword>
-    <keyword>USB</keyword>
-    <keyword>SMART</keyword>
-    <keyword>NVMe</keyword>
+    <keyword xml:lang="pt-BR">driver</keyword>
+    <keyword xml:lang="ja">ドライバー</keyword>
+    <keyword xml:lang="fr">pilote</keyword>
+    <keyword xml:lang="de">Treiber</keyword>
+    <keyword translate="no">PCI</keyword>
+    <keyword translate="no">USB</keyword>
+    <keyword translate="no">SMART</keyword>
+    <keyword translate="no">NVMe</keyword>
   </keywords>
 </component>

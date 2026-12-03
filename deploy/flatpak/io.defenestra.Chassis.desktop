@@ -1,11 +1,19 @@
 [Desktop Entry]
 Name=Chassis
+Comment[de]=Geräte-Manager für Linux
+Comment[fr]=Gestionnaire de périphériques pour Linux
+Comment[ja]=Linux 用デバイスマネージャー
+Comment[pt_BR]=Gerenciador de dispositivos para Linux
 Comment=Device Manager for Linux
 Exec=startup.sh
 Icon=io.defenestra.Chassis
 Terminal=false
 Type=Application
 Categories=System;HardwareSettings;
+Keywords[de]=gerät;hardware;pci;usb;treiber;iommu;
+Keywords[fr]=périphérique;matériel;pci;usb;pilote;iommu;
+Keywords[ja]=デバイス;ハードウェア;PCI;USB;ドライバー;IOMMU;
+Keywords[pt_BR]=dispositivo;hardware;pci;usb;driver;iommu;
 Keywords=device;hardware;pci;usb;driver;iommu;
 StartupNotify=true
 StartupWMClass=chassis

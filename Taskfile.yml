@@ -6,7 +6,13 @@ vars:
   DEPLOY_DIR: deploy
   TEXT_DOMAIN: chassis
   PO_DIR: po
-  LANGUAGES: de fr ja pt_BR
+  LANGUAGES:
+    sh: tr '\n' ' ' < po/LINGUAS
+  DESKTOP_IN: >-
+    {{.DEPLOY_DIR}}/share/applications/{{.APP_ID}}.desktop.in
+    {{.DEPLOY_DIR}}/flatpak/{{.APP_ID}}.desktop.in
+  METAINFO: '{{.DEPLOY_DIR}}/share/metainfo/{{.APP_ID}}.metainfo.xml'
+  POLICY: 'api/{{.APP_ID}}.policy'
   VERSION:
     sh: git describe --tags --abbrev=0 2>/dev/null || echo "dev"
   VERSION_LDFLAGS: -X defenestra.io/chassis/internal/shared.Version={{.VERSION}}
@@ -99,7 +105,7 @@ tasks:
       - task: test
 
   i18n:extract:
-    desc: "Rebuild po/chassis.pot from marked strings, merged with go-adw-kit's"
+    desc: "Rebuild po/chassis.pot from marked strings and the .in templates, merged with go-adw-kit's"
     cmds:
       - mkdir -p {{.PO_DIR}}
       - >-
@@ -110,13 +116,24 @@ tasks:
         --package-name={{.TEXT_DOMAIN}}
         --output={{.PO_DIR}}/app.pot
         $(find cmd internal -name '*.go' -not -name '*_test.go' | sort)
+      - >-
+        xgettext --from-code=UTF-8 --no-wrap --force-po
+        --keyword --keyword=Comment --keyword=Keywords
+        --package-name={{.TEXT_DOMAIN}}
+        --output={{.PO_DIR}}/desktop.pot
+        {{.DESKTOP_IN}}
+      - >-
+        xgettext --from-code=UTF-8 --no-wrap --force-po
+        --package-name={{.TEXT_DOMAIN}}
+        --output={{.PO_DIR}}/xml.pot
+        {{.METAINFO}}.in {{.POLICY}}.in
       # -mod=mod: with vendor/ present, go list reports no module directory.
       - >-
         msgcat --use-first --no-wrap
-        {{.PO_DIR}}/app.pot
+        {{.PO_DIR}}/app.pot {{.PO_DIR}}/desktop.pot {{.PO_DIR}}/xml.pot
         $(go list -mod=mod -m -f '{{`{{.Dir}}`}}' gitlab.com/defenestra-software/go-adw-kit)/po/go-adw-kit.pot
         -o {{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot
-      - rm -f {{.PO_DIR}}/app.pot
+      - rm -f {{.PO_DIR}}/app.pot {{.PO_DIR}}/desktop.pot {{.PO_DIR}}/xml.pot
 
   i18n:init:
     desc: "Start a catalogue for a language: task i18n:init LOCALE=de"
@@ -129,6 +146,16 @@ tasks:
     deps: [i18n:extract]
     cmds:
       - for lang in {{.LANGUAGES}}; do msgmerge --update --backup=none --no-wrap {{.PO_DIR}}/$lang.po {{.PO_DIR}}/{{.TEXT_DOMAIN}}.pot; done
+
+  i18n:merge:
+    desc: "Write the translated desktop, metainfo and polkit files from their .in templates"
+    cmds:
+      - |
+        for desktop in {{.DESKTOP_IN}}; do
+          msgfmt --desktop --keyword --keyword=Comment --keyword=Keywords --template=$desktop -d {{.PO_DIR}} -o ${desktop%.in}
+        done
+      - msgfmt --xml --template={{.METAINFO}}.in -d {{.PO_DIR}} -o {{.METAINFO}}
+      - msgfmt --xml --template={{.POLICY}}.in -d {{.PO_DIR}} -o {{.POLICY}}
 
   i18n:build:
     desc: "Compile catalogues into dist/locale for a from-source run"
