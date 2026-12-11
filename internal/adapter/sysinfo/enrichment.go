@@ -105,6 +105,8 @@ func (s *Scanner) attachDevicePaths(node *domain.DeviceNode, targetID string, pa
 	return false
 }
 
+const steamBluetoothName = "Steam Ctrl (BT)"
+
 // ScanBluetoothHID finds BLE HID devices (bus type 0005): gamepads, keyboards, mice.
 func (s *Scanner) ScanBluetoothHID() []*domain.DeviceNode {
 	var nodes []*domain.DeviceNode
@@ -192,6 +194,12 @@ func (s *Scanner) ScanBluetoothHID() []*domain.DeviceNode {
 					Capacity: btDevice.batteryPercent,
 				}
 			}
+		}
+
+		// Strip the serial number from the Steam Controller's
+		// Bluetooth name.
+		if strings.HasPrefix(hidName, steamBluetoothName+" ") {
+			hidName = steamBluetoothName
 		}
 
 		if vendor == "" {
