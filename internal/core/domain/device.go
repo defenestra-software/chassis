@@ -68,6 +68,7 @@ type DeviceNode struct {
 	BatteryInfo       *BatteryInfo
 	HasDebugPort      bool
 	HasGameController bool
+	HasMouse          bool
 	Resources         *DeviceResources
 	Interfaces        []*DeviceInterface
 }

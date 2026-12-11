@@ -12,6 +12,7 @@ type fakeUSBInterface struct {
 	class    string
 	subClass string
 	joystick string // path under the interface holding a js node
+	mouse    string // path under the interface holding a mouse node
 }
 
 func writeFakeUSBDevice(t *testing.T, vendorID, productID, product string, ifaces []fakeUSBInterface) string {
@@ -36,13 +37,16 @@ func writeFakeUSBDevice(t *testing.T, vendorID, productID, product string, iface
 		if iface.joystick != "" {
 			write(filepath.Join(dir, iface.joystick, "js0", "uevent"), "")
 		}
+		if iface.mouse != "" {
+			write(filepath.Join(dir, iface.mouse, "mouse0", "uevent"), "")
+		}
 	}
 	return dev
 }
 
 func TestUSBDeviceClassification(t *testing.T) {
 	const (
-		hidJoystick  = "0003:0000:0000.0001/input/input5"
+		hidInput     = "0003:0000:0000.0001/input/input5"
 		xpadJoystick = "input/input5"
 	)
 
@@ -56,12 +60,13 @@ func TestUSBDeviceClassification(t *testing.T) {
 		wantName           string
 		wantDebug          bool
 		wantGameController bool
+		wantMouse          bool
 	}{
 		{
 			name:     "HID pad with audio interfaces",
 			vendorID: "054c", productID: "0ce6", product: "DualSense Wireless Controller",
 			ifaces: []fakeUSBInterface{
-				{class: "01"}, {class: "01"}, {class: "03", joystick: hidJoystick},
+				{class: "01"}, {class: "01"}, {class: "03", joystick: hidInput},
 			},
 			wantClass: domain.DeviceClassGameController, wantName: "DualSense Wireless Controller",
 			wantGameController: true,
@@ -95,6 +100,22 @@ func TestUSBDeviceClassification(t *testing.T) {
 			wantClass: domain.DeviceClassGameController, wantName: "Stadia Controller rev. A",
 		},
 		{
+			name:     "listed controller whose joystick the Steam client took",
+			vendorID: "28de", productID: "1302", product: "Steam Controller",
+			ifaces:    []fakeUSBInterface{{class: "03", mouse: hidInput}},
+			wantClass: domain.DeviceClassGameController, wantName: "Steam Controller",
+			wantMouse: true,
+		},
+		{
+			name:     "listed controller receiver with a serial port",
+			vendorID: "28de", productID: "1304", product: "Steam Controller Puck",
+			ifaces: []fakeUSBInterface{
+				{class: "02"}, {class: "0a"}, {class: "03", mouse: hidInput}, {class: "03"},
+			},
+			wantClass: domain.DeviceClassGameController, wantName: "Steam Controller Puck",
+			wantMouse: true,
+		},
+		{
 			name:     "Arduino Leonardo is not a UPS",
 			vendorID: "2341", productID: "8036", product: "Arduino Leonardo",
 			ifaces:    []fakeUSBInterface{{class: "02"}, {class: "0a"}, {class: "03"}},
@@ -115,7 +136,7 @@ func TestUSBDeviceClassification(t *testing.T) {
 		{
 			name:     "pid.codes joystick is not a security key",
 			vendorID: "1209", productID: "4f54", product: "EdgeTX Radio",
-			ifaces:    []fakeUSBInterface{{class: "03", joystick: hidJoystick}},
+			ifaces:    []fakeUSBInterface{{class: "03", joystick: hidInput}},
 			wantClass: domain.DeviceClassGameController, wantName: "EdgeTX Radio",
 			wantGameController: true,
 		},
@@ -152,6 +173,9 @@ func TestUSBDeviceClassification(t *testing.T) {
 			}
 			if node.HasDebugPort != tt.wantDebug {
 				t.Errorf("HasDebugPort = %v, want %v", node.HasDebugPort, tt.wantDebug)
+			}
+			if node.HasMouse != tt.wantMouse {
+				t.Errorf("HasMouse = %v, want %v", node.HasMouse, tt.wantMouse)
 			}
 			if node.HasGameController != tt.wantGameController {
 				t.Errorf("HasGameController = %v, want %v", node.HasGameController, tt.wantGameController)

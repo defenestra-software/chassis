@@ -2,12 +2,13 @@ package sysinfo
 
 import (
 	"fmt"
-	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
+
+	"gitlab.com/defenestra-software/go-adw-kit/i18n"
 
 	"github.com/godbus/dbus/v5"
 	"github.com/jaypipes/ghw"
@@ -168,6 +169,9 @@ func (s *Scanner) ScanBluetoothHID() []*domain.DeviceNode {
 			class = domain.DeviceClassGameController
 		}
 
+		mice, _ := filepath.Glob(filepath.Join(devPath, "input/input*/mouse*"))
+		hasMouse := len(mice) > 0
+
 		vendor := ""
 		var batteryInfo *domain.BatteryInfo
 		btConnected := false
@@ -178,6 +182,11 @@ func (s *Scanner) ScanBluetoothHID() []*domain.DeviceNode {
 				hidName = btDevice.alias
 			}
 			btConnected = btDevice.connected
+			// hid-steam drops its joystick interface
+			// while Steam has the hidraw open.
+			if btDevice.icon == "input-gaming" {
+				class = domain.DeviceClassGameController
+			}
 			if btDevice.batteryPercent >= 0 {
 				batteryInfo = &domain.BatteryInfo{
 					Capacity: btDevice.batteryPercent,
@@ -220,6 +229,7 @@ func (s *Scanner) ScanBluetoothHID() []*domain.DeviceNode {
 			Type:        domain.DeviceTypeUnknown,
 			Class:       class,
 			BatteryInfo: batteryInfo,
+			HasMouse:    hasMouse,
 			IOMMUGroup:  -1,
 			Children:    make([]*domain.DeviceNode, 0),
 		}
@@ -486,6 +496,7 @@ func (s *Scanner) EnrichNetworkInfo(root *domain.DeviceNode) {
 
 type blueZDeviceInfo struct {
 	alias          string
+	icon           string
 	connected      bool
 	adapter        string
 	batteryPercent int
@@ -521,6 +532,11 @@ func (s *Scanner) findBlueZDevice(vid, pid string) *blueZDeviceInfo {
 					if v, ok := dev["Alias"]; ok {
 						if a, ok := v.Value().(string); ok {
 							info.alias = a
+						}
+					}
+					if v, ok := dev["Icon"]; ok {
+						if i, ok := v.Value().(string); ok {
+							info.icon = i
 						}
 					}
 					if v, ok := dev["Connected"]; ok {

@@ -175,6 +175,12 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 		class = known.Class
 	}
 
+	if class == domain.DeviceClassGameController {
+		if hidDriver := s.findUSBHIDDriver(sysfsPath); hidDriver != "" {
+			driver = hidDriver
+		}
+	}
+
 	// ff interfaces are debug probes, except on Xbox-protocol pads and on
 	// listed devices that use ff for WebUSB or RGB control.
 	hasDebug := known.Class == "" && !hasGameController && s.hasVendorDebugInterface(sysfsPath)
@@ -197,6 +203,7 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 		IOMMUGroup:        -1,
 		HasDebugPort:      hasDebug,
 		HasGameController: hasGameController,
+		HasMouse:          hasMouseNode(sysfsPath),
 		Capabilities:      []string{"unbind"},
 		Children:          make([]*domain.DeviceNode, 0),
 	}
@@ -484,6 +491,13 @@ func hasJoystickNode(sysfsPath string) bool {
 	return false
 }
 
+// hasMouseNode is true when a HID device under a USB device registers a
+// pointer like the hid-steam and DualSense touchpad do.
+func hasMouseNode(sysfsPath string) bool {
+	matches, _ := filepath.Glob(filepath.Join(sysfsPath, "*/*/input/input*/mouse*"))
+	return len(matches) > 0
+}
+
 func hasJoystickInput(hidDevPath string) bool {
 	matches, _ := filepath.Glob(filepath.Join(hidDevPath, "input/input*/js*"))
 	return len(matches) > 0
@@ -552,6 +566,16 @@ func (s *GHWScanner) findInterfaceDriver(sysfsPath, deviceName string) string {
 		}
 	}
 	return bestDriver
+}
+
+func (s *GHWScanner) findUSBHIDDriver(sysfsPath string) string {
+	ifaces, _ := filepath.Glob(filepath.Join(sysfsPath, "*:*"))
+	for _, ifacePath := range ifaces {
+		if hidDriver := s.findHIDDriver(ifacePath); hidDriver != "" {
+			return hidDriver
+		}
+	}
+	return ""
 }
 
 func (s *GHWScanner) findHIDDriver(ifacePath string) string {

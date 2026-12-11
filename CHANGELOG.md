@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added the Steam Controller (2026) and Steam Controller Puck receiver to the USB list; both are listed under Game Controllers, including while Steam is running.
+- Added Bluetooth game controllers to Game Controllers by their Bluetooth device type, so the Steam Controller is listed there over Bluetooth while Steam is running.
+
+### Changed
+- Game controllers that also work as a mouse (Steam Controller, DualSense touchpad) now show up under Input Devices in addition to Game Controllers.
+
 ## [0.3.0] - 2026-12-03
 
 ### Added

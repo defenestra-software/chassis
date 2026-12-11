@@ -3,6 +3,7 @@ package service
 import (
 	"errors"
 	"log/slog"
+	"slices"
 	"testing"
 
 	"defenestra.io/chassis/internal/core/domain"
@@ -230,4 +231,23 @@ func TestHasMutator(t *testing.T) {
 			t.Error("HasMutator() = true, want false")
 		}
 	})
+}
+
+func TestExtractInterfacesControllerWithMouse(t *testing.T) {
+	node := &domain.DeviceNode{
+		ID:       "usb:1-1",
+		Class:    domain.DeviceClassGameController,
+		Driver:   "hid-steam",
+		HasMouse: true,
+	}
+	ExtractInterfaces(&domain.DeviceNode{ID: "root", Children: []*domain.DeviceNode{node}})
+
+	var got []domain.DeviceClass
+	for _, iface := range node.Interfaces {
+		got = append(got, iface.Category)
+	}
+	want := []domain.DeviceClass{domain.DeviceClassGameController, domain.DeviceClassInput}
+	if !slices.Equal(got, want) {
+		t.Errorf("categories = %v, want %v", got, want)
+	}
 }

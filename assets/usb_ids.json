@@ -1080,6 +1080,14 @@
     }
   },
   "28de": {
+    "1302": {
+      "class": "game_controller",
+      "note": "Valve Steam Controller (2026), wired; hid-steam drops its joystick while Steam has the hidraw open"
+    },
+    "1304": {
+      "class": "game_controller",
+      "note": "Valve Steam Controller Puck: receiver with four controller slots and a CDC serial port"
+    },
     "2000": {
       "class": "vr_headset",
       "note": "Valve SteamVR hardware (game-devices-udev)"

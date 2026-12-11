@@ -431,6 +431,11 @@ func extractNodeInterfaces(node *domain.DeviceNode) {
 		ifaces = append(ifaces, extractFallbackInterface(node), extractGameControllerInterface(node))
 	}
 
+	// Controllers that also support mouse input list under Input Devices too.
+	if node.HasMouse && node.Class == domain.DeviceClassGameController {
+		ifaces = append(ifaces, extractFallbackInterface(node), extractInputInterface(node))
+	}
+
 	if len(ifaces) == 0 {
 		ifaces = append(ifaces, extractFallbackInterface(node))
 	}
@@ -540,9 +545,10 @@ func extractNetworkInterface(node *domain.DeviceNode) *domain.DeviceInterface {
 	if node.Driver != "" {
 		parts = append(parts, node.Driver)
 	}
-	if net.State == "up" {
+	switch net.State {
+	case "up":
 		parts = append(parts, domain.T("Connected"))
-	} else if net.State == "down" {
+	case "down":
 		parts = append(parts, domain.T("Disconnected"))
 	}
 	if net.Speed != "" && net.Speed != "-1" && net.Speed != "unknown" {
@@ -749,6 +755,16 @@ func extractGameControllerInterface(node *domain.DeviceNode) *domain.DeviceInter
 		Category:     domain.DeviceClassGameController,
 		SectionTitle: domain.T("Game Controller"),
 		ScrollTag:    "game-controller",
+		Subtitle:     node.Driver,
+	}
+}
+
+func extractInputInterface(node *domain.DeviceNode) *domain.DeviceInterface {
+	return &domain.DeviceInterface{
+		Type:         domain.InterfaceInput,
+		Category:     domain.DeviceClassInput,
+		SectionTitle: domain.T("General"),
+		ScrollTag:    "general",
 		Subtitle:     node.Driver,
 	}
 }
