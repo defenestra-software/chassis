@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
 ### Added
 
 - Added the Steam Controller (2026) and Steam Controller Puck receiver to the USB list; both are listed under Game Controllers, including while Steam is running.
