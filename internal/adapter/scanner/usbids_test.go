@@ -2,6 +2,7 @@ package scanner
 
 import (
 	"regexp"
+	"strings"
 	"testing"
 
 	"defenestra.io/chassis/assets"
@@ -53,6 +54,12 @@ func TestUSBDeviceDBEntries(t *testing.T) {
 			}
 			if !classes[entry.Class] {
 				t.Errorf("%s: unknown class %q", id, entry.Class)
+			}
+			if entry.Beside != "" {
+				neighbour := strings.SplitN(entry.Beside, ":", 2)
+				if len(neighbour) != 2 || db[neighbour[0]][neighbour[1]].Name == "" {
+					t.Errorf("%s: beside %q is not a named entry", id, entry.Beside)
+				}
 			}
 		}
 	}

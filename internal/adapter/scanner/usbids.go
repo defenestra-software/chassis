@@ -10,6 +10,13 @@ import (
 type usbDeviceEntry struct {
 	Name  string             `json:"name"`
 	Class domain.DeviceClass `json:"class"`
+	// The USB manufacturer string may name the chip maker.
+	Vendor string `json:"vendor"`
+
+	// The interface string distinguishes products that share a VID:PID.
+	Interface string `json:"interface"`
+	// Beside requires a matching device (vvvv:pppp) on the same hub.
+	Beside string `json:"beside"`
 }
 
 var usbDeviceDB = loadUSBDeviceDB(assets.USBIDsJSON)

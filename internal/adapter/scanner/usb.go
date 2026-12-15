@@ -58,6 +58,10 @@ func (s *GHWScanner) scanUSBDevices() (*domain.DeviceNode, error) {
 		usbRoot.Children = append(usbRoot.Children, node)
 	}
 
+	for _, node := range deviceMap {
+		applyBesideEntry(node, deviceMap)
+	}
+
 	// HID behind Unifying/Bolt: different VID:PID than the parent USB dongle.
 	s.scanHIDPeripherals(deviceMap)
 
@@ -168,11 +172,17 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 	}
 
 	known, _ := lookupUSBDevice(vendorID, productID)
+	if known.Beside != "" || (known.Interface != "" && !s.hasInterfaceString(sysfsPath, known.Interface)) {
+		known = usbDeviceEntry{}
+	}
 	if known.Name != "" {
 		deviceName = known.Name
 	}
 	if known.Class != "" {
 		class = known.Class
+	}
+	if known.Vendor != "" {
+		manufacturer = known.Vendor
 	}
 
 	if class == domain.DeviceClassGameController {
@@ -206,6 +216,50 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 		HasMouse:          hasMouseNode(sysfsPath),
 		Capabilities:      []string{"unbind"},
 		Children:          make([]*domain.DeviceNode, 0),
+	}
+}
+
+func (s *GHWScanner) hasInterfaceString(sysfsPath, want string) bool {
+	entries, err := os.ReadDir(sysfsPath)
+	if err != nil {
+		return false
+	}
+	for _, entry := range entries {
+		if !strings.Contains(entry.Name(), ":") {
+			continue
+		}
+		if s.readSysfsFile(filepath.Join(sysfsPath, entry.Name(), "interface")) == want {
+			return true
+		}
+	}
+	return false
+}
+
+func applyBesideEntry(node *domain.DeviceNode, deviceMap map[string]*domain.DeviceNode) {
+	entry, _ := lookupUSBDevice(node.VendorID, node.ProductID)
+	parent := deviceMap[node.ParentID]
+	if entry.Beside == "" || parent == nil {
+		return
+	}
+	for _, sibling := range parent.Children {
+		if sibling.VendorID+":"+sibling.ProductID != entry.Beside {
+			continue
+		}
+		// A shared VID:PID alone cannot identify the sibling.
+		listed, _ := lookupUSBDevice(sibling.VendorID, sibling.ProductID)
+		if listed.Name == "" || sibling.Name != listed.Name {
+			continue
+		}
+		if entry.Name != "" {
+			node.Name = entry.Name
+		}
+		if entry.Class != "" {
+			node.Class = entry.Class
+		}
+		if entry.Vendor != "" {
+			node.Vendor = entry.Vendor
+		}
+		return
 	}
 }
 

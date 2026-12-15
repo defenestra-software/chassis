@@ -11,6 +11,7 @@ import (
 type fakeUSBInterface struct {
 	class    string
 	subClass string
+	label    string
 	joystick string // path under the interface holding a js node
 	mouse    string // path under the interface holding a mouse node
 }
@@ -34,6 +35,9 @@ func writeFakeUSBDevice(t *testing.T, vendorID, productID, product string, iface
 		dir := filepath.Join(dev, "1-1:1."+string(rune('0'+i)))
 		write(filepath.Join(dir, "bInterfaceClass"), iface.class)
 		write(filepath.Join(dir, "bInterfaceSubClass"), iface.subClass)
+		if iface.label != "" {
+			write(filepath.Join(dir, "interface"), iface.label)
+		}
 		if iface.joystick != "" {
 			write(filepath.Join(dir, iface.joystick, "js0", "uevent"), "")
 		}
@@ -153,6 +157,26 @@ func TestUSBDeviceClassification(t *testing.T) {
 			wantClass: domain.DeviceClassVRHeadset, wantName: "HTC Vive",
 		},
 		{
+			name:     "listed by interface string on a chip vendor's ID",
+			vendorID: "345f", productID: "2109", product: "",
+			ifaces: []fakeUSBInterface{
+				{class: "0e", label: "Openterface"}, {class: "01", label: "OpenterfaceA"}, {class: "03"},
+			},
+			wantClass: domain.DeviceClassCamera, wantName: "Openterface Mini-KVM",
+		},
+		{
+			name:     "same ID without the interface string",
+			vendorID: "345f", productID: "2109", product: "USB Video",
+			ifaces:    []fakeUSBInterface{{class: "0e"}, {class: "01"}, {class: "03"}},
+			wantClass: domain.DeviceClassCamera, wantName: "USB Video",
+		},
+		{
+			name:     "entry tied to a neighbour does not hold alone",
+			vendorID: "1a86", productID: "fe0c", product: "USB Serial",
+			ifaces:    []fakeUSBInterface{{class: "02"}, {class: "0a"}},
+			wantClass: domain.DeviceClassSerial, wantName: "USB Serial",
+		},
+		{
 			name:     "unlisted probe keeps its debug port",
 			vendorID: "1366", productID: "0101", product: "J-Link",
 			ifaces:    []fakeUSBInterface{{class: "ff"}},
@@ -180,6 +204,63 @@ func TestUSBDeviceClassification(t *testing.T) {
 			if node.HasGameController != tt.wantGameController {
 				t.Errorf("HasGameController = %v, want %v", node.HasGameController, tt.wantGameController)
 			}
+		})
+	}
+}
+
+func TestUSBEntryBesideListedDevice(t *testing.T) {
+	tests := []struct {
+		name         string
+		captureLabel string
+		wantName     string
+	}{
+		{name: "next to the listed device", captureLabel: "Openterface", wantName: "Openterface Mini-KVM Serial"},
+		{name: "next to the same ID from another product", captureLabel: "", wantName: "wch.cn USB Serial"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			root := t.TempDir()
+			devices := filepath.Join(root, "sys/bus/usb/devices")
+			write := func(path, content string) {
+				path = filepath.Join(devices, path)
+				if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(path, []byte(content+"\n"), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			write("1-1/idVendor", "1a40")
+			write("1-1/idProduct", "0101")
+			write("1-1/bDeviceClass", "09")
+			write("1-1.1/idVendor", "345f")
+			write("1-1.1/idProduct", "2109")
+			write("1-1.1/bDeviceClass", "ef")
+			write("1-1.1/1-1.1:1.0/bInterfaceClass", "0e")
+			write("1-1.1/1-1.1:1.0/interface", tt.captureLabel)
+			write("1-1.2/idVendor", "1a86")
+			write("1-1.2/idProduct", "fe0c")
+			write("1-1.2/manufacturer", "wch.cn")
+			write("1-1.2/product", "USB Serial")
+			write("1-1.2/bDeviceClass", "02")
+
+			usbRoot, err := NewGHWScanner(root).scanUSBDevices()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(usbRoot.Children) != 1 {
+				t.Fatalf("got %d top-level devices, want the hub", len(usbRoot.Children))
+			}
+			for _, child := range usbRoot.Children[0].Children {
+				if child.ProductID == "fe0c" {
+					if got := child.DisplayName(); got != tt.wantName {
+						t.Errorf("display name = %q, want %q", got, tt.wantName)
+					}
+					return
+				}
+			}
+			t.Fatal("serial device not under the hub")
 		})
 	}
 }

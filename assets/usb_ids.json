@@ -931,6 +931,13 @@
       "note": "Google Stadia Controller"
     }
   },
+  "1a86": {
+    "fe0c": {
+      "name": "Openterface Mini-KVM Serial",
+      "vendor": "Openterface",
+      "beside": "345f:2109"
+    }
+  },
   "1b1c": {
     "0c0b": {
       "class": "lighting",
@@ -1302,6 +1309,13 @@
     "0018": {
       "name": "Framework Laptop 16 Keyboard Module",
       "class": "input"
+    }
+  },
+  "345f": {
+    "2109": {
+      "name": "Openterface Mini-KVM",
+      "vendor": "Openterface",
+      "interface": "Openterface"
     }
   },
   "35bd": {

@@ -6,6 +6,7 @@
 
 - Added the Steam Controller (2026) and Steam Controller Puck receiver to the USB list; both are listed under Game Controllers, including while Steam is running.
 - Added Bluetooth game controllers to Game Controllers by their Bluetooth device type, so the Steam Controller is listed there over Bluetooth while Steam is running.
+- Added the Openterface Mini-KVM capture device and serial port.
 
 ### Changed
 - Game controllers that also work as a mouse (Steam Controller, DualSense touchpad) now show up under Input Devices in addition to Game Controllers.
