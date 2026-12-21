@@ -94,6 +94,11 @@
     }
   },
   "0483": {
+    "1234": {
+      "name": "8devices USB2CAN",
+      "class": "network",
+      "note": "CAN adapter (usb_8dev); its vendor interface is not a debug probe"
+    },
     "a113": {
       "class": "power",
       "note": "STMicroelectronics (CyberPower/generic UPS chipset)"
@@ -494,6 +499,11 @@
       "class": "lighting",
       "note": "ASUS AURA Motherboard"
     },
+    "1a52": {
+      "name": "Realtek ALC4080 Audio",
+      "vendor": "ASUS",
+      "note": "Onboard USB audio codec on ASUS ROG Strix boards"
+    },
     "1aa6": {
       "class": "lighting",
       "note": "ASUS AURA Motherboard"
@@ -571,6 +581,13 @@
     "00a6": {
       "class": "power",
       "note": "Powercom UPS"
+    }
+  },
+  "0e8d": {
+    "0608": {
+      "name": "MediaTek MT7921K Bluetooth",
+      "vendor": "MediaTek",
+      "note": "Bluetooth half of the MT7921K (RZ608) Wi-Fi card"
     }
   },
   "0f03": {

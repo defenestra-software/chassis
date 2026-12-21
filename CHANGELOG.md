@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added the 8devices USB2CAN adapter to the USB list and listed it under Networking.
+- Added names for the MediaTek MT7921K Bluetooth adapter and the Realtek ALC4080 onboard audio for ASUS boards.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added
