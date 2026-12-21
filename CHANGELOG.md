@@ -7,6 +7,10 @@
 - Added the 8devices USB2CAN adapter to the USB list and listed it under Networking.
 - Added names for the MediaTek MT7921K Bluetooth adapter and the Realtek ALC4080 onboard audio for ASUS boards.
 
+### Fixed
+
+- USB 3.2 Gen 2x2 (20 Gbps) host controllers and devices now show their speed.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added

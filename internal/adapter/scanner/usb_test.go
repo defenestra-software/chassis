@@ -264,3 +264,28 @@ func TestUSBEntryBesideListedDevice(t *testing.T) {
 		})
 	}
 }
+
+func TestUSBSpeedLabelGen2x2(t *testing.T) {
+	s := NewGHWScanner("")
+
+	hub := filepath.Join(t.TempDir(), "usb2")
+	if err := os.MkdirAll(hub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, value := range map[string]string{"idVendor": "1d6b", "idProduct": "0003", "speed": "20000", "maxchild": "5"} {
+		if err := os.WriteFile(filepath.Join(hub, name), []byte(value+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, want := s.usbDeviceToNode(hub, "usb2").Name, "USB 3.2 Gen 2x2 Host Controller (5 ports)"; got != want {
+		t.Errorf("root hub name = %q, want %q", got, want)
+	}
+
+	dev := writeFakeUSBDevice(t, "0781", "5591", "Drive", nil)
+	if err := os.WriteFile(filepath.Join(dev, "speed"), []byte("20000\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := s.usbDeviceToNode(dev, "1-1").Product, "Drive · USB 3.2"; got != want {
+		t.Errorf("device product = %q, want %q", got, want)
+	}
+}

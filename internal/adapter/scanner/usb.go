@@ -103,6 +103,8 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 	if isRootHub {
 		speedLabel := ""
 		switch {
+		case usbSpeed == "20000":
+			speedLabel = "USB 3.2 Gen 2x2"
 		case usbSpeed == "10000":
 			speedLabel = "USB 3.1 Gen 2"
 		case usbSpeed == "5000":
@@ -129,6 +131,8 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 	if !isRootHub && usbSpeed != "" {
 		speedLabel := ""
 		switch usbSpeed {
+		case "20000":
+			speedLabel = "USB 3.2"
 		case "10000":
 			speedLabel = "USB 3.1"
 		case "5000":
