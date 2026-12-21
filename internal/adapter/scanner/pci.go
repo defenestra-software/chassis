@@ -66,7 +66,7 @@ func lookupDeviceName(vendorID, deviceID, subsysVendorID, subsysDeviceID string)
 	return ""
 }
 
-func (s *GHWScanner) scanPCIDevices(opts []*ghw.WithOption) (*domain.DeviceNode, error) {
+func (s *GHWScanner) scanPCIDevices(opts []any) (*domain.DeviceNode, error) {
 	pciInfo, err := ghw.PCI(opts...)
 	if err != nil {
 		return nil, fmt.Errorf("failed to scan PCI devices: %w", err)

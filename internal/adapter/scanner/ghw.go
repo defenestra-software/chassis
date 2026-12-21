@@ -26,7 +26,7 @@ func NewGHWScanner(chrootPath string) *GHWScanner {
 var _ port.DeviceScanner = (*GHWScanner)(nil)
 
 func (s *GHWScanner) Scan() (*domain.DeviceNode, error) {
-	var opts []*ghw.WithOption
+	var opts []any
 	if s.chrootPath != "" {
 		opts = append(opts, ghw.WithChroot(s.chrootPath))
 	}
