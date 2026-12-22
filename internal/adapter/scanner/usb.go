@@ -116,7 +116,9 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 		default:
 			speedLabel = "USB"
 		}
-		if maxPorts != "" && maxPorts != "0" {
+		if maxPorts == "1" {
+			deviceName = fmt.Sprintf("%s Host Controller (1 port)", speedLabel)
+		} else if maxPorts != "" && maxPorts != "0" {
 			deviceName = fmt.Sprintf("%s Host Controller (%s ports)", speedLabel, maxPorts)
 		} else {
 			deviceName = fmt.Sprintf("%s Host Controller", speedLabel)
@@ -141,7 +143,7 @@ func (s *GHWScanner) usbDeviceToNode(sysfsPath, name string) *domain.DeviceNode 
 			speedLabel = "USB 2.0"
 		case "12":
 			speedLabel = "USB 1.1"
-		case "1":
+		case "1.5":
 			speedLabel = "USB 1.0"
 		}
 		if speedLabel != "" && product != "" {

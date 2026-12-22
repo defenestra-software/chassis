@@ -10,6 +10,8 @@
 ### Fixed
 
 - USB 3.2 Gen 2x2 (20 Gbps) host controllers and devices now show their speed.
+- Low-speed (1.5 Mbps) USB devices now show their speed.
+- Host controllers with a single port now read "1 port".
 
 ## [0.4.0] - 2026-12-15
 
