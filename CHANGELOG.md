@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
 ### Added
 
 - Added the 8devices USB2CAN adapter to the USB list and listed it under Networking.
